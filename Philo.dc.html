@@ -164,12 +164,6 @@ html.pg-leave::after{opacity:1;animation:none}
 </a>
 </section>
 
-<section style="padding: 72px 0 96px; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: {{accent}}">03 · {{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px">
-<sc-for list="{{books}}" as="b" hint-placeholder-count="3"><li style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #0E1230; border: 1px solid #252B52"><span style="font-size: 17px; font-weight: 700">{{b.t}}</span><span style="font-size: 14px; color: #A3A9CF">{{b.a}}</span></li></sc-for>
-</ul>
-</section>
 
 </div>
 
@@ -208,9 +202,9 @@ class Component extends DCLogic {
         { k: L('狀態', 'Status'), v: L('持續更新中', 'Ongoing') }
       ],
       qs: [
-        { c: '#5EC8FF', k: L('時間 × 存在', 'TIME × BEING'), q: L('如果宇宙是靜止的，時間從哪裡來？', 'If the universe stands still, where does time come from?'), from: L('從量子時間科展延伸出來的問題。', 'A question that grew out of the quantum-time project.') },
-        { c: '#C9A8FF', k: L('心靈 × 科技', 'MIND × TECH'), q: L('生成式 AI 會怎麼改變我們思考的方式？', 'How might generative AI change the way we think?'), from: L('從腦波科展延伸出來的問題。', 'A question that grew out of the brainwave project.') },
-        { c: '#FFD38A', k: L('知識 × 提問', 'KNOWING × ASKING'), q: L('答案有了，問題呢？', 'We have the answer. What’s the question?'), from: L('SITCON 2027 主題「42」帶來的思考。', 'Prompted by SITCON 2027’s theme, “42”.') }
+        { c: '#5EC8FF', k: L('時間 × 存在', 'TIME × BEING'), q: L('如果宇宙是靜止的，時間從哪裡來？', 'If the universe stands still, where does time come from?'), from: L('從一個進行中的研究延伸出來的問題。', 'A question that grew out of research still in progress.') },
+        { c: '#C9A8FF', k: L('心靈 × 科技', 'MIND × TECH'), q: L('生成式 AI 會怎麼改變我們思考的方式？', 'How might generative AI change the way we think?'), from: L('從一個進行中的研究延伸出來的問題。', 'A question that grew out of research still in progress.') },
+        { c: '#FFD38A', k: L('知識 × 提問', 'KNOWING × ASKING'), q: L('答案有了，問題呢？', 'We have the answer. What’s the question?'), from: L('從「42」這個數字帶來的思考。', 'Prompted by the number 42.') }
       ],
       thoughts: [
         { n: '01', q: L('有可能解決人類的孤獨感嗎？', 'Is it possible to resolve human loneliness?') },
@@ -229,7 +223,7 @@ class Component extends DCLogic {
         tag: L('哲學・筆記', 'Philosophy · Notes'),
         status: L('持續更新中', 'Ongoing'),
         title: L('哲學筆記', 'Philosophy Notebook'),
-        lead: L('讀哲學、想問題的地方。這裡收錄讀過的、想過的，還有還沒想通的。', 'A place for reading philosophy and thinking through questions: what I’ve read, what I’ve thought, and what I haven’t worked out yet.'),
+        lead: L('沒有課本、沒有教材，從日常生活裡長出來的哲學提問。這裡收錄想過的，還有還沒想通的。', 'No textbooks, no course materials: philosophical questions that grew out of everyday life. What I’ve thought through, and what I haven’t yet.'),
         coverAlt: L('翻開的書上方，星星連成一個問號。', 'Stars forming a question mark above an open book.'),
         k1: L('正在想的問題', 'OPEN QUESTIONS'),
         h1: L('科學走到盡頭的地方，哲學開始', 'Where science runs out, philosophy begins'),
