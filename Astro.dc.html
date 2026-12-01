@@ -67,12 +67,32 @@ html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 html.pg-leave::after{opacity:1;animation:none}
 @keyframes pgGlow{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
-.pg-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:#0B0F22;border:1px solid #1E2448}
+.pg-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:rgba(11,15,34,.62);border:1px solid rgba(120,132,210,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ph{color:#6E76A8}
+.ax-sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:3;pointer-events:none;mix-blend-mode:screen}
+.ax-h{text-shadow:0 0 28px rgba(157,180,255,.35)}
+.ax-kb{animation:axKb 48s ease-in-out infinite alternate;transform-origin:62% 48%}
+@keyframes axKb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,.6%)}}
+.ax-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.ax-win{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(157,180,255,.16);background:#05060f;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:border-color .4s ease,box-shadow .4s ease}
+.ax-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s ease;filter:saturate(1.05)}
+.ax-win::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,5,14,0) 30%,rgba(4,5,14,.55) 62%,rgba(4,5,14,.92) 100%)}
+.ax-win:hover{border-color:rgba(157,180,255,.5);box-shadow:0 0 0 1px rgba(157,180,255,.15),0 20px 70px rgba(94,120,255,.18)}
+.ax-win:hover img{transform:scale(1.05);filter:saturate(1.2) brightness(1.06)}
+.ax-w1{grid-column:span 8;min-height:440px}.ax-w2{grid-column:span 4;min-height:440px}.ax-w3{grid-column:span 5;min-height:400px}.ax-w4{grid-column:span 7;min-height:400px}
+@media (max-width:900px){.ax-w1,.ax-w2,.ax-w3,.ax-w4{grid-column:span 12;min-height:380px}}
+.ax-part{position:relative;overflow:hidden;isolation:isolate}
+.ax-part>img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;z-index:-1;opacity:.42;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 92%);mask-image:linear-gradient(to left,#000 10%,transparent 92%);transition:opacity .6s ease}
+.ax-part:hover>img{opacity:.6}
+@media (prefers-reduced-motion:reduce){.ax-kb{animation:none}.ax-win img,.ax-part>img{transition:none}}
 </style>
 </helmet>
-<div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+<div style="position: relative; font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+<canvas class="ax-sky" ref="{{skyRef}}" aria-hidden="true"></canvas>
 
+<div style="position: relative; overflow: hidden; min-height: min(94vh, 900px); display: flex; flex-direction: column; isolation: isolate">
+<img class="ax-kb" src="./50061ee76e170f59da53b28521a32f4e.jpg" alt="" aria-hidden="true" width="1188" height="888" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,8,24,.55) 0%, rgba(6,8,24,.05) 28%, rgba(6,8,24,.25) 58%, #060818 100%), linear-gradient(90deg, rgba(6,8,24,.82) 0%, rgba(6,8,24,.35) 48%, rgba(6,8,24,0) 75%)"></div>
 <header style="border-bottom: 1px solid #1A1F42; position: relative; z-index: 2">
 <nav style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
@@ -87,56 +107,99 @@ html.pg-leave::after{opacity:1;animation:none}
 </div>
 </nav>
 </header>
-
-<section style="position: relative; overflow: hidden; border-bottom: 1px solid #1A1F42">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 55% 70% at 80% 30%, rgba(94,200,255,.12), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 80%, rgba(201,168,255,.10), transparent 70%)"></div>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 22px">
+<section style="flex: 1; display: flex; align-items: flex-end; width: 100%">
+<div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 24px 72px; display: flex; flex-direction: column; gap: 22px">
 <span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #7EE6D6">{{t.kicker}}</span>
-<h1 style="margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700">{{t.title}}</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #C9CEF0; max-width: 540px">{{t.lead}}</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px">
-<sc-for list="{{stats}}" as="st" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: rgba(11,15,34,.8); border: 1px solid #1E2448"><span class="mono" style="font-size: 20px; font-weight: 700; color: {{st.c}}">{{st.v}}</span><span style="font-size: 13px; color: #A3A9CF">{{st.k}}</span></div></sc-for>
+<h1 class="ax-h" style="margin: 0; font-size: clamp(48px, 7.4vw, 96px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; max-width: 900px; text-shadow: 0 0 40px rgba(157,180,255,.45), 0 2px 24px rgba(0,0,0,.6)">{{t.title}}</h1>
+<p style="margin: 0; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.85; color: #DCE0FF; max-width: 600px; text-shadow: 0 1px 16px rgba(0,0,0,.7)">{{t.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: rgba(8,10,28,.5); border: 1px solid rgba(157,180,255,.2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px)"><span class="mono" style="font-size: 20px; font-weight: 700; color: {{st.c}}">{{st.v}}</span><span style="font-size: 13px; color: #C9CEF0">{{st.k}}</span></div></sc-for>
 </div>
-</div>
-<img src="./c9c5b64103ce55f12cf8c19608a8f303.jpg" alt="{{t.alt}}" width="1200" height="800" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #262C55; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 80px rgba(157,180,255,.10)">
+<span style="font-size: 12px; color: #8088B8">{{t.heroCr}}</span>
 </div>
 </section>
+</div>
 
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px">
 
-<section style="padding: 88px 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k1}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
+<section style="padding: 64px 0 88px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k0}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h0}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p0}}</p></div>
+<ul class="ax-bento" style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{wins}}" as="w" hint-placeholder-count="4"><li class="{{w.cls}}"><img src="{{w.img}}" alt="{{w.alt}}" width="{{w.w}}" height="{{w.h}}" loading="lazy" style="object-position: {{w.pos}}"><div style="padding: 24px 26px; display: flex; flex-direction: column; gap: 8px; max-width: 640px"><span class="mono" style="font-size: 11px; letter-spacing: 0.16em; color: {{w.c}}">{{w.sub}}</span><span style="font-size: 22px; font-weight: 700; text-shadow: 0 0 18px rgba(0,0,0,.6)">{{w.k}}</span><span style="font-size: 14px; line-height: 1.7; color: #D3D7F5">{{w.v}}</span><span style="display: flex; gap: 8px; font-size: 13px; line-height: 1.6; color: {{w.c}}"><span aria-hidden="true">✦</span><span>{{w.link}}</span></span></div></li></sc-for>
+</ul>
+<span style="font-size: 12px; color: #6E76A8">{{t.credit}}</span>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k1}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
-<sc-for list="{{logs}}" as="lg" hint-placeholder-count="2"><li style="display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid #1E2448"><span class="mono" style="font-size: 14px; color: #7EE6D6">{{lg.d}}</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">{{lg.k}}</span><span style="font-size: 15px; line-height: 1.75; color: {{lg.vc}}">{{lg.v}}</span></span></li></sc-for>
+<sc-for list="{{logs}}" as="lg" hint-placeholder-count="3"><li style="display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid rgba(120,132,210,.16)"><span class="mono" style="font-size: 14px; color: #7EE6D6">{{lg.d}}</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">{{lg.k}}</span><span style="font-size: 15px; line-height: 1.75; color: {{lg.vc}}">{{lg.v}}</span></span></li></sc-for>
 </ol>
 </section>
 
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k2}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k2}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px">
-<sc-for list="{{cards}}" as="cd" hint-placeholder-count="4"><li class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{cd.c}}">{{cd.tag}}</span><span style="font-size: 18px; font-weight: 700">{{cd.k}}</span><span style="font-size: 14.5px; line-height: 1.7; color: {{cd.vc}}">{{cd.v}}</span></li></sc-for>
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="3"><li class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{cd.c}}">{{cd.tag}}</span><span style="font-size: 18px; font-weight: 700">{{cd.k}}</span><span style="font-size: 14.5px; line-height: 1.7; color: {{cd.vc}}">{{cd.v}}</span></li></sc-for>
 </ul>
 </section>
 
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k3}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
-<sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
+<sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
 </ol>
 </section>
 
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k4}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h4}}</h2></div>
-<a href="Philo.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 32px 36px; border-radius: 14px; text-decoration: none; color: #EEF0FF; background: radial-gradient(ellipse at 90% 0%, rgba(94,200,255,.14), transparent 60%), #0B0F22; border: 1px solid #262C55">
-<span style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="font-family: 'Noto Serif TC', serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.5">{{t.q}}</span><span style="font-size: 14px; color: #A3A9CF">{{t.qFrom}}</span></span>
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k5}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h5}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p5}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; align-items: start">
+<div class="pg-card" style="gap: 14px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #9DB4FF">{{t.nA}}</span><span style="font-size: 15px; line-height: 1.75; color: #C9CEF0">{{t.nAp}}</span>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6"><thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 1px solid #2A3166; color: #A3A9CF; font-weight: 500; white-space: nowrap">{{t.thA}}</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 1px solid #2A3166; color: #A3A9CF; font-weight: 500">{{t.thB}}</th></tr></thead><tbody><sc-for list="{{bands}}" as="bd" hint-placeholder-count="8"><tr><td style="padding: 8px 10px; border-bottom: 1px solid rgba(120,132,210,.14); white-space: nowrap; color: #EEF0FF">{{bd.k}}</td><td style="padding: 8px 10px; border-bottom: 1px solid rgba(120,132,210,.14); color: #C9CEF0">{{bd.v}}</td></tr></sc-for></tbody></table></div>
+<span style="font-size: 14px; line-height: 1.75; color: #A3A9CF">{{t.nAq}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="pg-card" style="gap: 12px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #FFD38A">{{t.nB}}</span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.75; color: #C9CEF0"><sc-for list="{{ns}}" as="x" hint-placeholder-count="2"><li><b style="color: #EEF0FF">{{x.k}}</b>：{{x.v}}</li></sc-for></ul>
+<span style="font-size: 14px; font-weight: 700; color: #EEF0FF">{{t.nBl}}</span>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.7; color: #C9CEF0"><sc-for list="{{layers}}" as="x" hint-placeholder-count="4"><li><b style="color: #EEF0FF">{{x.k}}</b>：{{x.v}}</li></sc-for></ol>
+<span style="font-size: 14px; line-height: 1.75; color: #A3A9CF">{{t.nBn}}</span></div>
+<div class="pg-card" style="gap: 12px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #C9A8FF">{{t.nC}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{t.nCp}}</span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.7; color: #C9CEF0"><sc-for list="{{lc}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul></div>
+</div>
+</div>
+</section>
+</div>
+
+<section style="position: relative; overflow: hidden; isolation: isolate; margin: 24px 0; min-height: 560px; display: flex; align-items: center">
+<img src="./ddda4a8e57286176810310c48506c88d.jpg" alt="" aria-hidden="true" width="1488" height="837" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #060818 0%, rgba(6,8,24,.35) 22%, rgba(6,8,24,.45) 70%, #060818 100%), radial-gradient(ellipse 60% 70% at 50% 55%, rgba(6,8,24,.7), rgba(6,8,24,.1) 80%)"></div>
+<figure style="margin: 0 auto; max-width: 860px; padding: 96px 24px; display: flex; flex-direction: column; gap: 18px; text-align: center; align-items: center">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.24em; color: #FFD38A">{{t.refK}}</span>
+<blockquote style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(19px, 2.2vw, 26px); line-height: 2; color: #FFFFFF; text-shadow: 0 2px 24px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6)">{{t.ref}}</blockquote>
+<span style="font-size: 12px; color: #C9CEF0; text-shadow: 0 1px 8px rgba(0,0,0,.8)">{{t.refCr}}</span>
+</figure>
+</section>
+
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<section style="padding: 72px 0 88px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k6}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h6}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p6}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{book}}" as="pt" hint-placeholder-count="4"><div class="pg-card ax-part" style="gap: 12px; padding: 26px"><img src="{{pt.img}}" alt="" aria-hidden="true" width="{{pt.w}}" height="{{pt.h}}" loading="lazy"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{pt.c}}">{{pt.tag}}</span><span style="font-size: 19px; font-weight: 700">{{pt.k}}</span></span>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 24px"><sc-for list="{{pt.ch}}" as="ch" hint-placeholder-count="3"><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.65"><span class="mono" style="color: {{pt.c}}">{{ch.n}}</span><span><b style="color: #EEF0FF">{{ch.k}}</b><br><span style="color: #B4BADF">{{ch.v}}</span></span></li></sc-for></ol></div></sc-for>
+</div>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k4}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h4}}</h2></div>
+<a href="Philo.dc.html" class="ax-part" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 40px 40px; border-radius: 16px; text-decoration: none; color: #EEF0FF; background: rgba(11,15,34,.6); border: 1px solid rgba(157,180,255,.2)">
+<img src="./50061ee76e170f59da53b28521a32f4e.jpg" alt="" aria-hidden="true" width="1188" height="888" loading="lazy">
+<span style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="font-family: 'Noto Serif TC', serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.5; text-shadow: 0 2px 18px rgba(0,0,0,.6)">{{t.q}}</span><span style="font-size: 14px; color: #C9CEF0">{{t.qFrom}}</span></span>
 <span aria-hidden="true" style="font-size: 26px; color: #7EE6D6">→</span>
 </a>
 </section>
-
 </div>
 
-<section style="border-top: 1px solid #1A1F42; background: #03040D">
+<section style="position: relative; border-top: 1px solid rgba(120,132,210,.14); background: rgba(3,4,13,.85)">
 <a href="Eng.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
 <span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span><span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span></span>
 <span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
@@ -157,7 +220,7 @@ class Component extends DCLogic {
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
     const TBD = L('［待補充］', '[To be added]');
     const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
-    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(40,32,20,.55)' : 'rgba(11,15,34,.6)', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
     const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
     const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
     return {
@@ -166,42 +229,171 @@ class Component extends DCLogic {
       toEn: () => this.setState({ lang: 'en' }),
       zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
       zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      skyRef: this._skyRef || (this._skyRef = (el) => this.skyAttach(el)),
+      wins: [
+        { cls: 'ax-win ax-w1', img: './ddda4a8e57286176810310c48506c88d.jpg', w: 1488, h: 837, pos: '50% 35%', c: '#FFD38A', alt: L('韋伯望遠鏡拍攝的船底座星雲「宇宙懸崖」：橘色氣體山脊上方是藍色星空', 'Webb image of the Cosmic Cliffs in the Carina Nebula: orange ridges of gas beneath a blue starfield'), sub: L('NGC 3324・約 7,600 光年', 'NGC 3324 · ABOUT 7,600 LIGHT-YEARS'), k: L('宇宙懸崖・恆星的搖籃', 'Cosmic Cliffs · a stellar nursery'), v: L('年輕恆星的紫外光和星風，把氣體和塵埃雕成一道「懸崖」，裡面藏著正在誕生的恆星。', 'Ultraviolet light and winds from young stars carve gas and dust into a “cliff” that hides stars still being born.'), link: L('對照筆記：紅外天文學——韋伯用紅外線看穿塵埃。', 'From my notes: infrared astronomy — Webb sees through the dust.') },
+        { cls: 'ax-win ax-w2', img: './ef237c9cc7a8a2649abb380bafddacc8.jpg', w: 1246, h: 831, pos: '50% 50%', c: '#7EE6D6', alt: L('韋伯望遠鏡拍攝的南環狀星雲：藍色中心外圍著橘色氣體殼', 'Webb image of the Southern Ring Nebula: a blue centre wrapped in an orange shell of gas'), sub: L('NGC 3132・約 2,500 光年', 'NGC 3132 · ABOUT 2,500 LIGHT-YEARS'), k: L('南環狀星雲・恆星的告別', 'Southern Ring · a star’s farewell'), v: L('一顆類似太陽的恆星在生命末期拋出的氣體殼，中心留下白矮星。', 'The shell of gas a Sun-like star threw off at the end of its life, with a white dwarf left at the centre.'), link: L('對照筆記：質量更大的恆星死去時，核心會塌縮成中子星。', 'From my notes: when a heavier star dies, its core collapses into a neutron star.') },
+        { cls: 'ax-win ax-w3', img: './bf84b2916a3d0c2d8c6eb484731a68c5.jpg', w: 1080, h: 1035, pos: '55% 40%', c: '#C9A8FF', alt: L('韋伯望遠鏡拍攝的史蒂芬五重星系：五個星系彼此靠近、互相拉扯', 'Webb image of Stephan’s Quintet: five galaxies close together, pulling on one another'), sub: L('史蒂芬五重星系・約 2.9 億光年', 'STEPHAN’S QUINTET · ABOUT 290 MILLION LIGHT-YEARS'), k: L('五重星系・宇宙的碰撞', 'Stephan’s Quintet · galaxies colliding'), v: L('其中四個星系被重力綁在一起，互相拉扯、碰撞；最左邊那個其實近得多，只是剛好在同一個方向。', 'Four of these galaxies are bound by gravity, tugging at and colliding with one another; the one on the left is much closer and only lines up by chance.'), link: L('對照筆記：碰撞產生的震波把星系之間的氣體加熱到上百萬度，要用 X 光才看得到。', 'From my notes: the collision’s shock wave heats the gas between the galaxies to millions of degrees — visible only in X-rays.') },
+        { cls: 'ax-win ax-w4', img: './50061ee76e170f59da53b28521a32f4e.jpg', w: 1188, h: 888, pos: '50% 50%', c: '#9DB4FF', alt: L('仙女座星系的藝術風格圖：傾斜的螺旋星系，中心發出金色光芒', 'Stylised image of the Andromeda Galaxy: a tilted spiral with a golden glowing core'), sub: L('M31・約 250 萬光年', 'M31 · ABOUT 2.5 MILLION LIGHT-YEARS'), k: L('仙女座星系・最近的大鄰居', 'Andromeda · our big neighbour'), v: L('離銀河系最近的大型螺旋星系，也是肉眼能看到最遠的天體之一。', 'The nearest large spiral galaxy to the Milky Way, and one of the most distant things visible to the naked eye.'), link: L('對照筆記：可見光天文學——一切從肉眼開始。', 'From my notes: optical astronomy — it all began with the naked eye.') }
+      ],
       stats: [
         { v: '1', k: L('讀過的論文', 'Papers read'), c: '#7EE6D6' },
-        { v: '2026.11', k: L('開始時間', 'Started'), c: '#9DB4FF' },
-        { v: L('進行中', 'Ongoing'), k: L('狀態', 'Status'), c: '#FFD38A' }
+        { v: '17', k: L('導讀中的章節', 'Chapters in my reading guide'), c: '#9DB4FF' },
+        { v: '2026.11', k: L('正式開始', 'Started formally'), c: '#FFD38A' }
       ],
       logs: [
-        LG('2026.11', L('讀了第一篇天文論文', 'Read my first astronomy paper'), L('在第 3 週的自主時間讀完一篇天文論文，這是我自學天文學的起點。', 'In week 3’s independent study time I read an astronomy paper — the starting point of teaching myself astronomy.')),
-        LG('2026.11', L('論文題目與筆記', 'Paper title and notes'), TBD)
+        LG('2026.11', L('讀了第一篇天文論文', 'Read my first astronomy paper'), L('在第 3 週的自主時間讀完一篇天文論文，這是我正式自學天文學的起點。', 'In week 3’s independent study time I read an astronomy paper — the formal start of teaching myself astronomy.')),
+        LG('2026.12.01', L('天文學的分類、中子星、光變曲線', 'Branches of astronomy, neutron stars, light curves'), L('整理天文學的觀測與理論分支，認識脈衝星、磁星和中子星的分層，以及怎麼用光變曲線讀出天體的變化。筆記在下面的「學習筆記」。', 'Mapped the observational and theoretical branches of astronomy, met pulsars, magnetars and the layers of a neutron star, and learned how light curves show a body changing over time. Notes are below.')),
+        LG('2026.12.01', L('開始讀《X 光宇宙》', 'Started “Exploring the X-ray Universe”'), L('用自己的話把 Seward 與 Charles 的《Exploring the X-ray Universe》（第二版）整理成高中生版導讀，17 章分成四大部分，從近到遠。', 'Retold Seward & Charles’s “Exploring the X-ray Universe” (2nd ed.) in my own words as a high-school reading guide: 17 chapters in four parts, from near to far.'))
       ],
       cards: [
-        CD('#7EE6D6', 'DONE', L('讀天文論文', 'Reading astronomy papers'), L('讀完第一篇，開始習慣論文的結構和用語。', 'Finished the first one and started getting used to how papers are structured and worded.')),
-        CD('#FFD38A', 'NOW', L('正在學的主題', 'What I’m learning now'), TBD),
+        CD('#7EE6D6', 'NOW', L('中子星與 X 光天文學', 'Neutron stars and X-ray astronomy'), L('脈衝星、磁星、中子星的分層，還有用 X 光看宇宙裡最熱、最快、重力最深的地方。', 'Pulsars, magnetars and neutron-star layers, and using X-rays to see the hottest, fastest and deepest-gravity places in the universe.')),
+        CD('#FFD38A', 'READING', L('《X 光宇宙》導讀', 'X-ray Universe reading guide'), L('照原書章節，用自己的話重講，例子和計算重新設計成高中程度。', 'Following the original chapters, retold in my own words with examples and calculations redesigned for high school.')),
         CD('#9DB4FF', 'TOOLS', L('用到的數學與物理', 'Maths and physics I use'), L('微積分、複數和近代物理，記錄在「高階物理與數學學習歷程」。', 'Calculus, complex numbers and modern physics — recorded in my Physics & Math Journal.'))
       ],
       road: [
-        RD(L('完成', 'DONE'), L('第一篇論文', 'First paper'), L('讀完一篇天文論文。', 'Read one astronomy paper.'), 'done'),
-        RD(L('進行中', 'NOW'), L('整理筆記', 'Writing up notes'), TBD, 'now'),
-        RD(L('下一步', 'NEXT'), L('下一個主題', 'Next topic'), TBD, 'todo'),
-        RD(L('目標', 'GOAL'), L('長期目標', 'Long-term goal'), TBD, 'todo')
+        RD(L('完成', 'DONE'), L('天文學地圖', 'Map of astronomy'), L('天文學的分類、第一篇論文。', 'Branches of astronomy; first paper.'), 'done'),
+        RD(L('進行中', 'NOW'), L('中子星與光變曲線', 'Neutron stars & light curves'), L('脈衝星、磁星、中子星分層。', 'Pulsars, magnetars, neutron-star layers.'), 'now'),
+        RD(L('下一步', 'NEXT'), L('《X 光宇宙》第 8–12 章', 'X-ray Universe ch. 8–12'), L('恆星的死亡、雙星與吸積。', 'Stellar death, binaries and accretion.'), 'todo'),
+        RD(L('目標', 'GOAL'), L('重新闡述宇宙', 'Retelling the universe'), L('結合量子力學與各領域的視角，重新闡述這一切。', 'Bring quantum mechanics and other fields together to tell it all anew.'), 'todo')
+      ],
+      bands: [
+        { k: L('無線電天文學', 'Radio'), v: L('超新星、星際氣體、脈衝星、活躍星系核', 'Supernovae, interstellar gas, pulsars, active galactic nuclei') },
+        { k: L('紅外天文學', 'Infrared'), v: L('太冷、發不出可見光的天體：行星、星周盤、被塵埃擋住的星雲', 'Bodies too cold to glow visibly: planets, circumstellar discs, dust-hidden nebulae') },
+        { k: L('可見光天文學', 'Optical'), v: L('最古老的天文學，從肉眼開始', 'The oldest astronomy, starting with the naked eye') },
+        { k: L('紫外線天文學', 'Ultraviolet'), v: L('又熱又藍的恆星（OB 星）的熱輻射與發射線', 'Thermal radiation and emission lines of hot blue OB stars') },
+        { k: L('X 射線天文學', 'X-ray'), v: L('上百萬度的熱氣體、吸積中的中子星與黑洞', 'Million-degree gas; accreting neutron stars and black holes') },
+        { k: L('伽馬射線天文學', 'Gamma-ray'), v: L('最高能的現象，例如伽馬射線爆', 'The most energetic events, such as gamma-ray bursts') },
+        { k: L('非電磁波觀測', 'Non-EM'), v: L('微中子、重力波、宇宙射線', 'Neutrinos, gravitational waves, cosmic rays') },
+        { k: L('天體測量學與天體力學', 'Astrometry & celestial mechanics'), v: L('天體的位置與運動', 'Positions and motions of celestial bodies') }
+      ],
+      ns: [
+        { k: L('脈衝星', 'Pulsar'), v: L('快速自轉的中子星，輻射像燈塔一樣掃過地球。週期從幾毫秒到十幾秒，常見約 1 秒。', 'A fast-spinning neutron star whose beam sweeps Earth like a lighthouse; periods from milliseconds to over ten seconds, typically about one.') },
+        { k: L('磁星', 'Magnetar'), v: L('磁場約 10¹¹ 特斯拉，大約是普通中子星的 1000 倍；自轉週期較長（約 2–12 秒）。小型伽馬射線爆發常見，非常強的「巨型閃焰」很罕見，到 2010 年左右只記錄過三次（1979、1998、2004）。', 'A field of about 10¹¹ tesla, roughly 1,000 times an ordinary neutron star’s; slower spin (about 2–12 s). Small gamma-ray bursts are common; giant flares are rare — only three recorded by around 2010 (1979, 1998, 2004).') }
+      ],
+      layers: [
+        { k: L('外殼', 'Outer crust'), v: L('原子核加上電子排成的晶格，越往深處，原子核越富含中子', 'A lattice of nuclei and electrons; nuclei grow richer in neutrons with depth') },
+        { k: L('內殼', 'Inner crust'), v: L('原子核、自由中子（超流體）和電子', 'Nuclei, free (superfluid) neutrons and electrons') },
+        { k: L('外核', 'Outer core'), v: L('大部分是中子，加上少量質子和電子', 'Mostly neutrons, with a few protons and electrons') },
+        { k: L('內核', 'Inner core'), v: L('成分還不知道，可能有超子或夸克物質', 'Composition unknown — perhaps hyperons or quark matter') }
+      ],
+      lc: [
+        L('可能是週期性的，例如自轉、雙星互相遮擋（食）', 'Periodic, as with rotation or eclipsing binaries'),
+        L('也可能是非週期性的，例如爆發、閃焰', 'Or aperiodic, as with outbursts and flares'),
+        L('在行星科學裡，可以用光變曲線估計小行星、衛星或彗核的自轉週期', 'In planetary science, light curves give the spin periods of asteroids, moons and comet nuclei')
+      ],
+      book: [
+        { img: './50061ee76e170f59da53b28521a32f4e.jpg', w: 1188, h: 888, c: '#9DB4FF', tag: L('第一部分・第 1–3 章', 'PART 1 · CH 1–3'), k: L('基礎：X 光怎麼被發現、怎麼產生、怎麼偵測', 'Foundations: how X-rays were found, made and detected'), ch: [{ n: '1', k: 'X 光天文學的誕生', v: '大氣擋掉了所有宇宙 X 光，這門學問要等到火箭出現才開始。' }, { n: '2', k: 'X 光怎麼產生、怎麼和物質作用', v: '看光譜形狀，就能分辨 X 光是熱出來的，還是被高速粒子打出來的。' }, { n: '3', k: '工具與技術', v: 'X 光不能用一般鏡子聚焦，只能用「掠射」。' }] },
+        { img: './ddda4a8e57286176810310c48506c88d.jpg', w: 1488, h: 837, c: '#7EE6D6', tag: L('第二部分・第 4–7 章', 'PART 2 · CH 4–7'), k: L('近處：太陽系、星際物質與恆星', 'Nearby: the solar system, interstellar matter and stars'), ch: [{ n: '4', k: '太陽系的 X 光', v: '行星本身不夠熱，它們的 X 光幾乎都是「借」太陽的。' }, { n: '5', k: '星際物質的吸收與散射', v: '恆星之間的氣體和塵埃會改變 X 光，X 光反過來能「秤」這些物質。' }, { n: '6', k: '恆星的日冕', v: '像太陽這樣的恆星幾乎都有百萬度的日冕，亮度跟自轉速度有關。' }, { n: '7', k: '早型星（大質量 O 型星）', v: '大質量恆星的 X 光來自「風」，不是磁場加熱的日冕。' }] },
+        { img: './ef237c9cc7a8a2649abb380bafddacc8.jpg', w: 1246, h: 831, c: '#FFD38A', tag: L('第三部分・第 8–12 章', 'PART 3 · CH 8–12'), k: L('恆星的死亡、雙星與吸積', 'Stellar death, binaries and accretion'), ch: [{ n: '8', k: '超新星爆炸與殘骸', v: '殘骸是被震波加熱到上千萬度的氣體，X 光能直接看到它的元素成分。' }, { n: '9', k: '中子星、脈衝星與脈衝星風星雲', v: '中子星是一顆城市大小、比太陽還重、每秒轉幾十到幾百圈的原子核。' }, { n: '10', k: '激變變星（白矮星在吸）', v: '白矮星吸積比較溫和，但會出現兩種不同的爆發。' }, { n: '11', k: 'X 光雙星（中子星在吸）', v: '中子星吸積是銀河系裡最亮的 X 光源，Sco X-1 就是這一類。' }, { n: '12', k: '黑洞 X 光雙星', v: '要證明是黑洞，關鍵是量出緻密天體超過中子星的質量上限（約 3 倍太陽質量）。' }] },
+        { img: './bf84b2916a3d0c2d8c6eb484731a68c5.jpg', w: 1080, h: 1035, c: '#C9A8FF', tag: L('第四部分・第 13–17 章', 'PART 4 · CH 13–17'), k: L('遠方：星系、星系團與宇宙背景', 'Far away: galaxies, clusters and the cosmic background'), ch: [{ n: '13', k: '正常星系與星暴星系', v: '一個星系的 X 光，是它所有 X 光雙星、超新星殘骸和熱氣體的總和。' }, { n: '14', k: '活躍星系核（AGN）', v: '超大質量黑洞吸積時，一個核心就能比整個星系的千億顆星還亮。' }, { n: '15', k: '星系團', v: '星系團大部分可見物質在星系之間一億度的熱氣體裡，只有 X 光看得到。' }, { n: '16', k: 'X 光背景輻射', v: '天空每個方向都有微弱的 X 光，絕大部分是遙遠 AGN 疊在一起。' }, { n: '17', k: '伽瑪射線爆', v: '宇宙中最強的爆炸，X 光餘暉是找到它們的關鍵。' }] }
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        kicker: 'SELF-STUDY // ASTRONOMY · 2026.11',
+        kicker: 'SELF-STUDY // ASTRONOMY · SINCE 2026.11',
         title: L('天文學自主學習', 'Astronomy Self-study'),
-        lead: L('STARNING 的名字來自星辰。這一頁記錄我在課堂之外自學天文學的過程：讀過的論文、正在學的觀念，還有從星空延伸出來的問題。', 'STARNING takes its name from the stars. This page records how I’m teaching myself astronomy outside class: the papers I read, the ideas I’m learning, and the questions the sky raises.'),
+        lead: L('從幼兒園開始，我就喜歡看宇宙裡的光與星。現在第一次正式走進天文學：從天文學的分類、中子星，到用 X 光看見宇宙最極端的地方。', 'I’ve loved the light of stars and space since kindergarten. Now I’m entering astronomy properly for the first time: from the branches of the field and neutron stars to seeing the universe’s most extreme places in X-rays.'),
         alt: L('星空中環繞行星的軌道插圖', 'Illustration of orbits around a planet against a starry sky'),
+        k0: '00 · WINDOWS', h0: L('宇宙之窗', 'Windows on the universe'), p0: L('四張讓我停下來看很久的宇宙影像。每一張都連回我正在學的東西。', 'Four images of the universe I could stare at for hours — each one links back to something I’m learning.'),
+        credit: L('三張韋伯太空望遠鏡影像：NASA, ESA, CSA, STScI。仙女座星系為藝術風格處理圖。', 'Three James Webb Space Telescope images: NASA, ESA, CSA, STScI. The Andromeda image is a stylised rendering.'),
+        heroCr: L('背景：仙女座星系（藝術風格處理圖）', 'Background: the Andromeda Galaxy (stylised rendering)'),
+        refCr: L('背景：船底座星雲「宇宙懸崖」・NASA, ESA, CSA, STScI', 'Background: the Cosmic Cliffs, Carina Nebula · NASA, ESA, CSA, STScI'),
         k1: '01 · LOG', h1: L('學習紀錄', 'Learning log'), p1: L('每讀完一篇、想通一件事，就記在這裡。', 'Every paper finished and every idea that clicks goes here.'),
-        k2: '02 · FOCUS', h2: L('目前的學習重點', 'Current focus'), p2: L('完成了什麼、正在學什麼、用到哪些工具。', 'What’s done, what I’m on now, and the tools I use.'),
+        k2: '02 · FOCUS', h2: L('目前的學習重點', 'Current focus'), p2: L('正在學什麼、在讀什麼、用到哪些工具。', 'What I’m learning, what I’m reading, and the tools I use.'),
         k3: '03 · ROADMAP', h3: L('接下來的路線', 'What comes next'),
-        k4: '04 · QUESTION', h4: L('從星空延伸出來的問題', 'A question the sky raised'),
+        k5: '04 · NOTES', h5: L('學習筆記・12/1', 'Notes · 1 Dec'), p5: L('天文學的分類、中子星、光變曲線。', 'Branches of astronomy, neutron stars, light curves.'),
+        nA: L('天文學的分類', 'BRANCHES OF ASTRONOMY'), nAp: L('天文學分成「觀測」和「理論」兩大類。觀測天文學依照用什麼「光」來看分成：', 'Astronomy splits into observation and theory. Observational astronomy is divided by the kind of “light” it looks with:'),
+        thA: L('領域', 'Field'), thB: L('看什麼', 'What it sees'),
+        nAq: L('理論天文學分成：太陽天文學、行星科學、恆星天文學、銀河系天文學、星系天文學、物理宇宙學。', 'Theoretical astronomy covers solar astronomy, planetary science, stellar astronomy, Galactic astronomy, extragalactic astronomy and physical cosmology.'),
+        nB: L('今天的主題：中子星', 'TODAY’S TOPIC: NEUTRON STARS'), nBl: L('中子星的分層（由外往內）', 'Layers of a neutron star (outside in)'),
+        nBn: L('中子是怎麼來的：恆星核心塌縮時，電子被壓進質子裡變成中子，這是逆 β 衰變（電子捕獲）。', 'Where the neutrons come from: when a stellar core collapses, electrons are forced into protons to make neutrons — inverse beta decay (electron capture).'),
+        nC: L('光變曲線', 'LIGHT CURVES'), nCp: L('在某一個波段（例如 X 光或可見光）測量天體亮度隨時間變化的圖，是時間的函數。', 'A plot of a body’s brightness over time in one band (X-ray or visible, say) — brightness as a function of time.'),
+        refK: L('今日反思', 'TODAY’S REFLECTION'),
+        ref: L('接觸天文這個領域是從我幼兒園開始的，並不是現在才突然冒出的興趣。平常我也喜歡看宇宙裡的光與星，真的很美。今天第一次正式進入這個領域，感覺並不陌生，倒是有一種很熟悉的感覺。我想好好鑽研這個領域，結合量子力學與各個領域的視角，重新闡述這一切。', 'Astronomy has been with me since kindergarten; it isn’t a sudden new interest. I love looking at the light of the stars — it is truly beautiful. Entering the field properly for the first time today didn’t feel strange; it felt familiar. I want to study it deeply and, bringing in quantum mechanics and the views of other fields, tell it all anew.'),
+        k6: '05 · READING MAP', h6: L('閱讀地圖：《X 光宇宙》', 'Reading map: The X-ray Universe'), p6: L('Seward 與 Charles《Exploring the X-ray Universe》（第二版，2010）。我用自己的話整理成高中生版導讀：用 X 光當眼睛，找出宇宙中被加熱到上百萬度、或被加速到接近光速的地方，再反推那裡發生了什麼物理。', 'Seward & Charles, “Exploring the X-ray Universe” (2nd ed., 2010), retold in my own words as a high-school guide: using X-rays as eyes to find where matter is heated to millions of degrees or pushed close to light speed, and working back to the physics there.'),
+        k4: '06 · QUESTION', h4: L('從星空延伸出來的問題', 'A question the sky raised'),
         q: L('如果宇宙是靜止的，時間從哪裡來？', 'If the universe stands still, where does time come from?'),
         qFrom: L('也寫在「哲學筆記」裡 →', 'Also in my Philosophy Notebook →'),
         nextK: L('也在自學', 'Also learning'),
-        nextV: L('英文自主學習', 'English Self-study')
+        nextV: L('英文自主學習', 'English Self-study'),
       }
     };
+  }
+  componentWillUnmount() { this.skyAttach(null); }
+  skyAttach(cv) {
+    const S = this._sk || (this._sk = {});
+    if (S.cv === cv) return;
+    if (S.cleanup) { S.cleanup(); S.cleanup = null; }
+    S.cv = cv;
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rnd = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const COL = ['220,228,255', '255,236,210', '200,214,255', '236,220,255', '190,240,235', '255,214,170'];
+    let W = 0, H = 0, dpr = 1, raf = 0, t = 0, last = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0, stars = [], shoot = null, nextShoot = 4;
+    const setup = () => {
+      W = window.innerWidth; H = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const n = Math.round(Math.min(360, Math.max(140, W * H / 5200)));
+      stars = [];
+      for (let i = 0; i < n; i++) {
+        const d = rnd(i + 3), big = rnd(i + 17) < 0.035;
+        stars.push({ x: rnd(i) * W, y: rnd(i + 1000) * H, z: big ? 0.6 : d < 0.6 ? 0.12 : d < 0.9 ? 0.3 : 0.55, r: big ? 1.6 + rnd(i + 9) * 1.2 : 0.4 + rnd(i + 8) * (d < 0.6 ? 0.6 : 1.1), a: big ? 0.95 : 0.3 + rnd(i + 77) * 0.6, c: COL[Math.floor(rnd(i + 31) * COL.length)], ph: rnd(i + 55) * 6.28, sp: 0.5 + rnd(i + 66) * 1.8, big, L: 10 + rnd(i + 21) * 18 });
+      }
+    };
+    const spike = (x, y, len, ang, a, c) => {
+      const dx = Math.cos(ang) * len, dy = Math.sin(ang) * len;
+      const g = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+      g.addColorStop(0, 'rgba(' + c + ',0)'); g.addColorStop(0.5, 'rgba(' + c + ',' + a + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(x - dx, y - dy); ctx.lineTo(x + dx, y + dy); ctx.stroke();
+    };
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const sy = window.scrollY || 0;
+      mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        let y = (s.y - sy * s.z * 0.35 + my * s.z * 26) % H; if (y < 0) y += H;
+        let x = (s.x + mx * s.z * 26) % W; if (x < 0) x += W;
+        const tw = reduce ? 0.85 : 0.55 + 0.45 * Math.sin(t * s.sp + s.ph);
+        const a = s.a * tw;
+        if (s.big) {
+          const R = s.r * 7;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+          g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(0.18, 'rgba(' + s.c + ',' + a * 0.55 + ')'); g.addColorStop(1, 'rgba(' + s.c + ',0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.2832); ctx.fill();
+          ctx.lineWidth = 1; const L = s.L * (0.75 + 0.25 * tw);
+          spike(x, y, L, Math.PI / 2, a * 0.9, s.c); spike(x, y, L * 0.9, Math.PI / 6, a * 0.75, s.c); spike(x, y, L * 0.9, -Math.PI / 6, a * 0.75, s.c);
+          ctx.lineWidth = 0.7; spike(x, y, L * 0.45, 0, a * 0.5, s.c);
+        } else {
+          ctx.fillStyle = 'rgba(' + s.c + ',' + a + ')';
+          ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.2832); ctx.fill();
+          if (s.r > 1) { ctx.fillStyle = 'rgba(' + s.c + ',' + a * 0.18 + ')'; ctx.beginPath(); ctx.arc(x, y, s.r * 3.2, 0, 6.2832); ctx.fill(); }
+        }
+      }
+      if (shoot) {
+        const p = shoot, k = p.age / p.life, hx = p.x + p.vx * p.age, hy = p.y + p.vy * p.age;
+        const fade = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
+        const g = ctx.createLinearGradient(hx, hy, hx - p.vx * 0.22, hy - p.vy * 0.22);
+        g.addColorStop(0, 'rgba(235,240,255,' + 0.85 * fade + ')'); g.addColorStop(1, 'rgba(157,180,255,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - p.vx * 0.22, hy - p.vy * 0.22); ctx.stroke();
+      }
+    };
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      if (shoot) { shoot.age += dt; if (shoot.age > shoot.life) shoot = null; }
+      else if (t > nextShoot) { const ang = 0.35 + Math.random() * 0.35, sp = 700 + Math.random() * 400; shoot = { x: Math.random() * W * 0.7, y: Math.random() * H * 0.4, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, age: 0, life: 0.9 }; nextShoot = t + 7 + Math.random() * 8; }
+      draw(); raf = requestAnimationFrame(loop);
+    };
+    const onResize = () => { setup(); if (reduce) draw(); };
+    const onScroll = () => { if (reduce) draw(); };
+    const onMove = (e) => { tmx = e.clientX / (W || 1) - 0.5; tmy = e.clientY / (H || 1) - 0.5; };
+    const onVis = () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!reduce && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    setup();
+    window.addEventListener('resize', onResize); window.addEventListener('scroll', onScroll, { passive: true }); document.addEventListener('visibilitychange', onVis);
+    if (!reduce) { window.addEventListener('pointermove', onMove, { passive: true }); raf = requestAnimationFrame(loop); } else draw();
+    S.cleanup = () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', onVis); };
   }
 }
 </script>
