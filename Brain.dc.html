@@ -66,6 +66,11 @@ html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 html.pg-leave::after{opacity:1;animation:none}
 @keyframes pgGlow{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
+.vx-in{font:inherit;font-size:16px;color:#EEF0FF;background:#060818;border:1px solid #2F366A;border-radius:10px;padding:12px 14px;min-height:48px;width:min(100%,320px);box-sizing:border-box}
+.vx-in:focus-visible{outline:2px solid #FFD38A;outline-offset:2px}
+.vx-btn{font:inherit;font-size:15px;font-weight:700;min-height:48px;padding:0 22px;border-radius:10px;border:none;background:#FFD38A;color:#060818;cursor:pointer}
+.vx-btn:disabled{opacity:.6;cursor:wait}
+.vx-ghost{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2F366A;background:transparent;color:#C9CEF0;cursor:pointer}
 </style>
 </helmet>
 <div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
@@ -103,12 +108,26 @@ html.pg-leave::after{opacity:1;animation:none}
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 112px">
+<sc-if value="{{vOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; padding: clamp(28px, 5vw, 56px); border-radius: 20px; border: 1.5px solid rgba(255,211,138,.4); background: radial-gradient(ellipse at 100% 0%, rgba(255,211,138,.08), transparent 60%), #0A0D24">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #FFD38A">{{v.inK}}</span><span style="font-size: clamp(22px, 2.6vw, 28px); font-weight: 700">{{vData.title}}</span></span><button type="button" class="vx-ghost" onClick="{{vLock}}">{{v.lock}}</button></div>
+<sc-for list="{{vData.sections}}" as="sx" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #1E2448"><span style="font-size: 18px; font-weight: 700">{{sx.h}}</span><span style="font-size: 15.5px; line-height: 1.85; color: #C9CEF0; white-space: pre-line">{{sx.p}}</span></div></sc-for>
+<span style="font-size: 13px; color: #6E76A8">{{v.note}} {{vData.updated}}</span>
+</div>
+</sc-if>
+<sc-if value="{{vShut}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: clamp(36px, 6vw, 72px) clamp(20px, 4vw, 48px); border-radius: 20px; border: 1.5px dashed #2F366A; background: #0A0D24; text-align: center">
 <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#FFD38A" stroke-width="3" stroke-linecap="round"><rect x="14" y="28" width="36" height="26" rx="6"></rect><path d="M22 28v-8a10 10 0 0 1 20 0v8"></path><circle cx="32" cy="41" r="3.5" fill="#FFD38A"></circle></svg>
 <h2 style="margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 700">{{t.lockH}}</h2>
 <p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.lockP}}</p>
 <span style="padding: 8px 18px; border-radius: 999px; border: 1px solid #2A3166; font-size: 14px; color: #A3A9CF">{{t.openWhen}}</span>
+<div style="width: min(100%, 520px); margin-top: 12px; padding-top: 24px; border-top: 1px solid #1E2448; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #FFD38A">{{v.k}}</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%"><label for="vx-pw" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{v.label}}</label><input id="vx-pw" class="vx-in" type="password" autocomplete="off" enterkeyhint="go" placeholder="{{v.ph}}" onKeyDown="{{vKey}}" onKeyUp="{{vStop}}" onKeyPress="{{vStop}}"><button type="button" class="vx-btn" onClick="{{vGo}}" disabled="{{vBusy}}">{{vBtn}}</button></div>
+<span role="status" aria-live="polite" style="min-height: 20px; font-size: 14px; color: #FF9DA7">{{vErr}}</span>
 </div>
+</div>
+</sc-if>
 </section>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
@@ -139,6 +158,15 @@ class Component extends DCLogic {
       toEn: () => this.setState({ lang: 'en' }),
       zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
       zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      vOpen: !!this.state.vData, vShut: !this.state.vData,
+      vData: this.state.vData || { title: '', sections: [], updated: '' },
+      vBusy: !!this.state.vBusy, vErr: this.state.vErr || '',
+      vBtn: this.state.vBusy ? L('解鎖中…', 'Unlocking…') : L('解鎖', 'Unlock'),
+      vStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      vKey: (e) => { if (e && e.stopPropagation) e.stopPropagation(); const ne = e && e.nativeEvent; if (e && e.key === 'Enter' && !(ne && (ne.isComposing || ne.keyCode === 229))) { e.preventDefault(); this.vTry(e.currentTarget, L); } },
+      vGo: (e) => { const box = e && e.currentTarget && e.currentTarget.parentNode; this.vTry(box ? box.querySelector('input') : null, L); },
+      vLock: () => this.setState({ vData: null, vErr: '' }),
+      v: { k: L('🔑 團隊內部入口', '🔑 TEAM ACCESS'), label: L('團隊密碼', 'Team password'), ph: L('輸入團隊密碼', 'Team password'), inK: L('🔓 團隊內部・已解鎖', '🔓 TEAM ONLY · UNLOCKED'), lock: L('重新上鎖', 'Lock again'), note: L('這段內容以密碼加密保存，關閉或重新整理頁面就會自動上鎖。最後更新：', 'Stored encrypted with the team password; it locks again when you close or reload the page. Last updated:') },
       meta: [
         { k: L('團隊', 'Team'), v: L('STARNING｜Yuyun Tsao、Bingyang Chen', 'STARNING · Yuyun Tsao, Bingyang Chen') },
         { k: L('目標', 'Target'), v: L('2028 國際科展', '2028 International Science Fair') },
@@ -156,6 +184,24 @@ class Component extends DCLogic {
         nextV: L('回到首頁', 'Back to home')
       }
     };
+  }
+  async vTry(inp, L) {
+    const pw = inp ? inp.value : '';
+    if (!pw) { this.setState({ vErr: L('請先輸入密碼。', 'Please enter the password.') }); return; }
+    if (!(window.crypto && crypto.subtle)) { this.setState({ vErr: L('這個瀏覽器不支援解密，請換一個瀏覽器。', 'This browser cannot decrypt; please try another.') }); return; }
+    this.setState({ vBusy: true, vErr: '' });
+    const V = {"s": "8GbgN7yst1Y+32wcjG92fA==", "i": "2dGf6ehnis1a71TQ", "c": "wAtmT5hJlECKUYxnSAoM+bkx2z/GtopevAw/beF2XzmhA8Zq2guKwEfE0n/7eDJbvnU1V9A8atvs8mFqjiEXi2Mo8gCRlr+UiLO39832+ctB50gxgtxr3w8HRYiculQN8avEKaSBFrCK4YNKrc3tEZvsTXCuh7axPOH20yAVGtuFj42TpiUXPBJTbDIxsN9kgvcCvnyPSg9WP0/nHmpub1kvTCVr9eT0qdxhU6bqsilnf2T1VBT/ajJOKR1/3ZCZQU1ysWhnCeVbxVxhDmEAgm4GTqbGDLdiBco7UPnsodK3Ie468FPVzZnx6gjDi8LfUqfE20XyooLMyj7BpG2bHjio9m13PWAKBhwkcu3mvgu+eyaBHVIOLFgXhC9ecrUEuNMGrpYUv7E9MniZ8htOyf07WNNC89TH2yriMlpjgGR7s+sv7geIyoytK8Q+3uWWsAYk2fJ6+fuDedMiV1HDaFIPqmFxdIrXU1L0P65pnapx46OQlSThh8hil3c4byadMvi+LXJ3kNbl2b8LGGtbvQp3vswB4/KuZpreezv9QRDSegiXeZpg4Hc=", "n": 600000};
+    const b = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(V.s), iterations: V.n, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(V.i) }, key, b(V.c));
+      const data = JSON.parse(new TextDecoder().decode(out));
+      if (inp) inp.value = '';
+      this.setState({ vBusy: false, vErr: '', vData: data });
+    } catch (err) {
+      this.setState({ vBusy: false, vErr: L('密碼不正確。', 'Wrong password.') });
+    }
   }
 }
 </script>
