@@ -16,6 +16,10 @@ if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
 var u;try{u=new URL(a.href,location.href)}catch(_){return}
 if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
 if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
 });})();
@@ -29,7 +33,8 @@ addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scr
 var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
 var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
 var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
-if(!id&&!(nav==='reload'&&saved>0))return;
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){
  if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
@@ -186,6 +191,7 @@ class Component extends DCLogic {
         title: L('走進天文學，也拿到學術倫理認證', 'Into astronomy, and an academic ethics certificate'),
         tags: X([L('天文', 'Astronomy'), L('學術倫理', 'Research ethics'), L('網站設計', 'Web design'), L('英文', 'English'), L('競賽', 'Competition')]),
         learn: X([
+          L('11/30 AREC 硬體最後收尾：完成組裝，包括接線和並聯', '30 Nov, AREC hardware: finished the final assembly, including the wiring and parallel connections'),
           L('12/1 天文學：中子星（脈衝星、磁星、中子星的分層）和光變曲線，也開始整理《X 光宇宙》的導讀', '1 Dec, astronomy: neutron stars (pulsars, magnetars and their layers) and light curves; also started a reading guide to “Exploring the X-ray Universe”'),
           L('12/1 網站：加入「天文學自主學習」頁面，並把成長星圖升級成 3D 星空', '1 Dec, website: added an Astronomy Self-study page and upgraded the growth star map to a 3D starfield'),
           L('12/1 通過 AREE 學術倫理認證，共 6 小時 40 分', '1 Dec: passed the AREE academic ethics certification, 6 h 40 min in total'),
@@ -212,6 +218,7 @@ class Component extends DCLogic {
           L('開始間隔複習：學新東西前，先做 5 題舊題目', 'Started spaced review: five old questions before anything new'),
           L('第一次測試 TASA Kibo 模擬器；用 AI 做了 3D 太空艙模擬任務和鏡頭追蹤', 'Tested the TASA Kibo simulator for the first time; used AI to build a 3D space-module mission with camera tracking'),
           L('讀了一篇天文論文', 'Read an astronomy paper'),
+          L('11/28 和隊友去香山，一起組裝 AREC 機器人的硬體', '28 Nov: went to Xiangshan with my teammate to assemble the AREC robot’s hardware together'),
           L('STARNING 網站：大幅提升質感和版面配置，加入學習歷程紀錄', 'STARNING website: big upgrade to quality and layout, and added the learning-journey record')
         ]),
         high: L('40 題總複習拿到 28/40（70%），是目前大型測驗最高的一次；斜率與一次項、複數全對。\n錯了三次的「週期性」這週終於全對，微分大致完成。', 'Scored 28/40 (70%) on the 40-question review — my best big test so far, with slopes, linear terms and complex numbers all correct.\nPeriodicity, which I’d missed three times, was finally all right this week; differentiation is mostly done.'),

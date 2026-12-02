@@ -16,6 +16,10 @@ if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
 var u;try{u=new URL(a.href,location.href)}catch(_){return}
 if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
 if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
 });})();
@@ -29,7 +33,8 @@ addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scr
 var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
 var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
 var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
-if(!id&&!(nav==='reload'&&saved>0))return;
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){
  if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
@@ -186,6 +191,7 @@ class Component extends DCLogic {
         title: L('一把乾不了的傘，變成一個新設計', 'An umbrella that never dries becomes a new design'),
         tags: X([L('產品設計', 'Product design'), L('發想', 'Ideation')]),
         learn: X([
+          L('12/1 通過 AREE 學術倫理認證，共 6 小時 20 分', '1 Dec: passed the AREE academic ethics certification, 6 h 20 min in total'),
           L('12/1 速乾傘・新設計：從「下雨天傘收著立在教室裡，從早上濕到放學」出發，畫出傘的結構、找出積水的位置', '1 Dec, quick-dry umbrella: starting from umbrellas that stand folded in class and stay wet all day, I sketched the structure and found where water collects'),
           L('12/1 查到市面上已經有靠特殊布料的速乾傘，所以把方向從「換布料」轉到「改結構」', '1 Dec: found that quick-dry umbrellas with special fabric already exist, so I shifted from changing the fabric to changing the structure'),
           L('在 Yuyun 帶領下完成發想第一步，作品放上 STARNING 網站', 'Finished step one of ideation with Yuyun’s guidance; the project is now on the STARNING website')
@@ -194,6 +200,20 @@ class Component extends DCLogic {
         hard: TBD,
         ref: TBD,
         next: L('把想法做出來：先測量一般折疊傘立著放要多久才乾，再畫結構草圖。', 'Make it real: first measure how long an ordinary folding umbrella takes to dry standing up, then sketch the structure.')
+      },
+      {
+        n: 2, range: '2026.11.23 – 11.29', c: '#C9A8FF',
+        title: L('能學多少就學多少', 'Learn as much as I can'),
+        tags: X([L('電子', 'Electronics'), L('機器人', 'Robotics'), L('英文', 'English'), L('數學', 'Maths')]),
+        learn: X([
+          L('老師講的人生大道理：能學多少就學多少，自己的能力在哪裡，就從哪裡學起', 'A life lesson from my teacher: learn as much as you can, and start from wherever your ability is'),
+          L('週六和隊友去香山組裝 AREC 機器人的硬體', 'On Saturday I went to Xiangshan with my teammate to assemble the AREC robot’s hardware'),
+          L('把音樂盒的電路板焊完', 'Finished soldering the music box circuit board')
+        ]),
+        high: L('終於把音樂盒的電路板焊完了！\n該交的作業基本上都完成了，抽查的也全部交了。國文習作都是滿分，很多科目的分數都很高，筆記也是。', 'Finally finished soldering the music box circuit board!\nI got basically all my homework done and handed in everything that was spot-checked. My Chinese workbook got full marks every time, lots of subjects scored high, and so did my notes.'),
+        hard: L('英文和數學。\n英文是單字太多（從小基礎沒打好）；數學是有一個單元真的學不會。', 'English and maths.\nIn English there are just too many words to learn (my foundation was never solid); in maths there’s one unit I really can’t get.'),
+        ref: L('雖然能力沒有很好，但肯學就很不錯了。\n\n我應該多看看英文書，這樣才能有更好的成就，需要每天讀一點英文來加強。', 'My ability isn’t great yet, but being willing to learn already counts for a lot.\n\nI should read more English books so I can achieve more; I need to read a little English every day to get stronger.'),
+        next: L('1. 買一本英文書準備托福，每天都讀一點\n2. 在網路上看電子配線圖，順便學基本名稱，之後看線路會更快、更方便', '1. Buy an English book to prepare for the TOEFL and read a little every day\n2. Look at electronics wiring diagrams online and learn the basic part names, so reading circuits later is quicker and easier')
       },
       {
         n: 1, range: '2026.11.16 – 11.22', c: '#FFD38A',

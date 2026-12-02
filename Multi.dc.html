@@ -16,6 +16,10 @@ if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
 var u;try{u=new URL(a.href,location.href)}catch(_){return}
 if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
 if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
 });})();
@@ -29,7 +33,8 @@ addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scr
 var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
 var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
 var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
-if(!id&&!(nav==='reload'&&saved>0))return;
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){
  if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
@@ -210,7 +215,7 @@ class Component extends DCLogic {
       { id: 'lead', no: '02', c: '#C9A8FF', en: 'LEADERSHIP', k: L('幹部經歷', 'Leadership roles'), d: L('班級、社團或學校活動中擔任的職務，以及做了哪些事。', 'Roles in class, clubs or school events, and what I did in them.'), items: [it(L('高一', 'Grade 10'), L('數學小老師', 'Maths class representative'), L('［負責的事・學到什麼］', '[What I did · what I learned]'))] },
       { id: 'club', no: '03', c: '#7EE6D6', en: 'CLUBS', k: L('社團活動', 'Clubs'), d: L('參加的社團、做過的成果與活動。', 'Clubs I’m in, and what we made or ran.'), items: [it(L('高一上', 'Grade 10'), L('資發社・第一次實體社課：科技垃圾桶', 'Information Development Club · First in-person session: Smart Bins'), L('各組提出不同的科技垃圾桶構想：有的設計越野輪胎，讓垃圾桶能適應校園地形；有的設計垃圾管道來儲存和運輸。獲選的隊伍會帶大家把垃圾桶做出來，實際用在學校裡；下次社課會繼續完善計畫。', 'Each group pitched a different smart bin: one used off-road wheels to handle the campus terrain, another designed a chute system to store and move rubbish. The winning team will lead everyone in building the bin for real use at school; next session we keep refining the plan.'), [{ src: './e9c60f653c833f6c570733275c1be713.jpg', cap: L('分組討論構想', 'Groups working on their ideas') }, { src: './e660ff976151aeda0fa17049ca33c35e.jpg', cap: L('上台報告垃圾桶的運作流程', 'Presenting how the bin works') }])] },
       { id: 'serve', no: '04', c: '#F28B82', en: 'SERVICE', k: L('志工服務', 'Volunteering'), d: L('服務的地點、時數，以及從中看見了什麼。', 'Where I served, for how many hours, and what I saw.'), items: [ph(L('［服務單位・時數・心得］', '[Organisation · hours · reflection]'))] },
-      { id: 'cert', no: '05', c: '#9DB4FF', en: 'CERTIFICATES', k: L('檢定證照', 'Certificates'), d: L('語言、程式或其他技能檢定。', 'Language, coding and other skill certificates.'), items: [it(L('高中以前', 'Before high school'), L('Yamaha 鋼琴檢定・6 級', 'Yamaha Piano Grade Exam · Grade 6'), L('四歲開始學鋼琴，依序通過 9、8、7、6 級（級數越小越高）。', 'Started piano at four, and passed Grades 9, 8, 7 and 6 in turn (lower numbers are higher levels).'))] },
+      { id: 'cert', no: '05', c: '#9DB4FF', en: 'CERTIFICATES', k: L('檢定證照', 'Certificates'), d: L('語言、程式或其他技能檢定。', 'Language, coding and other skill certificates.'), items: [it('2026.12.01', L('AREE 學術倫理認證・共 6 小時 40 分', 'AREE Academic Ethics Certification · 6 h 40 min'), L('在臺灣學術倫理教育資源中心（AREE）完成學術倫理線上課程並通過認證，為之後的科展研究做準備。', 'Completed the academic ethics online course at Taiwan’s Center for Academic Research Ethics Education (AREE) and passed the certification, in preparation for upcoming science fair research.')), it(L('高中以前', 'Before high school'), L('Yamaha 鋼琴檢定・6 級', 'Yamaha Piano Grade Exam · Grade 6'), L('四歲開始學鋼琴，依序通過 9、8、7、6 級（級數越小越高）。', 'Started piano at four, and passed Grades 9, 8, 7 and 6 in turn (lower numbers are higher levels).'))] },
       { id: 'self', no: '06', c: '#FFD38A', en: 'INDEPENDENT LEARNING', k: L('自主學習', 'Independent learning'), d: L('課堂之外，自己訂目標、自己找資源學習。', 'Beyond class: setting my own goals and finding my own resources.'), items: [
         { date: '2026.11 –', title: L('數學學習歷程', 'Math Journal'), d: L('微積分、複數、偏微分、尤拉公式，一路走到薛丁格方程式。', 'Calculus, complex numbers, partial derivatives and Euler’s formula, all the way to the Schrödinger equation.'), link: true, href: 'Math.dc.html', lk: L('打開數學學習歷程 →', 'Open the Math Journal →') },
         { date: '2026.11 –', title: L('每週學習歷程', 'Weekly Journal'), d: L('一週一頁，記下學了什麼和學習反思。', 'One page a week: what I learned and my reflections.'), link: true, href: 'Weekly.dc.html', lk: L('打開每週紀錄 →', 'Open the weekly log →') }
@@ -220,7 +225,7 @@ class Component extends DCLogic {
       { id: 'lead', no: '02', c: '#C9A8FF', en: 'LEADERSHIP', k: L('幹部經歷', 'Leadership roles'), d: L('班級、社團或學校活動中擔任的職務，以及做了哪些事。', 'Roles in class, clubs or school events, and what I did in them.'), items: [it(L('高一', 'Grade 10'), L('圖書股長', 'Class library officer'), L('［負責的事・學到什麼］', '[What I did · what I learned]'))] },
       { id: 'club', no: '03', c: '#7EE6D6', en: 'CLUBS', k: L('社團活動', 'Clubs'), d: L('參加的社團、做過的成果與活動。', 'Clubs I’m in, and what we made or ran.'), items: [it(L('高一', 'Grade 10'), L('電影社', 'Film Club'), L('［參加的活動・做過的成果］', '[Activities · what we made]'))] },
       { id: 'serve', no: '04', c: '#F28B82', en: 'SERVICE', k: L('志工服務', 'Volunteering'), d: L('服務的地點、時數，以及從中看見了什麼。', 'Where I served, for how many hours, and what I saw.'), items: [it(L('115 年', '2026'), L('協助 115 年生命教育學生講座', 'Helped run the 2026 student life-education talk'), L('［負責的工作・時數・心得］', '[Tasks · hours · reflection]'))] },
-      { id: 'cert', no: '05', c: '#9DB4FF', en: 'CERTIFICATES', k: L('檢定證照', 'Certificates'), d: L('技術士證照、語言或其他技能檢定。', 'Technician, language and other skill certificates.'), items: [ph(L('［證照名稱・級別，例：工業電子丙級］', '[Certificate · level, e.g. Industrial Electronics, Level C]'))] },
+      { id: 'cert', no: '05', c: '#9DB4FF', en: 'CERTIFICATES', k: L('檢定證照', 'Certificates'), d: L('技術士證照、語言或其他技能檢定。', 'Technician, language and other skill certificates.'), items: [it('2026.12.01', L('AREE 學術倫理認證・共 6 小時 20 分', 'AREE Academic Ethics Certification · 6 h 20 min'), L('在臺灣學術倫理教育資源中心（AREE）完成學術倫理線上課程並通過認證，為之後的科展研究做準備。', 'Completed the academic ethics online course at Taiwan’s Center for Academic Research Ethics Education (AREE) and passed the certification, in preparation for upcoming science fair research.'))] },
       { id: 'self', no: '06', c: '#FFD38A', en: 'INDEPENDENT LEARNING', k: L('自主學習', 'Independent learning'), d: L('課堂之外，自己訂目標、自己找資源學習。', 'Beyond class: setting my own goals and finding my own resources.'), items: [
         ph(L('［自學的主題・用什麼資源・學到哪裡］', '[Topic · resources · progress]')),
         { date: '2026.11 –', title: L('每週學習歷程', 'Weekly Journal'), d: L('一週一頁，記下學了什麼和學習反思。', 'One page a week: what I learned and my reflections.'), link: true, href: 'WeeklyB.dc.html', lk: L('打開每週紀錄 →', 'Open the weekly log →') }
@@ -242,11 +247,13 @@ class Component extends DCLogic {
         E(L('111 年', '2022–23'), L('學生美術比賽・漫畫類〈線上異想〉', 'Student Art Competition · Comics, “Online Fantasies”'), L('佳作\n色鉛筆、奇異筆・2023', 'Honourable Mention\nColoured pencil and marker · 2023')),
         E(L('—', '—'), L('新竹縣校園誠信漫畫比賽', 'Hsinchu County Campus Integrity Comic Competition'), L('第三名', '3rd place'))
       ] },
-      { k: L('音樂', 'Music'), c: '#7EE6D6', sub: L('7 到 12 歲在國小弦樂團拉小提琴；國中在管樂團擔任雙簧管首席。', 'Violin in my primary school string orchestra from age 7 to 12; principal oboe in my junior-high wind band.'), items: [
+      { k: L('音樂', 'Music'), c: '#7EE6D6', sub: L('4 歲進入 Yamaha 學鋼琴，12 歲通過六級檢定後結束；7 到 12 歲在國小弦樂團拉小提琴；國中在管樂團擔任雙簧管首席，也開始自學音樂創作與即興。', 'Started piano at Yamaha at 4 and finished at 12 after passing Grade 6; violin in my primary school string orchestra from age 7 to 12; principal oboe in my junior-high wind band, where I also began teaching myself composition and improvisation.'), items: [
+        E(L('4–12 歲', 'Age 4–12'), L('Yamaha 音樂教室・鋼琴', 'Yamaha Music School · piano'), L('檢定六級', 'Grade 6')),
         E(L('國小六年級', 'Grade 6'), L('新竹縣文化盃・小提琴', 'Hsinchu County Culture Cup · violin'), L('優等', 'Superior')),
         E(L('108–111 學年', '2019–2022'), L('新竹縣縣賽・國小團體 B 組（弦樂團）', 'Hsinchu County contest · primary ensemble, Group B (string orchestra)'), L('連續四年優等', 'Superior, four years running')),
         E(L('國中', 'Junior high'), L('第 9 屆新加坡管樂節・雙簧管首席', '9th Singapore Band Festival · principal oboe'), L('銅牌', 'Bronze')),
-        E(L('國中', 'Junior high'), L('嘉義管樂節', 'Chiayi Band Festival'), L('受邀演出兩次', 'Performed twice'))
+        E(L('國中', 'Junior high'), L('嘉義管樂節', 'Chiayi Band Festival'), L('受邀演出兩次', 'Performed twice')),
+        E(L('國中', 'Junior high'), L('自學音樂創作與即興', 'Self-taught composition and improvisation'), L('自學', 'Self-taught'))
       ] },
       { k: L('科學', 'Science'), c: '#9DB4FF', sub: L('對科學研究的興趣，從國小就開始了。', 'My interest in research started in primary school.'), items: [
         E(L('國小', 'Primary'), L('新竹縣第 62 屆國小科學展覽會〈破壁求膠〉', '62nd Hsinchu County Primary Science Fair, “Breaking the Wall for Gel”'), L('第二名\n最佳團隊合作獎', '2nd place\nBest Teamwork Award')),

@@ -16,6 +16,10 @@ if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
 var u;try{u=new URL(a.href,location.href)}catch(_){return}
 if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
 if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
 });})();
@@ -32,7 +36,8 @@ var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
 var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
 if(id&&nav==='navigate'&&!same){id='';try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
  if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);return}
-if(!id&&!(nav==='reload'&&saved>0))return;
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){
  if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
@@ -1208,7 +1213,7 @@ class Component extends DCLogic {
     const T = {
       duo: ['STARNING', 'STARNING'], trio: ['三人（Yuyun Tsao、Bingyang Chen 與其他隊友）', 'Team of 3 (Yuyun Tsao, Bingyang Chen and a teammate)'], solo: ['Yuyun Tsao', 'Yuyun Tsao'], none: ['—', '—'],
       prep: ['準備中', 'Preparing'], tbc: ['狀態待確認', 'Status TBC'], wait: ['已完成，待公布', 'Submitted, awaiting results'],
-      eval: ['評估中', 'Considering'], fail1: ['未過一審', 'Did not pass first round'], notSel: ['未入選', 'Not selected'], merit500: ['🏆 佳作（全國 500+ 組）', '🏆 Honourable Mention (500+ teams)'], r1out: ['第一輪止步', 'Out in round 1'], yyLin: ['STARNING', 'STARNING'], sitcon: ['準備中・2027/03/13 中央研究院', 'Preparing · 13 Mar 2027, Academia Sinica'], final1120: ['入選決賽・11/20 台南南科大', 'Finalist · final 20 Nov, Tainan'], natWin: ['🏆 全國優勝', '🏆 National Winner'], pass1: ['一審通過，決賽準備中', 'Passed first round, preparing for finals']
+      eval: ['評估中', 'Considering'], e0210: ['評估中・2027/02/10', 'Considering · 10 Feb 2027'], e0221: ['評估中・2027/02/21', 'Considering · 21 Feb 2027'], e0401: ['評估中・2027/04/01', 'Considering · 1 Apr 2027'], both: ['Yuyun Tsao、Bingyang Chen', 'Yuyun Tsao & Bingyang Chen'], fail1: ['未過一審', 'Did not pass first round'], notSel: ['未入選', 'Not selected'], merit500: ['🏆 佳作（全國 500+ 組）', '🏆 Honourable Mention (500+ teams)'], r1out: ['第一輪止步', 'Out in round 1'], yyLin: ['STARNING', 'STARNING'], sitcon: ['準備中・2027/03/13 中央研究院', 'Preparing · 13 Mar 2027, Academia Sinica'], final1120: ['入選決賽・11/20 台南南科大', 'Finalist · final 20 Nov, Tainan'], natWin: ['🏆 全國優勝', '🏆 National Winner'], pass1: ['一審通過，決賽準備中', 'Passed first round, preparing for finals']
     };
     const R = (n, g, zhName, enName, zhCat, enCat, team, note, hi) => ({ n, g, name: [zhName, enName], cat: [zhCat, enCat], team: T[team], note: T[note], hi: !!hi });
     const allRows = {
@@ -1222,7 +1227,13 @@ class Component extends DCLogic {
         R(18, 'live', '2028 國際科展', '2028 International Science Fair', '科學研究', 'Scientific Research', 'solo', 'prep'),
         R(14, 'live', 'MEC 創業競賽', 'MEC Entrepreneurship Competition', '創業', 'Entrepreneurship', 'trio', 'prep'),
         R(12, 'live', '第十三屆楊牧文學獎', '13th Yang Mu Literary Award', '文學創作', 'Creative Writing', 'solo', 'prep'),
+        R(29, 'live', '托福 TOEFL', 'TOEFL', '語言檢定', 'Language test', 'both', 'prep'),
         R(1, 'wait', '鳥取漫畫比賽', 'Tottori Manga Competition', '藝術創作', 'Art', 'solo', 'wait'),
+        R(24, 'maybe', 'Harvard Crimson Global Essay Competition', 'Harvard Crimson Global Essay Competition', '英文寫作', 'English Essay', 'duo', 'e0210'),
+        R(25, 'maybe', 'The Conrad Challenge 康萊德創新挑戰賽', 'The Conrad Challenge', '科技創新', 'Innovation', 'duo', 'eval'),
+        R(26, 'maybe', '再生元科學獎', 'Regeneron Science Award', '科學研究', 'Scientific Research', 'duo', 'eval'),
+        R(27, 'maybe', '藍海學生創業大賽', 'Blue Ocean Student Entrepreneurship Competition', '創業', 'Entrepreneurship', 'duo', 'e0221'),
+        R(28, 'maybe', 'TISDC 台灣國際學生創意設計大賽', 'TISDC Taiwan International Student Design Competition', '設計', 'Design', 'duo', 'e0401'),
         R(16, 'maybe', '第五屆荊山新創獎', '5th Jingshan Startup Award', '創業', 'Entrepreneurship', 'duo', 'eval'),
         R(17, 'maybe', '2026 全國 AI 專題創意競賽', '2026 National AI Project Competition', '資訊／AI', 'IT / AI', 'duo', 'eval'),
         R(19, 'maybe', '2026-2027 環境關懷友善設計競賽', '2026–2027 Environmentally Friendly Design Competition', '產品設計／永續', 'Product Design / Sustainability', 'duo', 'eval'),
@@ -1302,7 +1313,7 @@ class Component extends DCLogic {
         tlEv('11.07', 'TIRT 機器人 T1 賽車競技賽・第一次參賽', 'TIRT robotics: T1 Racing, our first robot race'),
         tlEv('11.13', '🏆 淨零綠生活〈菱光倚影〉全國優勝', '🏆 Caltrop Light & Shade wins a national award'),
         tlEv('11.20', '🏆 超夢大賞〈流〉決賽・佳作（500+ 組參賽）', '🏆 Flow wins an Honourable Mention at the Super Dream Award (500+ teams)', tlGold),
-        tlEv('12.01', '通過 AREE 學術倫理認證（共 6 小時 40 分）', 'Passed the AREE academic ethics certification (6 h 40 min)')
+        tlEv('12.01', '兩人都通過 AREE 學術倫理認證', 'Both passed the AREE academic ethics certification')
       ] },
       { year: '2027', grade: '', now: false, events: [
         tlEv('03.13', 'SITCON 2027 Demo 展・中央研究院', 'SITCON 2027 demo exhibition, Academia Sinica', tlGold),
@@ -1373,32 +1384,161 @@ class Component extends DCLogic {
       if (strong.length) return strong;
       return gWorks.map((w) => { const hay = gClean(w.zh.join('') + w.en.join('')); const hayW = (w.zh.join(' ') + ' ' + w.en.join(' ')).toLowerCase(); let sc = 0; qb.forEach((g) => { if (hay.indexOf(g) !== -1) sc++; }); qw.forEach((x) => { if (hayW.indexOf(x) !== -1) sc += 2; }); return { w, sc }; }).filter((x) => x.sc >= Math.max(2, Math.ceil((qb.length + qw.length * 2) * 0.5))).sort((x, y) => y.sc - x.sc).slice(0, 4);
     };
+    const pronOnly = () => false;
     const gAnswer = (q) => {
-      const s = q.toLowerCase();
-      if (/星圖|星座|成長|三年|星星|star ?map|constellation|growth/.test(s)) return { text: L('「三年成長星圖」把我們的每一件作品畫成一顆星，同一種能力的作品連成一個星座。目前高一點亮了 ' + smStars.length + ' 顆星、' + smDefs.length + ' 個星座：藝術座、文字座、科學座、程式座、設計座、機器人座和發明座。藍色是 Yuyun、金色是 Bingyang、白色是兩人合作，最大顆的紅星是得獎作品：〈菱光倚影〉和〈流〉。高二、高三的作品會陸續點亮，三年後這片天空會越來越滿。', 'Our three-year star map turns every work into a star, and works that share a skill join into a constellation. In Year 10 we’ve lit ' + smStars.length + ' stars across ' + smDefs.length + ' constellations: Art, Words, Science, Code, Design, Robotics and Invention. Blue is Yuyun, gold is Bingyang, white is joint work, and the big red stars are our award winners, Caltrop Light & Shade and Flow. Years 11 and 12 will light up more — by the end, the sky will be much fuller.'), links: [{ label: L('看星圖', 'See the star map'), href: '#starmap' }, { label: L('〈菱光倚影〉', 'Caltrop Light & Shade'), href: 'Ling.dc.html' }] };
-      if (/真實|真的|是真|真假|造假|假的|可信|證明|real|true|authentic|fake|genuine|legit/.test(s)) return { text: L('是真的。網站上的每一場比賽、每一件作品和學習歷程，都是我們實際參加、親手完成的。沒入選、第一輪就被淘汰的比賽也照實記錄，沒有只挑好的放。作品頁裡有比賽現場照片、製作過程和參賽證明可以對照。\n另外說明：網站的排版、部分封面插畫和 3D 概念示意圖是用 AI 工具協助製作的，示意圖都有標註；作品本身、經歷和文字內容都是我們自己的。', 'Yes. Every competition, work and learning record on this site is something we really entered or made ourselves. Competitions where we weren’t selected or went out in the first round are recorded honestly too. The project pages include photos from the events, our process and certificates of participation.\nTo be transparent: the site layout, some cover illustrations and the 3D concept renders were made with help from AI tools, and the renders are labelled; the works, experiences and writing are our own.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }, { label: L('TIRT 比賽現場', 'TIRT race day'), href: 'Tirt.dc.html' }, { label: L('參賽證明', 'Certificate'), href: 'Esim.dc.html' }, { label: L('〈菱光倚影〉得獎', 'Award: Caltrop Light & Shade'), href: 'Ling.dc.html' }] };
-      const found = gFind(q);
-      if (found.length && found[0].strong && !/獎|award|prize|聯絡|contact/.test(s)) {
-        const w = found[0].w; const t = isEn ? w.en : w.zh;
-        const more = found.slice(1, 4).map((x) => gLinkW(x.w));
-        return { text: L(t[0] + '：' + t[1], t[0] + ': ' + t[1]), links: [gLinkW(w)].concat(more) };
-      }
-      const catHit = allCats.concat(teamCats, yyCats, tmCats).filter((ct) => ct.id !== 'all' && (s.indexOf(ct.zh.toLowerCase()) !== -1 || s.indexOf(ct.en.toLowerCase()) !== -1))[0];
-      if (catHit) { const ws = gWorks.filter((w) => w.cat === catHit.id || (w.tags || []).indexOf(catHit.id) !== -1 || (w.tcats || []).indexOf(catHit.id) !== -1 || (w.cats2 || []).indexOf(catHit.id) !== -1).slice(0, 6); if (ws.length) return { text: L('「' + catHit.zh + '」相關的作品有這些：', 'Our ' + catHit.en.toLowerCase() + ' works:'), links: ws.map(gLinkW) }; }
-      const has = (...ks) => ks.some((k) => s.indexOf(k) !== -1);
+      // ---------- 正規化：全形轉半形、常見簡體轉繁體、去標點 ----------
+      const gSC = { '们': '們', '么': '麼', '获': '獲', '奖': '獎', '联': '聯', '络': '絡', '赛': '賽', '这': '這', '个': '個', '吗': '嗎', '谁': '誰', '时': '時', '间': '間', '发': '發', '学': '學', '习': '習', '历': '歷', '进': '進', '设': '設', '计': '計', '机': '機', '绩': '績', '网': '網', '关': '關', '绍': '紹', '参': '參', '场': '場', '几': '幾', '开': '開', '队': '隊', '员': '員', '长': '長', '图': '圖', '画': '畫', '乐': '樂', '录': '錄', '纪': '紀', '钱': '錢', '华': '華', '语': '語', '数': '數', '书': '書', '读': '讀', '写': '寫', '术': '術', '创': '創', '实': '實', '现': '現', '还': '還', '没': '沒', '过': '過', '对': '對', '为': '為', '从': '從', '会': '會', '说': '說', '问': '問', '题': '題', '里': '裡', '后': '後', '态': '態', '结': '結', '果': '果', '专': '專', '级': '級', '获奖': '獲獎', '传': '傳', '讯': '訊', '韧': '韌', '辅': '輔', '杨': '楊', '荆': '荊', '鸟': '鳥', '漫': '漫', '营': '營', '赢': '贏', '准': '準', '备': '備', '确': '確', '认': '認', '证': '證', '伦': '倫', '论': '論', '诗': '詩', '脑': '腦', '波': '波', '凝': '凝', '宇': '宇', '宙': '宙', '缩': '縮', '运': '運', '动': '動', '竞': '競', '亚': '亞', '洲': '洲', '国': '國', '际': '際', '科': '科', '展': '展', '与': '與', '电': '電', '摄': '攝', '影': '影', '乐器': '樂器', '钢': '鋼', '琴': '琴', '吗？': '嗎' };
+      const gN = (t) => String(t || '').toLowerCase()
+        .replace(/[！-～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+        .replace(/[一-鿿]/g, (ch) => gSC[ch] || ch);
+      const qEn = isEn || (/^[\x00-\x7f]+$/.test(String(q).trim()) && /[a-z]{2,}[^a-z]+[a-z]{2,}/i.test(String(q)));
+      const L = (zh, en) => (qEn ? en : zh);
+      const s = gN(q);
+      const c = gClean(s);
+      const has = (...ks) => ks.some((k) => s.indexOf(k) !== -1 || c.indexOf(k) !== -1);
+      const re = (r) => r.test(s) || r.test(c);
+      const i = qEn ? 1 : 0;
       const byPage = (pg) => gWorks.filter((w) => w.page === pg).map(gLinkW);
-      if (has('獎', 'award', 'prize', '成績', '名次')) return { text: L('目前最好的成績是〈菱光倚影〉拿下全國優勝 🏆；〈流〉也在 500 多組參賽的超夢大賞拿到佳作。獎金存錢筒已經累積 NT$' + fmt(prizeTotal) + '。每一場比賽的結果都記在競賽紀錄裡，沒入選的也誠實放上來了。', 'Our best result so far is a National Winner award 🏆 for Caltrop Light & Shade, and Flow won an Honourable Mention at the Super Dream Award among 500+ teams. The prize jar holds NT$' + fmt(prizeTotal) + '. Every competition result, including the ones that didn’t make it, is in the competition log.'), links: [{ label: L('〈菱光倚影〉', 'Caltrop Light & Shade'), href: 'Ling.dc.html' }, { label: L('〈流〉', 'Flow'), href: 'Flow.dc.html' }, { label: L('競賽紀錄', 'Competition log'), href: '#awards' }, { label: L('獎金存錢筒', 'Prize jar'), href: '#prize' }] };
-      if (has('音樂', 'music', '小提琴', 'violin', 'oboe', '鋼琴', 'piano', '歌')) return { text: L('Yuyun 會拉小提琴、吹 Oboe、彈鋼琴，也會寫歌。音樂作品還在整理中，之後會陸續放上來，可以先追蹤我們的 Instagram @starning.studio。', 'Yuyun plays violin, oboe and piano, and writes songs. Her music is still being put together and will be added soon — follow us on Instagram @starning.studio in the meantime.'), links: [{ label: 'Instagram @starning.studio', href: 'https://www.instagram.com/starning.studio/' }] };
-      if (has('聯絡', 'contact', 'email', 'e-mail', '信箱', 'instagram', '合作', '找你們', 'github') || /(^|[^a-z])ig([^a-z]|$)/.test(s)) return { text: L('可以寄信到 starning1020@gmail.com，或在 Instagram 找我們：@starning.studio。程式相關的作品也放在 GitHub：starning1020-sys。歡迎找我們交流或合作！', 'Email us at starning1020@gmail.com, or find us on Instagram: @starning.studio. Our code lives on GitHub: starning1020-sys. We’d love to hear from you!'), links: [{ label: 'Instagram', href: 'https://www.instagram.com/starning.studio/' }, { label: 'GitHub', href: 'https://github.com/starning1020-sys' }, { label: L('聯絡區', 'Contact'), href: '#contact' }] };
-      if (has('進行', '準備', '正在', '決賽', 'in progress', 'upcoming', 'currently')) { const lv = (allRows.g1 || []).filter((r) => r.g === 'live').map((r) => r.name[i]); return { text: L('目前進行中的有：' + lv.join('、') + '。有些作品在比賽結束前先保密，結果出來後會更新在網站上。', 'In progress right now: ' + lv.join('; ') + '. Some works stay confidential until results are out.'), links: [{ label: L('時間軸', 'Timeline'), href: '#timeline' }, { label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
-      if (has('bingyang', '秉', '發明', 'invent', '機構', '曬衣', '牙膏')) return { text: L('Bingyang 喜歡從生活細節中發掘問題，用機械結構與動手實作，把腦中的奇思妙想變成現實。他擅長實作、程式設計、機器人和電子，最近的兩個發明是一鍵同步釋放曬衣架和雙球曲面貼合擠牙膏器。', 'Bingyang loves finding problems in everyday details and turning ideas into reality through mechanisms and hands-on building. He works on making, coding, robotics and electronics; his two latest inventions are a one-touch release clothes hanger and a dual-ball toothpaste squeezer.'), links: byPage('Inv1.dc.html').concat(byPage('Inv2.dc.html'), byPage('Tirt.dc.html')) };
-      if (has('每週', '週記', '這週', '本週', '學習反思', 'weekly', 'this week')) return { text: L('我們兩個都有「每週學習歷程」：一週一頁，記下這週學了什麼、亮點、卡住的地方和學習反思，最新的一週放在最上面。', 'We each keep a Weekly Journal: one page a week with what we learned, the highlight, where we got stuck and a reflection, newest week first.'), links: [{ label: L('Yuyun 的每週紀錄', 'Yuyun’s weekly log'), href: 'Weekly.dc.html' }, { label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }] };
-      if (has('自主學習', '自學', '微積分', '偏微分', '歐拉', '尤拉', '薛丁格', '複數', '量子力學', '近代物理', 'c++', 'self-directed', 'self-study', 'calculus', 'euler', 'quantum mechanics')) return { text: L('Yuyun 在課堂之外自主學習：數學（微積分、複數、偏微分、尤拉公式）、物理（近代物理、量子力學）、程式（C++）和英文。', 'Beyond class, Yuyun is teaching herself maths (calculus, complex numbers, partial derivatives, Euler’s formula), physics (modern physics and quantum mechanics), C++ programming and English.'), links: [{ label: L('高階物理與數學學習歷程', 'Physics & Math Journal'), href: 'Math.dc.html' }, { label: L('學習歷程', 'Learning journey'), href: '#journey' }] };
-      if (has('yuyun', '瑜', '畫', '寫作', '詩', '哲學', '文學', '藝術', 'painting', 'writing', 'philo', 'poem')) return { text: L('Yuyun 喜歡用藝術結合科技與哲思，探索這個獨一無二的世界。她寫作、畫畫、做音樂和攝影，也做程式和科展，最近還開始寫哲學筆記；課外也自學微積分、量子力學和 C++。', 'Yuyun loves bringing art together with technology and philosophy to explore this one-of-a-kind world. She writes, paints, makes music and photographs, codes and does science fair research — and has just started a philosophy notebook.'), links: byPage('Philo.dc.html').concat(byPage('Poem.dc.html'), byPage('Conform.dc.html')) };
-      if (has('作品', 'work', 'project', '有哪些', '做過')) return { text: L('網站上目前有 ' + gWorks.length + ' 件作品，橫跨設計競賽、黑客松、機器人、科展、發明、文學、繪畫和攝影。可以先從這幾件看起：', 'There are ' + gWorks.length + ' works on the site, spanning design competitions, hackathons, robotics, science fairs, inventions, writing, art and photography. A few to start with:'), links: byPage('Ling.dc.html').concat(byPage('Alert.dc.html'), byPage('Tirt.dc.html'), byPage('Glow.dc.html')).concat([{ label: L('全部作品', 'All works'), href: '#work' }]) };
-      if (has('你們', '是誰', 'who', 'starning', '團隊', 'team', '介紹', '星凝', 'about')) return { text: L('我們是 STARNING 星凝，由 Yuyun Tsao 和 Bingyang Chen 組成的高中生團隊。我們從宇宙出發，用不同角度詮釋未來：一起參加設計、黑客松、機器人和科展比賽，也各自創作。', 'We’re STARNING, a high-school duo: Yuyun Tsao and Bingyang Chen. We start from the universe and read the future from every angle — competing together in design, hackathons, robotics and science fairs, and creating on our own too.'), links: [{ label: L('關於我們', 'About us'), href: '#about' }, { label: L('時間軸', 'Timeline'), href: '#timeline' }] };
+      const ctx = this._gCtx || {};
+      const setCtx = (o) => { this._gCtx = o; };
+      const pick = (arr, n) => arr.slice(0, n || 6);
+      const gName0 = (w) => (isEn ? w.en : w.zh)[0];
+
+      // ---------- 資料：比賽（含別名）、時間軸、成員 ----------
+      const compAlias = {
+        22: ['sitcon', '學生計算機年會', '計算機年會', 'demo展', '中研院', '中央研究院'], 9: ['校內科展', '校科展'], 11: ['全球華文', '華文學生文學獎', '華文文學獎'],
+        21: ['aerc', 'arec', '亞洲機器人', '運動競技', '崑山', '避障賽'], 13: ['kibo', 'tasa', '希望號', 'astrobee', '太空站'], 23: ['旺宏', 'macronix'],
+        18: ['國際科展', 'isef'], 14: ['mec', '創業競賽'], 12: ['楊牧'], 1: ['鳥取', '漫畫比賽', 'tottori', 'manga'], 16: ['荊山', 'jingshan', '新創獎'],
+        17: ['ai專題', '全國ai'], 24: ['harvard', 'crimson', '哈佛', 'essay competition'], 25: ['conrad', '康萊德'], 26: ['再生元', 'regeneron'], 27: ['藍海'], 28: ['tisdc', '國際學生創意設計'], 29: ['托福', 'toefl'], 19: ['環境關懷', '友善設計'], 3: ['淨零', '綠生活', '街道家具'], 8: ['超夢', 'superdream', '數位創意構想', '南臺', '南科大'],
+        7: ['玩具', '生活用品創意'], 10: ['tirt', 't1賽車'], 2: ['自殺防治', '新詩比賽'], 6: ['和泰', 'hotai', 'ai黑客松'], 4: ['icare', '輔具'], 5: ['開源空間', '國家韌性', '空間資訊']
+      };
+      const compPage = { 22: 'Sitcon.dc.html', 21: 'Aerc.dc.html', 13: 'Kibo.dc.html', 23: 'Brain.dc.html', 18: 'Time.dc.html', 3: 'Ling.dc.html', 8: 'Flow.dc.html', 7: 'Glow.dc.html', 4: 'Shoe.dc.html', 10: 'Tirt.dc.html', 6: 'Esim.dc.html', 5: 'Alert.dc.html', 2: 'Poem.dc.html', 1: 'Project.dc.html' };
+      const comps = [].concat(allRows.g1 || [], allRows.g2 || [], allRows.g3 || []);
+      const gTok = (t) => (gN(t).match(/[a-z][a-z0-9]{2,}/g) || []).filter((x) => !gStop[x] && !/^(20\d\d|the|and|for|award|awards|competition|design|national|student|students|science|fair)$/.test(x));
+      const compHit = (r) => {
+        let sc = 0;
+        (compAlias[r.n] || []).forEach((a) => { if (c.indexOf(gClean(a)) !== -1) sc = Math.max(sc, 3 + a.length / 10); });
+        const zhName = gClean(gN(r.name[0])).replace(/20\d\d/g, '');
+        if (zhName.length >= 3 && c.indexOf(zhName) !== -1) sc = Math.max(sc, 4);
+        gTok(r.name[1]).forEach((x) => { if (x.length >= 4 && new RegExp('(^|[^a-z])' + x + '([^a-z]|$)').test(s)) sc = Math.max(sc, 2.5); });
+        return sc;
+      };
+      const stName = (g) => { const x = groups.filter((gg) => gg.id === g)[0]; return x ? L(x.zh, x.en) : g; };
+      const compLine = (r) => r.name[i] + L('：', ': ') + stName(r.g) + (r.note[i] && r.note[i] !== '—' ? L('（' + r.note[i] + '）', ' (' + r.note[i] + ')') : '');
+      const compLink = (r) => (compPage[r.n] ? byPage(compPage[r.n]) : []).concat([{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }]);
+      const tlFlat = [];
+      timeline.forEach((yr) => (yr.events || []).forEach((ev) => tlFlat.push({ y: yr.year, m: ev.m, t: ev.t })));
+      const tlDate = (ev) => { const p = String(ev.m).split('.'); if (p.length === 2) return new Date(+ev.y, +p[0] - 1, +p[1]); if (/^\d{1,2}$/.test(ev.m)) return new Date(+ev.y, +ev.m - 1, 28); return new Date(+ev.y, 11, 31); };
+      const tlLabel = (ev) => (/^\d{4}$/.test(ev.m) ? ev.m : ev.y + '.' + ev.m);
+      const memYY = re(/yuyun|瑜耘|小瑜|曹同學/) || /(^|[^a-z])yy([^a-z]|$)/.test(s);
+      const memTM = re(/bingyang|秉彥|秉/);
+      const worksBy = (who) => gWorks.filter((w) => w.by === who);
+      const teamWorks = gWorks.filter((w) => w.by === 'team');
+
+      // ---------- 問句類型 ----------
+      const qWhen = re(/什麼時候|何時|幾月|幾號|哪天|哪一天|日期|時間是|when|what date/);
+      const qCount = re(/幾件|幾個|幾場|幾項|幾次|多少|how many|how much|數量|總共|一共/);
+      const qResult = re(/結果|成績|名次|得獎|獲獎|拿到|晉級|入選|過了嗎|有沒有過|result|placed|win|won/);
+      const qWhere = re(/在哪|哪裡|地點|where/);
+
+      // ---------- 1. 打招呼、致謝、問領航員本身 ----------
+      if (c.length <= 8 && re(/^(hi|hello|hey|嗨|哈囉|你好|您好|安安|早安|午安|晚安)/)) return { text: L('嗨！想認識 STARNING、看作品、比賽成績或學習歷程都可以問我。也可以直接打作品或比賽的名字，例如「菱光倚影」「AERC」。', 'Hi! Ask me about STARNING, our works, competition results or learning journals — or just type the name of a work or competition, like “Flow” or “AERC”.'), links: [] };
+      if (re(/謝謝|感謝|thank|thx/) && c.length <= 12) return { text: L('不客氣！還想知道什麼都可以再問我。', 'You’re welcome! Ask me anything else.'), links: [] };
+      if (re(/你是誰|你是什麼|你是ai|你是機器人|你是真人|領航員是|who are you\b|are you (a |an )?(ai|bot|robot|human)/) && !re(/你們/)) return { text: L('我是這個網站的太空人領航員，不是真人，也不會上網查資料。我只用網站上的內容回答：作品、比賽、時間軸、學習歷程和成員介紹。找不到答案時，我會老實說。', 'I’m this site’s astronaut guide — not a person, and I don’t search the web. I answer only from what’s on this site: works, competitions, the timeline, learning journals and member profiles. If I can’t find something, I’ll say so.'), links: [] };
+
+      // ---------- 2. 保密內容 ----------
+      if (re(/題目|主題|研究內容|研究什麼|在研究什麼|研究方向|研究的是|做什麼研究|內容是什麼|研究計畫|title|topic/) && re(/科展|研究|腦波|天文物理|旺宏|國際科展|宇宙凝縮|鳥取|sitcon|demo|science fair|research|brainwave|astrophysics/)) {
+        return { text: L('這部分目前保密。腦波研究（2027 旺宏科學獎）、天文物理研究（2028 國際科展）、SITCON 2027 Demo 和〈宇宙凝縮〉的題目與內容，會在比賽結果公布後再公開。現在可以看到的是參加哪些比賽和目前的進度。', 'That’s confidential for now. The titles and details of the brainwave research (2027 Macronix Science Award), the astrophysics research (2028 International Science Fair), the SITCON 2027 demo and Cosmic Condensation will be shared after the results are announced. What you can see now is which competitions they’re for and how they’re going.'), links: byPage('Brain.dc.html').concat(byPage('Time.dc.html'), byPage('Sitcon.dc.html')) };
+      }
+
+      // ---------- 2.5 「有哪些○○比賽」→ 列出該類比賽 ----------
+      const catHit0 = allCats.concat(teamCats, yyCats, tmCats).filter((ct) => ct.id !== 'all' && ct.id !== 'rel' && (s.indexOf(ct.zh.toLowerCase()) !== -1 || s.indexOf(ct.en.toLowerCase()) !== -1))[0];
+      if (catHit0 && re(/比賽|競賽|competition|contest/) && re(/哪些|有什麼|有哪|列出|所有|全部|which|what|list|all/)) { const key = catHit0.zh.slice(0, 2); const rs = [].concat(allRows.g1 || [], allRows.g2 || [], allRows.g3 || []).filter((r) => r.cat[0].indexOf(key) !== -1 || r.name[0].indexOf(key) !== -1); if (rs.length) return { text: L('「' + catHit0.zh + '」相關的比賽：\n', catHit0.en + ' competitions:\n') + rs.map((r) => { const x = groups.filter((gg) => gg.id === r.g)[0]; return '・' + r.name[i] + '：' + (x ? L(x.zh, x.en) : r.g) + (r.note[i] && r.note[i] !== '—' ? L('（' + r.note[i] + '）', ' (' + r.note[i] + ')') : ''); }).join('\n'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+
+      // ---------- 3. 找出問題在講哪一個比賽或作品（含「它」「這個」的上下文） ----------
+      let comp = null; let compSc = 0;
+      comps.forEach((r) => { const v = compHit(r); if (v > compSc) { compSc = v; comp = r; } });
+      const found = gFind(q);
+      let work = found.length && found[0].strong ? found[0].w : null;
+      if (work && ['Astro.dc.html', 'Eng.dc.html', 'Cpp.dc.html', 'Math.dc.html', 'Philo.dc.html'].indexOf(work.page) !== -1 && !pronOnly(q)) work = null;
+      const pron = re(/^(它|他|她|這個|那個|這場|那場|這件|那件|這比賽|那比賽|it|that|this one|that one)|(它|這個|那個|這場|那場|這件|那件)(的)?(是|在|什麼|有|結果|成績|什麼時候|幾)/);
+      if (!comp && !work && pron) { if (ctx.comp) comp = comps.filter((r) => r.n === ctx.comp)[0] || null; if (ctx.page) work = gWorks.filter((w) => w.page === ctx.page)[0] || null; }
+      const compAsk = re(/比賽|競賽|大賽|成績|結果|名次|狀態|進度|晉級|入選|報名|參賽|什麼時候|何時|competition|contest|result|status/);
+      if (comp && work && compPage[comp.n] !== work.page) { if (compAsk || compSc >= 3) work = null; else comp = null; }
+
+      if (comp) {
+        setCtx({ comp: comp.n, page: compPage[comp.n] || null });
+        const w = compPage[comp.n] ? gWorks.filter((x) => x.page === compPage[comp.n])[0] : null;
+        let extra = '';
+        if (qWhen) { const ev = tlFlat.filter((e) => { const t = gClean(gN(e.t)); return (compAlias[comp.n] || []).some((a) => t.indexOf(gClean(a)) !== -1); })[0]; extra = ev ? L('時間軸上的日期：' + tlLabel(ev) + '。', 'Timeline date: ' + tlLabel(ev) + '. ') : L('確切日期我在網站上找不到，可以看比賽頁或時間軸。', 'I can’t find an exact date on the site — check the project page or the timeline. '); }
+        const team = L('參賽：' + comp.team[0] + '・類別：' + comp.cat[0] + '。', 'Team: ' + comp.team[1] + ' · Category: ' + comp.cat[1] + '. ');
+        const desc = w && !/保密/.test(w.zh[1]) ? '\n' + (isEn ? w.en[1] : w.zh[1]) : '';
+        return { text: L(compLine(comp) + '。\n' + team + extra + desc, compLine(comp) + '.\n' + team + extra + desc), links: compLink(comp) };
+      }
+      if (work) {
+        setCtx({ page: work.page, comp: null });
+        const t = isEn ? work.en : work.zh;
+        const who = work.by === 'yy' ? 'Yuyun Tsao' : work.by === 'tm' ? 'Bingyang Chen' : 'STARNING';
+        const yr = work.year && work.year[0] ? work.year[0] : '';
+        const more = found.slice(1, 4).map((x) => gLinkW(x.w));
+        return { text: L(t[0] + '：' + t[1] + '\n作者：' + who + (yr ? '・' + yr : ''), t[0] + ': ' + t[1] + '\nBy ' + who + (yr ? ' · ' + yr : '')), links: [gLinkW(work)].concat(more) };
+      }
+
+      // ---------- 4. 數量 ----------
+      const done = comps.filter((r) => r.g === 'done'); const wins = comps.filter((r) => r.hi);
+      if (qCount && re(/獎金|錢|prize money|money|nt\$/)) return { text: L('獎金目前累積 NT$' + fmt(prizeTotal) + '：' + prizeList.map((p) => p.name + ' ' + p.award + ' NT$' + fmt(p.amount)).join('；') + '。', 'Prize money so far: NT$' + fmt(prizeTotal) + ' — ' + prizeList.map((p) => p.name + ', ' + p.award + ', NT$' + fmt(p.amount)).join('; ') + '.'), links: [{ label: L('星團・微光匯流', 'Prize jar'), href: '#prize' }] };
+      if (qCount && re(/獎|award/)) return { text: L('目前拿過 ' + wins.length + ' 個獎：' + wins.map((r) => r.name[0] + '（' + r.note[0] + '）').join('、') + '。', 'We’ve won ' + wins.length + ' awards: ' + wins.map((r) => r.name[1] + ' (' + r.note[1] + ')').join('; ') + '.'), links: wins.map((r) => compPage[r.n]).filter(Boolean).map((p) => byPage(p)[0]).filter(Boolean).concat([{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }]) };
+      if (qCount && re(/比賽|競賽|場|活動|competition|contest/)) return { text: L('高一目前記錄了 ' + comps.length + ' 場：' + groups.map((g) => g.zh + ' ' + comps.filter((r) => r.g === g.id).length).join('、') + '。其中 ' + wins.length + ' 場得獎。', 'Year 10 so far: ' + comps.length + ' competitions — ' + groups.map((g) => comps.filter((r) => r.g === g.id).length + ' ' + g.en.toLowerCase()).join(', ') + '; ' + wins.length + ' won awards.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] };
+      if (qCount && re(/作品|work|project|件/)) { const a = memYY ? worksBy('yy') : memTM ? worksBy('tm') : gWorks; return { text: memYY || memTM ? L((memYY ? 'Yuyun' : 'Bingyang') + ' 的個人作品有 ' + a.length + ' 件，另外兩人合作的團隊作品有 ' + teamWorks.length + ' 件。', (memYY ? 'Yuyun' : 'Bingyang') + ' has ' + a.length + ' solo works, plus ' + teamWorks.length + ' team works.') : L('網站上目前有 ' + gWorks.length + ' 件作品：團隊 ' + teamWorks.length + ' 件、Yuyun ' + worksBy('yy').length + ' 件、Bingyang ' + worksBy('tm').length + ' 件。', 'There are ' + gWorks.length + ' works on the site: ' + teamWorks.length + ' team, ' + worksBy('yy').length + ' by Yuyun, ' + worksBy('tm').length + ' by Bingyang.'), links: [{ label: L('全部作品', 'All works'), href: '#work' }] }; }
+
+      // ---------- 5. 成員 ----------
+      if (memYY || memTM) {
+        const who = memYY && !memTM ? 'yy' : memTM && !memYY ? 'tm' : 'both';
+        const nm = who === 'yy' ? 'Yuyun' : who === 'tm' ? 'Bingyang' : 'Yuyun & Bingyang';
+        if (re(/獎|award|成績|得過/)) { const ws = wins; return { text: L(nm + ' 得過的獎都是兩人一起拿的：' + ws.map((r) => r.name[0] + '（' + r.note[0] + '）').join('、') + '。', nm + '’s awards were all won together as a team: ' + ws.map((r) => r.name[1] + ' (' + r.note[1] + ')').join('; ') + '.'), links: ws.map((r) => compPage[r.n]).filter(Boolean).map((p) => byPage(p)[0]).filter(Boolean) }; }
+        if (re(/比賽|競賽|參加|competition|contest/)) { const rs = comps.filter((r) => who === 'tm' ? r.team[0] !== 'Yuyun Tsao' : true).filter((r) => r.g === 'live' || r.g === 'wait'); return { text: L(nm + ' 目前在準備或等結果的比賽：' + rs.map((r) => r.name[0]).join('、') + '。', nm + ' is currently preparing for or awaiting: ' + rs.map((r) => r.name[1]).join('; ') + '.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+        if (re(/每週|週記|學習歷程|學習紀錄|weekly|journal/)) return { text: L(nm + ' 的每週學習歷程在這裡，一週一筆：學了什麼、亮點、卡住的地方和反思。', nm + '’s weekly journal is here — one entry a week.'), links: who === 'tm' ? [{ label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }] : [{ label: L('Yuyun 的每週紀錄', 'Yuyun’s weekly log'), href: 'Weekly.dc.html' }].concat(who === 'both' ? [{ label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }] : []) };
+        if (re(/作品|做過|work|project|有哪些/) && who !== 'both') { const ws = worksBy(who); return { text: L(nm + ' 的個人作品（' + ws.length + ' 件），也一起完成了 ' + teamWorks.length + ' 件團隊作品：', nm + '’s solo works (' + ws.length + '), alongside ' + teamWorks.length + ' team works:'), links: pick(ws.map(gLinkW), 8) }; }
+        if (who === 'tm') return { text: L('Bingyang 喜歡從生活細節中發掘問題，用機械結構與動手實作，把腦中的奇思妙想變成現實。他擅長實作、程式設計、機器人和電子，發明有一鍵同步釋放曬衣架、雙球曲面貼合擠牙膏器，最近在設計新的速乾傘；也開始讀英文準備托福。', 'Bingyang loves finding problems in everyday details and turning ideas into reality through mechanisms and hands-on building. He works on making, coding, robotics and electronics; his inventions include a one-touch release clothes hanger and a dual-ball toothpaste squeezer, and he’s now designing a new quick-dry umbrella. He’s also started reading English to prepare for the TOEFL.'), links: byPage('Inv1.dc.html').concat(byPage('Inv2.dc.html'), byPage('Umbrella.dc.html'), [{ label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }]) };
+        if (who === 'yy') return { text: L('Yuyun 喜歡用藝術結合科技與哲思，探索這個獨一無二的世界。她寫作、畫畫、做音樂和攝影，也做程式和科展；課外自學微積分、量子力學、天文學、C++ 和英文，還在寫哲學筆記。', 'Yuyun loves bringing art together with technology and philosophy. She writes, paints, makes music and photographs, codes and does science fair research — and teaches herself calculus, quantum mechanics, astronomy, C++ and English, alongside a philosophy notebook.'), links: byPage('Philo.dc.html').concat(byPage('Math.dc.html'), byPage('Astro.dc.html'), [{ label: L('Yuyun 的每週紀錄', 'Yuyun’s weekly log'), href: 'Weekly.dc.html' }]) };
+      }
+
+      // ---------- 6. 自主學習科目 ----------
+      if (re(/天文|中子星|脈衝星|磁星|光變|x光|黑洞|星系|astronom|neutron|pulsar|x-ray/)) return { text: L('Yuyun 從 2026 年 11 月開始自學天文：讀了第一篇天文論文；12/1 整理了天文學的分類、中子星（脈衝星、磁星、分層）和光變曲線，也在讀《X 光宇宙》並寫成高中生版導讀。', 'Yuyun started teaching herself astronomy in November 2026: her first astronomy paper, then on 1 Dec the branches of astronomy, neutron stars (pulsars, magnetars, layers) and light curves — and she’s reading “Exploring the X-ray Universe” and writing a high-school guide to it.'), links: byPage('Astro.dc.html') };
+      if (re(/英文|英語|托福|toefl|口說|english|ielts|多益/)) return { text: L('Yuyun 從 11/30 起每天練英文口說 30 分鐘，也規劃了接下來半年的托福準備；Bingyang 也開始讀英文書準備托福。', 'Since 30 Nov Yuyun practises English speaking for 30 minutes a day and has planned six months of TOEFL prep; Bingyang has started reading English books for the TOEFL too.'), links: byPage('Eng.dc.html').concat([{ label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }]) };
+      if (re(/c\+\+|cpp|程式語言|寫程式|coding|programming/)) return { text: L('Yuyun 從零開始學 C++：變數、條件判斷、迴圈，用「避障車感測器判斷」當練習題，也記下自己抓到的 bug；TASA Kibo 比賽也決定用 C++ 寫。', 'Yuyun is learning C++ from scratch — variables, conditions, loops — practising with obstacle-avoiding sensor logic and logging her own bugs; the team is writing their TASA Kibo entry in C++.'), links: byPage('Cpp.dc.html').concat(byPage('Kibo.dc.html')) };
+      if (re(/微積分|偏微分|尤拉|歐拉|薛丁格|複數|量子|物理|數學|calculus|euler|quantum|physics|math/)) return { text: L('Yuyun 在課堂之外自主學習數學與物理：微積分、複數、偏微分、尤拉公式，一路到薛丁格方程式和近代物理，頁面上還有手寫的數學物理筆記。', 'Beyond class, Yuyun teaches herself maths and physics — calculus, complex numbers, partial derivatives and Euler’s formula, up to the Schrödinger equation and modern physics — with her handwritten notes on the page.'), links: byPage('Math.dc.html') };
+      if (re(/哲學|哲思|philosoph/)) return { text: L('Yuyun 的哲學筆記沒有用課本，是從日常生活裡長出來的提問：時間、心靈、AI，還有「問題」本身。', 'Yuyun’s philosophy notebook uses no textbook — the questions grow out of everyday life: time, the mind, AI, and questions themselves.'), links: byPage('Philo.dc.html').concat(byPage('Conform.dc.html')) };
+      if (re(/學術倫理|aree|倫理認證|ethics/)) return { text: L('2026/12/1 兩人都通過了 AREE 學術倫理認證：Yuyun 共 6 小時 40 分，Bingyang 共 6 小時 20 分。', 'On 1 Dec 2026 we both passed the AREE academic ethics certification: Yuyun in 6 h 40 min, Bingyang in 6 h 20 min.'), links: [{ label: L('時間軸', 'Timeline'), href: '#timeline' }, { label: L('Yuyun 的每週紀錄', 'Yuyun’s weekly log'), href: 'Weekly.dc.html' }, { label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }] };
+
+      // ---------- 7. 主題 ----------
+      if (re(/星圖|星座|成長|三年|star ?map|constellation|growth/)) return { text: L('「三年成長星圖」把我們的每一件作品畫成一顆星，同一種能力的作品連成星系。目前高一點亮了 ' + smStars.length + ' 顆星、' + smDefs.length + ' 個星座。可以拖曳旋轉，滑過星星看它和哪些領域有關，點星星就能打開作品。高二、高三會陸續點亮。', 'Our three-year star map turns every work into a star, grouped by skill. In Year 10 we’ve lit ' + smStars.length + ' stars across ' + smDefs.length + ' constellations. Drag to rotate, hover a star to see its links, and click to open the work. Years 11 and 12 will light up more.'), links: [{ label: L('看星圖', 'See the star map'), href: '#starmap' }] };
+      if (re(/真實|真的嗎|是真|真假|造假|假的|可信|證明|網站.*(怎麼做|誰做|用什麼|ai)|ai做的|real|authentic|fake|genuine|legit|who made (the|this) (site|website)/)) return { text: L('網站上的每一場比賽、每一件作品和學習歷程，都是我們實際參加、親手完成的。沒入選、第一輪就被淘汰的比賽也照實記錄。作品頁裡有比賽現場照片、製作過程和參賽證明可以對照。\n另外說明：網站的排版、部分封面插畫和 3D 概念示意圖是用 AI 工具協助製作的，示意圖都有標註；作品本身、經歷和文字內容都是我們自己的。', 'Every competition, work and learning record on this site is something we really entered or made ourselves, including the ones where we weren’t selected or went out early. Project pages include event photos, our process and certificates.\nTo be transparent: the site layout, some cover illustrations and the 3D concept renders were made with help from AI tools, and the renders are labelled; the works, experiences and writing are our own.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }, { label: L('TIRT 比賽現場', 'TIRT race day'), href: 'Tirt.dc.html' }, { label: L('參賽證明', 'Certificate'), href: 'Esim.dc.html' }] };
+      if (re(/獎金|存錢|微光匯流|prize money|money|nt\$/)) return { text: L('「星團・微光匯流」是我們的獎金罐，每 NT$1,000 摺成一顆星。目前累積 NT$' + fmt(prizeTotal) + '，來自' + prizeList.map((p) => p.name + p.award).join('、') + '。', 'Our prize jar folds every NT$1,000 into a star. It holds NT$' + fmt(prizeTotal) + ' so far, from ' + prizeList.map((p) => p.name + ' (' + p.award + ')').join('; ') + '.'), links: [{ label: L('星團・微光匯流', 'Prize jar'), href: '#prize' }] };
+      if (re(/獎|award|prize|成績|名次|最好/)) return { text: L('目前得過 ' + wins.length + ' 個獎：' + wins.map((r) => r.name[0] + '（' + r.note[0] + '）').join('、') + '。獎金累積 NT$' + fmt(prizeTotal) + '。每一場比賽的結果都記在競賽紀錄裡，沒入選的也照實放上來。', 'We’ve won ' + wins.length + ' awards: ' + wins.map((r) => r.name[1] + ' (' + r.note[1] + ')').join('; ') + '. Prize money: NT$' + fmt(prizeTotal) + '. Every result, including the ones that didn’t make it, is in the competition log.'), links: wins.map((r) => compPage[r.n]).filter(Boolean).map((p) => byPage(p)[0]).filter(Boolean).concat([{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }]) };
+      if (re(/下一場|下一個|接下來|即將|最近的比賽|近期|行程|upcoming|next|soon|schedule/)) { const now = new Date(); const fut = tlFlat.filter((e) => tlDate(e) >= now).sort((a, b) => tlDate(a) - tlDate(b)); const lv = comps.filter((r) => r.g === 'live'); return { text: L((fut.length ? '時間軸上接下來是：' + fut.map((e) => tlLabel(e) + ' ' + e.t).join('、') + '。\n' : '') + '正在準備的比賽有 ' + lv.length + ' 場：' + lv.map((r) => r.name[0]).join('、') + '。', (fut.length ? 'Next on the timeline: ' + fut.map((e) => tlLabel(e) + ' ' + e.t).join('; ') + '.\n' : '') + lv.length + ' competitions in preparation: ' + lv.map((r) => r.name[1]).join('; ') + '.'), links: [{ label: L('時間軸', 'Timeline'), href: '#timeline' }, { label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+      if (re(/進行|準備|正在|in progress|currently|ongoing/)) { const lv = comps.filter((r) => r.g === 'live'); return { text: L('目前進行中的有 ' + lv.length + ' 場：' + lv.map((r) => r.name[0]).join('、') + '。有些作品在比賽結束前先保密。', lv.length + ' in progress: ' + lv.map((r) => r.name[1]).join('; ') + '. Some works stay confidential until results are out.'), links: [{ label: L('時間軸', 'Timeline'), href: '#timeline' }, { label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+      if (re(/等結果|待公布|評估|考慮|awaiting|considering/)) { const wt = comps.filter((r) => r.g === 'wait' || r.g === 'maybe'); return { text: L('待公布和評估中的有：' + wt.map((r) => r.name[0] + '（' + stName(r.g) + '）').join('、') + '。', 'Awaiting results or under consideration: ' + wt.map((r) => r.name[1] + ' (' + stName(r.g) + ')').join('; ') + '.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+      if (re(/音樂|music|小提琴|violin|oboe|雙簧管|鋼琴|piano|唱歌|寫歌/)) return { text: L('Yuyun 4 歲進入 Yamaha 學鋼琴，12 歲檢定六級結束，國中開始自學創作和即興；也會拉小提琴、吹 Oboe。', 'Yuyun started piano at Yamaha at four and finished at Grade 6 at twelve; since junior high she’s taught herself composition and improvisation, and she also plays violin and oboe.'), links: byPage('Multi.dc.html').concat([{ label: 'Instagram @starning.studio', href: 'https://www.instagram.com/starning.studio/' }]) };
+      if (re(/聯絡|聯繫|contact|email|e-mail|信箱|instagram|合作|找你們|github|追蹤/) || /(^|[^a-z])ig([^a-z]|$)/.test(s)) return { text: L('可以寄信到 starning1020@gmail.com，或在 Instagram 找我們：@starning.studio。程式相關的作品放在 GitHub：starning1020-sys。歡迎找我們交流或合作！', 'Email us at starning1020@gmail.com, or find us on Instagram: @starning.studio. Our code lives on GitHub: starning1020-sys. We’d love to hear from you!'), links: [{ label: 'Instagram', href: 'https://www.instagram.com/starning.studio/' }, { label: 'GitHub', href: 'https://github.com/starning1020-sys' }, { label: L('聯絡區', 'Contact'), href: '#contact' }] };
+      if (re(/每週|週記|這週|本週|上週|學習反思|學習歷程|weekly|this week|last week|journal/)) return { text: L('我們兩個都有「每週學習歷程」：一週一筆，記下這週學了什麼、亮點、卡住的地方、學習反思和下週目標，最新的一週放在最上面。', 'We each keep a weekly journal: one entry a week with what we learned, the highlight, where we got stuck, a reflection and next week’s goals, newest first.'), links: [{ label: L('Yuyun 的每週紀錄', 'Yuyun’s weekly log'), href: 'Weekly.dc.html' }, { label: L('Bingyang 的每週紀錄', 'Bingyang’s weekly log'), href: 'WeeklyB.dc.html' }, { label: L('學習歷程', 'Learning journey'), href: '#journey' }] };
+      if (re(/自主學習|自學|self.?(study|directed)/)) return { text: L('Yuyun 的自主學習有：高階物理與數學、天文學、C++、英文和哲學筆記，每一項都有自己的頁面。', 'Yuyun’s self-study: physics & maths, astronomy, C++, English and a philosophy notebook — each has its own page.'), links: byPage('Math.dc.html').concat(byPage('Astro.dc.html'), byPage('Cpp.dc.html'), byPage('Eng.dc.html'), byPage('Philo.dc.html')) };
+      if (re(/成立|組隊|創立|什麼時候開始|哪時候開始|多久了|founded|since|start(ed)?/)) return { text: L('STARNING 在 2026 年 8 月組隊成立；品牌的構想從 2025 年國中時期就開始了。', 'STARNING was formed in August 2026; the brand idea goes back to 2025, in junior high.'), links: [{ label: L('時間軸', 'Timeline'), href: '#timeline' }] };
+      if (re(/名字|名稱|由來|意思|為什麼叫|代表什麼|meaning|why.*name|what does starning mean/)) return { text: L('STAR 是星辰之光，NING 是凝聚之力，中文叫「星凝」：把四散的光凝聚在一起。我們從宇宙出發，用不同角度詮釋未來。', 'STAR is the light of the stars and NING is the force that draws things together — in Chinese, 星凝, “stars condensing”. We start from the universe and read the future from every angle.'), links: [{ label: L('關於我們', 'About us'), href: '#about' }] };
+      if (re(/幾年級|年級|高中|學校|哪間|幾歲|年紀|grade|school|how old/)) return { text: L('我們都是高一學生。學校和個人資料不在網站上公開，想進一步認識我們可以寄信聯絡。', 'We’re both in Year 10. We don’t share our school or personal details on the site — feel free to email us to get in touch.'), links: [{ label: L('聯絡我們', 'Contact'), href: '#contact' }] };
+      const catHit = allCats.concat(teamCats, yyCats, tmCats).filter((ct) => ct.id !== 'all' && ct.id !== 'rel' && (s.indexOf(ct.zh.toLowerCase()) !== -1 || s.indexOf(ct.en.toLowerCase()) !== -1))[0];
+      if (catHit && re(/比賽|競賽|competition|contest/)) { const key = catHit.zh.slice(0, 2); const rs = comps.filter((r) => r.cat[0].indexOf(key) !== -1 || r.name[0].indexOf(key) !== -1); if (rs.length) return { text: L('「' + catHit.zh + '」相關的比賽：\n' + rs.map(compLine).join('\n'), catHit.en + ' competitions:\n' + rs.map(compLine).join('\n')), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] }; }
+      if (catHit) { const ws = gWorks.filter((w) => w.cat === catHit.id || (w.tags || []).indexOf(catHit.id) !== -1 || (w.tcats || []).indexOf(catHit.id) !== -1 || (w.cats2 || []).indexOf(catHit.id) !== -1).slice(0, 8); if (ws.length) return { text: L('「' + catHit.zh + '」相關的作品有這些：', 'Our ' + catHit.en.toLowerCase() + ' works:'), links: ws.map(gLinkW) }; }
+      if (re(/比賽|競賽|competition|contest/)) return { text: L('高一目前記錄了 ' + comps.length + ' 場比賽和活動：' + groups.map((g) => g.zh + ' ' + comps.filter((r) => r.g === g.id).length).join('、') + '。可以問我某一場，例如「AERC」「旺宏」「超夢大賞」。', comps.length + ' competitions and events so far: ' + groups.map((g) => comps.filter((r) => r.g === g.id).length + ' ' + g.en.toLowerCase()).join(', ') + '. Ask me about one, e.g. “AERC” or “Super Dream Award”.'), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] };
+      if (re(/作品|work|project|有哪些|做過|portfolio/)) return { text: L('網站上目前有 ' + gWorks.length + ' 件作品，橫跨設計競賽、黑客松、機器人、科展、發明、文學、繪畫和攝影。可以先從這幾件看起：', 'There are ' + gWorks.length + ' works on the site, spanning design competitions, hackathons, robotics, science fairs, inventions, writing, art and photography. A few to start with:'), links: byPage('Ling.dc.html').concat(byPage('Flow.dc.html'), byPage('Alert.dc.html'), byPage('Tirt.dc.html'), byPage('Glow.dc.html'), [{ label: L('全部作品', 'All works'), href: '#work' }]) };
+      if (re(/你們|是誰|who|starning|團隊|team|介紹|星凝|about|成員|member/)) return { text: L('我們是 STARNING 星凝，由 Yuyun Tsao 和 Bingyang Chen 組成的高中生團隊，2026 年 8 月成立。我們從宇宙出發，用不同角度詮釋未來：一起參加設計、黑客松、機器人和科展比賽，也各自創作。', 'We’re STARNING, a high-school duo formed in August 2026: Yuyun Tsao and Bingyang Chen. We start from the universe and read the future from every angle — competing together in design, hackathons, robotics and science fairs, and creating on our own too.'), links: [{ label: L('關於我們', 'About us'), href: '#about' }, { label: L('時間軸', 'Timeline'), href: '#timeline' }] };
+
+      // ---------- 8. 找不到：給最接近的建議 ----------
       if (found.length) return { text: L('我在網站上找到這些相關的作品：', 'Here’s what I found on the site:'), links: found.map((x) => gLinkW(x.w)) };
-      return { text: L('這個問題我還答不出來 🛰️ 我只知道這個網站上的內容。可以試試下面的問題，或問我某件作品的名字！', 'I can’t answer that one yet 🛰️ I only know what’s on this site. Try one of the questions below, or ask about a specific work!'), links: [] };
+      const qb = gBi(c);
+      const near = comps.map((r) => { const hay = gClean(gN(r.name[0] + (compAlias[r.n] || []).join(''))); return { r, sc: qb.filter((g) => hay.indexOf(g) !== -1).length }; }).filter((x) => x.sc >= 1).sort((a, b) => b.sc - a.sc).slice(0, 3);
+      if (near.length) return { text: L('我不太確定你要問哪一個。你是不是在問：\n' + near.map((x) => '・' + x.r.name[0]).join('\n'), 'I’m not sure which one you mean. Did you mean:\n' + near.map((x) => '· ' + x.r.name[1]).join('\n')), links: [{ label: L('競賽紀錄', 'Competition log'), href: '#awards' }] };
+      return { text: L('這個問題我還答不出來 🛰️ 我只知道這個網站上的內容。你可以問我：某件作品或比賽的名字、「得過什麼獎」「接下來有什麼比賽」「Yuyun 有哪些作品」「怎麼聯絡你們」。', 'I can’t answer that one yet 🛰️ I only know what’s on this site. Try a work or competition name, “Any awards?”, “What’s next?”, “Yuyun’s works” or “How to contact you?”.'), links: [] };
     };
     const gAsk = (q) => {
       q = (q || '').trim(); if (!q) return;
@@ -1415,7 +1555,7 @@ class Component extends DCLogic {
     const gBub = (me) => 'max-width: 86%; padding: 10px 14px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; border-radius: ' + (me ? '16px 16px 4px 16px; background: #9DB4FF; color: #060818;' : '16px 16px 16px 4px; background: #141938; border: 1px solid #252B52; color: #EEF0FF;');
     const gGreet = { me: false, text: L('嗨！我是 STARNING 的太空人領航員 👋\n想認識我們、看作品或比賽成績，都可以問我。', 'Hi! I’m STARNING’s astronaut guide 👋\nAsk me about us, our works or our results.'), full: '', links: [] };
     const gList = [gGreet].concat(this.state.gMsgs || []).map((m) => { const done = m.me || !m.full || m.text.length >= m.full.length; const links = done ? (m.links || []) : []; return { text: m.text || '…', wrap: 'display: flex; flex-direction: column; align-items: ' + (m.me ? 'flex-end' : 'flex-start'), bubble: gBub(m.me), links, hasLinks: links.length > 0 }; }).reverse();
-    const gChips = [L('你們是誰？', 'Who are you?'), L('有哪些作品？', 'What have you made?'), L('得過什麼獎？', 'Any awards?'), L('Yuyun 擅長什麼？', 'What does Yuyun do?'), L('Bingyang 的發明？', 'Bingyang’s inventions?'), L('正在進行的比賽？', 'What’s in progress?'), L('三年成長星圖是什麼？', 'What’s the star map?'), L('怎麼聯絡你們？', 'How to contact you?')].map((label) => ({ label, ask: () => gAsk(label) }));
+    const gChips = [L('你們是誰？', 'Who are you?'), L('有哪些作品？', 'What have you made?'), L('得過什麼獎？', 'Any awards?'), L('Yuyun 擅長什麼？', 'What does Yuyun do?'), L('Bingyang 的發明？', 'Bingyang’s inventions?'), L('正在進行的比賽？', 'What’s in progress?'), L('接下來有什麼比賽？', 'What’s coming up?'), L('三年成長星圖是什麼？', 'What’s the star map?'), L('怎麼聯絡你們？', 'How to contact you?')].map((label) => ({ label, ask: () => gAsk(label) }));
     const smDefs = [
       { id: 'art', zh: '藝術座', en: 'ART', cx: 175, cy: 190, c: '#C9A8FF', pages: ['Project.dc.html', 'Art1.dc.html', 'Art2.dc.html', 'Art3.dc.html', 'Art4.dc.html', 'Art5.dc.html', 'Art6.dc.html', 'Art7.dc.html', 'Art8.dc.html', 'Art9.dc.html', 'Photo.dc.html'] },
       { id: 'words', zh: '文字座', en: 'WORDS', cx: 430, cy: 120, c: '#F4DCE3', pages: ['Poem.dc.html', 'Water.dc.html', 'Conform.dc.html', 'Philo.dc.html', 'Eng.dc.html'] },
@@ -1614,7 +1754,23 @@ class Component extends DCLogic {
     else if (!id) this.setState({ g3h: null });
     this._g3draw && this._g3draw();
   }
-  componentWillUnmount() { this.g3Attach(null); }
+  componentDidMount() {
+    try {
+      const key = 'dcsy:' + location.pathname;
+      this._dcSave = (e) => { const a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return; try { const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname === location.pathname) return; sessionStorage.setItem(key, String(window.scrollY)); sessionStorage.setItem(key + ':ret', '1'); } catch (_) {} };
+      document.addEventListener('click', this._dcSave, true);
+      let ret = false; let y = 0;
+      try { ret = sessionStorage.getItem(key + ':ret') === '1'; y = +sessionStorage.getItem(key) || 0; sessionStorage.removeItem(key + ':ret'); } catch (_) {}
+      if (ret && y > 0 && !location.hash) {
+        let stop = false; let tries = 0;
+        const halt = () => { stop = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach((t) => window.addEventListener(t, halt, { once: true, passive: true }));
+        const go = () => { if (stop) return; if (document.documentElement.scrollHeight >= y + window.innerHeight * 0.5) { window.scrollTo(0, y); setTimeout(() => { if (!stop) window.scrollTo(0, y); }, 500); setTimeout(() => { if (!stop) window.scrollTo(0, y); }, 1200); return; } if (++tries < 300) requestAnimationFrame(go); };
+        requestAnimationFrame(go);
+      }
+    } catch (_) {}
+  }
+  componentWillUnmount() { this.g3Attach(null); try { document.removeEventListener('click', this._dcSave, true); } catch (_) {} }
   g3Attach(cv) {
     const S = this._g3s || (this._g3s = {});
     if (S.cv === cv) return;
