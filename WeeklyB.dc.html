@@ -182,12 +182,28 @@ class Component extends DCLogic {
     // 每週一筆：最新的放最上面。新增一週就在 raw 最前面加一筆。
     const raw = [
       {
+        n: 3, range: '2026.11.30 – 12.06', c: '#7EE6D6',
+        title: L('一把乾不了的傘，變成一個新設計', 'An umbrella that never dries becomes a new design'),
+        tags: X([L('產品設計', 'Product design'), L('發想', 'Ideation')]),
+        learn: X([
+          L('12/1 速乾傘・新設計：從「下雨天傘收著立在教室裡，從早上濕到放學」出發，畫出傘的結構、找出積水的位置', '1 Dec, quick-dry umbrella: starting from umbrellas that stand folded in class and stay wet all day, I sketched the structure and found where water collects'),
+          L('12/1 查到市面上已經有靠特殊布料的速乾傘，所以把方向從「換布料」轉到「改結構」', '1 Dec: found that quick-dry umbrellas with special fabric already exist, so I shifted from changing the fabric to changing the structure'),
+          L('在 Yuyun 帶領下完成發想第一步，作品放上 STARNING 網站', 'Finished step one of ideation with Yuyun’s guidance; the project is now on the STARNING website')
+        ]),
+        high: L('速乾傘的發想第一步完成，也有了自己的作品頁。', 'Finished step one of ideation for the quick-dry umbrella, and it has its own project page.'),
+        hard: TBD,
+        ref: TBD,
+        next: L('把想法做出來：先測量一般折疊傘立著放要多久才乾，再畫結構草圖。', 'Make it real: first measure how long an ordinary folding umbrella takes to dry standing up, then sketch the structure.')
+      },
+      {
         n: 1, range: '2026.11.16 – 11.22', c: '#FFD38A',
         title: L('從基本電學打地基', 'Laying the foundation with basic electricity'),
         tags: X([L('電子', 'Electronics'), L('基本電學', 'Basic electricity')]),
         learn: X([
           L('基本電學：大量公式與計算', 'Basic electricity: lots of formulas and calculation'),
-          L('自己動手算電阻', 'Working out resistance by hand')
+          L('自己動手算電阻', 'Working out resistance by hand'),
+          L('11/17 雙球曲面貼合擠牙膏器：把手繪草圖做成可以 3D 列印的模型', '17 Nov, dual-ball contour toothpaste squeezer: turned the hand sketch into a 3D-printable model'),
+          L('11/18 兩個發明放上 STARNING 網站：一鍵同步釋放曬衣架、雙球曲面貼合擠牙膏器', '18 Nov: two inventions went up on the STARNING website — the one-touch release clothes hanger and the dual-ball contour toothpaste squeezer')
         ]),
         high: L('〈流〉在 500 多組參賽中拿到佳作。', 'Flow won an Honourable Mention among 500+ teams.'),
         hard: L('電子科的內容不好學，公式很多，而且一直要計算，數學不能太差。', 'Electronics is hard going: there are many formulas and constant calculation, so my maths has to be solid.'),

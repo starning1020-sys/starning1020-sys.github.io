@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：量子時間科展（保密中）</title>
+<title>STARNING：天文物理研究（保密中）</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -169,19 +169,19 @@ class Component extends DCLogic {
       v: { k: L('🔑 團隊內部入口', '🔑 TEAM ACCESS'), label: L('團隊密碼', 'Team password'), ph: L('輸入團隊密碼', 'Team password'), inK: L('🔓 團隊內部・已解鎖', '🔓 TEAM ONLY · UNLOCKED'), lock: L('重新上鎖', 'Lock again'), note: L('這段內容以密碼加密保存，關閉或重新整理頁面就會自動上鎖。最後更新：', 'Stored encrypted with the team password; it locks again when you close or reload the page. Last updated:') },
       meta: [
         { k: L('研究者', 'Researcher'), v: 'Yuyun Tsao' },
-        { k: L('領域', 'Field'), v: L('物理理論', 'Theoretical physics') },
-        { k: L('狀態', 'Status'), v: L('研究進行中', 'In progress') }
+        { k: L('領域', 'Field'), v: L('天文物理', 'Astrophysics') },
+        { k: L('目標', 'Target'), v: L('2028 國際科展', '2028 International Science Fair') }
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        tag: L('科展・物理理論', 'Science fair · Theoretical physics'),
+        tag: L('科展・天文物理', 'Science fair · Astrophysics'),
         status: L('研究進行中・內容保密', 'In progress · confidential'),
-        title: L('如果宇宙是靜止的，時間從哪裡來？', 'If the universe stands still, where does time come from?'),
-        lockH: L('內容保密中', 'Details are confidential for now'),
-        lockP: L('這項科展研究目前還在進行中。研究問題、推導、計算與學習紀錄會在科展結束後公開。', 'This science fair project is still in progress. The question, derivations, computations and learning log will be shared after the fair.'),
-        openWhen: L('科展結束後公開', 'Public after the fair'),
+        title: L('天文物理研究', 'Astrophysics research'),
+        lockH: L('題目與內容保密中', 'Title and details are confidential for now'),
+        lockP: L('這項研究準備參加 2028 國際科展，目前還在進行中。研究題目、推導、計算與學習紀錄會在比賽結束後公開。', 'This study is headed for the 2028 International Science Fair and is still in progress. Its title, derivations, computations and learning log will be shared after the competition.'),
+        openWhen: L('比賽結束後公開', 'Public after the competition'),
         nextK: L('下一件作品', 'Next work'),
-        nextV: L('生成式 AI 腦波科展', 'Generative AI brainwave project')
+        nextV: L('腦波研究', 'Brainwave research')
       }
     };
   }
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     if (!pw) { this.setState({ vErr: L('請先輸入密碼。', 'Please enter the password.') }); return; }
     if (!(window.crypto && crypto.subtle)) { this.setState({ vErr: L('這個瀏覽器不支援解密，請換一個瀏覽器。', 'This browser cannot decrypt; please try another.') }); return; }
     this.setState({ vBusy: true, vErr: '' });
-    const V = {"s": "b4fhdKzgOdxIvsi8vUmeBQ==", "i": "K+DQGejui0HHfWVk", "c": "9I0v5OH3PjxVUt5sd8EDVbr22+Ng33resEezJGZueJB19XTE2H5q2pzb04J1D0h8U5hGkxoUhMDKajLRAfaYZBWIneMWy80PdRAjLmieHmLuvn8BCrz++16+ULh62T8CfXXpEeS+vEdZKRuGfoSZjphR4i/LBOPIbJ/vVilrQYTj5ob2rcBqZikQuFXU8EHgQk3dVVcCtXmo+sKDNEBRHZcoM6f1svEHckgSGlosLDhf2JKiKx+U4X/HJoOAiJsaTSWbDVcrrucbfzu36B7VzwBZfi8zSoxORV0393iL+JryUFmb3OJh0QmwXonAYza9Oe95JD+KOtdrX/VJ+iMOpOzs0lP/A7HK9moecyTIx+JMHKQok1148u6x1PXXoRqzv+yP1Ce2xY0AzSRxtf/5dLiPso6e2uPrMqzXeFGRBjyqyjGUZDqYFJ9X8kjhxxQtrgPEDFOanjI+vkgkCs+epctoC7uonMKztWbVYVEwB1Liy4l8FoOo1Xb6SwAPghmry4+9CCqchd7s65oUQ7Bi9UYswvMKFBYgOYFxzPZfUW7DVrurzJyFwnUrLLYfXKmikQ==", "n": 600000};
+    const V = {"s": "yRHThhsVpjXA8QmkFM8gCw==", "i": "dgoPO7hjGLIuClWN", "c": "lH2Mkh7VrHMhacrqG0vWFMD5583bC+Sgx2tBf13h7UKP3483wseu4aLipCTD3HyD3g5SEP5pQomrEOt3n8OQ+hBV5zS6FFv8qKGgy+mTAkjNPBtOTNtvR05pRMirnxfD+3BSPqG39RZfdqqxPxheSa3D0rGbtgUES+gQYt4hmA+AWR2Qwd43Y3pU7OP7QyrbOc0RQtwhqsTdAFAcfSCi9JD1Wd/C3xTRDlHa1mzjhvLUKV1cpIrt8ZMFjoZgrk14MrEyhmeDOF22eKfMWKTlggCIQpoL4d2HsPsUOYCTnfRMaP0B/hxqUlkpR7oW2CjfQ1+pbtJzoSBC07R7F8up2w8zhIGztH1sFaUs42hIHnKThMmSLYoqXuLIpG/lAjmCeHw0xHAk6UTQlp3BFujlI2fzb5uGj39viWtkCYULaTZvqW20ruVQrQGX0aDuDqODBwntE2YfiprlIdAyO+D079sP9Lf0hrBKeQibgtoextlq7SuvHPD5w77jKZj4Kgwxt6JViXbyaDUyksXZIBbVxn9xvq7ZrrsyuCdT7GSd87ClVYvT/erQbTOpJLtEDHypS/HegeLbm+K/IKmIXqbzmdvTDYA=", "n": 600000};
     const b = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
     try {
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);

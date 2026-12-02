@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：腦波科展（保密中）</title>
+<title>STARNING：腦波研究（保密中）</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -169,16 +169,16 @@ class Component extends DCLogic {
       v: { k: L('🔑 團隊內部入口', '🔑 TEAM ACCESS'), label: L('團隊密碼', 'Team password'), ph: L('輸入團隊密碼', 'Team password'), inK: L('🔓 團隊內部・已解鎖', '🔓 TEAM ONLY · UNLOCKED'), lock: L('重新上鎖', 'Lock again'), note: L('這段內容以密碼加密保存，關閉或重新整理頁面就會自動上鎖。最後更新：', 'Stored encrypted with the team password; it locks again when you close or reload the page. Last updated:') },
       meta: [
         { k: L('團隊', 'Team'), v: L('STARNING｜Yuyun Tsao、Bingyang Chen', 'STARNING · Yuyun Tsao, Bingyang Chen') },
-        { k: L('目標', 'Target'), v: L('2028 國際科展', '2028 International Science Fair') },
+        { k: L('目標', 'Target'), v: L('2027 旺宏科學獎', '2027 Macronix Science Award') },
         { k: L('狀態', 'Status'), v: L('研究進行中', 'In progress') }
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        tag: L('科展研究', 'Science fair'),
+        tag: L('科展・腦波研究', 'Science fair · Brainwaves'),
         status: L('研究進行中・內容保密', 'In progress · confidential'),
-        title: L('生成式 AI 對人類大腦認知機能的重構', 'How Generative AI Reshapes Human Cognition'),
-        lockH: L('內容保密中', 'Details are confidential for now'),
-        lockP: L('這項研究準備參加 2028 國際科展，目前還在進行中。研究設計、實驗方法與數據會在比賽結束後公開。', 'This study is headed for the 2028 International Science Fair and is still in progress. Its design, methods and data will be shared after the competition.'),
+        title: L('腦波研究', 'Brainwave research'),
+        lockH: L('題目與內容保密中', 'Title and details are confidential for now'),
+        lockP: L('這項研究準備參加 2027 旺宏科學獎，目前還在進行中。研究題目、研究設計、實驗方法與數據會在比賽結束後公開。', 'This study is headed for the 2027 Macronix Science Award and is still in progress. Its title, design, methods and data will be shared after the competition.'),
         openWhen: L('比賽結束後公開', 'Public after the competition'),
         nextK: L('下一件作品', 'Next work'),
         nextV: L('回到首頁', 'Back to home')
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     if (!pw) { this.setState({ vErr: L('請先輸入密碼。', 'Please enter the password.') }); return; }
     if (!(window.crypto && crypto.subtle)) { this.setState({ vErr: L('這個瀏覽器不支援解密，請換一個瀏覽器。', 'This browser cannot decrypt; please try another.') }); return; }
     this.setState({ vBusy: true, vErr: '' });
-    const V = {"s": "8GbgN7yst1Y+32wcjG92fA==", "i": "2dGf6ehnis1a71TQ", "c": "wAtmT5hJlECKUYxnSAoM+bkx2z/GtopevAw/beF2XzmhA8Zq2guKwEfE0n/7eDJbvnU1V9A8atvs8mFqjiEXi2Mo8gCRlr+UiLO39832+ctB50gxgtxr3w8HRYiculQN8avEKaSBFrCK4YNKrc3tEZvsTXCuh7axPOH20yAVGtuFj42TpiUXPBJTbDIxsN9kgvcCvnyPSg9WP0/nHmpub1kvTCVr9eT0qdxhU6bqsilnf2T1VBT/ajJOKR1/3ZCZQU1ysWhnCeVbxVxhDmEAgm4GTqbGDLdiBco7UPnsodK3Ie468FPVzZnx6gjDi8LfUqfE20XyooLMyj7BpG2bHjio9m13PWAKBhwkcu3mvgu+eyaBHVIOLFgXhC9ecrUEuNMGrpYUv7E9MniZ8htOyf07WNNC89TH2yriMlpjgGR7s+sv7geIyoytK8Q+3uWWsAYk2fJ6+fuDedMiV1HDaFIPqmFxdIrXU1L0P65pnapx46OQlSThh8hil3c4byadMvi+LXJ3kNbl2b8LGGtbvQp3vswB4/KuZpreezv9QRDSegiXeZpg4Hc=", "n": 600000};
+    const V = {"s": "w8+N21ahGdc02SPwpp932g==", "i": "s2yYO+vowtcWPeOs", "c": "r9BpvcNZQa0plOvNvCJA6vYfPTJ4xoyFRIrqIx7jBbgP5lhu5Hp1n5EMsxmpAFyUX9D9Ne7NfC2MMQll3/vt6nwOVXmuYBPE4BPpipzJpBPppN8JUAmsCzX+sUhnxc5hZArVlgtozlRoQYZjyHRZNn6BK+4UngX8VhPHtL+ZZxiwyXxu151dn7YjrJazGlWB4yOw7V1XO/RahNR2TuNZWwb5RprcDlwEUdbdZAKNHLBpnflNQlqqIKeJ/wLff2ygD/7X1uYAE2p/uhiLN0lVEbuqL7d9K+L2BgmROvCKrMprhm1JRL+az/9ihKyRxuJ54kqNltUsM4p6gizVNT6N/EWTgBR6VvI/GgCUUzBwuqoFbwZu6bWtkELc8g6YuuollWVL/6hZykXSzwTEyrFQVT+csO8Hiunib6d+u+BPy6fw/SRD14P2XY6dFnrMYY5cMtnAA7WAZ4AMflovuCfi4HbQJ+ITa/WYeoLp9UVI9U2TIfeuaBmOnBzU9vZ/A0JkWypv9nIyHLUmhrBClpK2yvBYZhdFrXzGOuR+D1+xqkQ0wlX1AjE9te225f4JQH5U3RdDRckbt32yGcBudCNPkVabC7CWunQ54sDyg7/ORktcESQZ4+nKmKP4MqzNrsW6CEXUipY2UlmZ4JpNmmc4TlavL7ksCfbmwivkGlH7ArZnOhZXCa/gFb5neSknXb90aQXE91ty3TWDPIBK2TB5Wgyo", "n": 600000};
     const b = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
     try {
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);

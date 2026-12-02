@@ -1087,7 +1087,7 @@ class Component extends DCLogic {
     const cats = this.state.who === 'tm' ? tmCats : (byTags ? allCats : (byTeam ? teamCats : yyCats));
     const tints = { sci: '#141B4A', code: '#0F2633', robot: '#161B36', design: '#24183A', write: '#1E1A3C', philo: '#1E1A3C', math: '#141B4A', art: '#2A1734', music: '#1A1844', photo: '#16233A', model3d: '#1A2440', make: '#2A2216', prog: '#0F2633', tmrobot: '#161B36', invent: '#2A2216', tech: '#141B4A', elec: '#1D2A16', research: '#1A1844', idea: '#2A1734' };
     const raw = [
-      { cat: 'sci', tags: ['rel', 'research'], by: 'yy', page: 'Time.dc.html', cover: './80e2f90693b0936c94efac2d01564d54.jpg', year: ['2026', '2026'], zh: ['如果宇宙是靜止的，時間從哪裡來？', '科展・研究進行中（內容保密）。'], en: ['If the Universe Stands Still, Where Does Time Come From?', 'Science fair · in progress (confidential).'] },
+      { cat: 'sci', tags: ['research'], by: 'yy', page: 'Time.dc.html', cover: './80e2f90693b0936c94efac2d01564d54.jpg', year: ['2026', '2026'], zh: ['天文物理研究（題目保密）', '2028 國際科展・研究進行中（內容保密）。'], en: ['Astrophysics research (title confidential)', '2028 International Science Fair · in progress (confidential).'] },
       { cat: 'code', tags: ['prog', 'tech'], by: 'yy', page: 'Sitcon.dc.html', cover: './19901de7a885d0a7e0368f071585655c.jpg', year: ['2027', '2027'], zh: ['SITCON 2027・Demo 展', '今年主題「42」・2027/03/13 中央研究院 Demo 展（內容保密）。'], en: ['SITCON 2027 · Demo', 'Theme “42” · demo on 13 Mar 2027 at Academia Sinica (confidential).'] },
       { cat: 'code', tags: ['prog', 'tech', 'idea', 'research'], tcats: ['tprog', 'hack'], by: 'team', page: 'Esim.dc.html', cover: './3d5ddbdc69dddab2c093c0ead9bc3cd9.jpg', year: ['2026', '2026'], zh: ['行程配網師', '2026 和泰 AI 黑客松：為去趣設計的 eSIM 智能推薦，用旅遊人格加行程資料算出上網需求，並做出可操作的互動原型。'], en: ['Trip Data Planner', '2026 Hotai AI Hackathon: an AI eSIM recommender for chicTrip that works out data needs from your persona and itinerary, with a working prototype.'] },
       { cat: 'code', tags: ['prog', 'tech', 'idea', 'elec', 'research'], tcats: ['tprog', 'hack'], by: 'team', page: 'Alert.dc.html', cover: './1cb5349d1fa12830634cfa95d6daed06.jpg', year: ['2026', '2026'], zh: ['Spatial Alert：AI 災害防衛驗證系統', '用衛星雷達與 ESP32 地面感測器的物理數據，秒速分辨 AI 生成的假災情。Yuyun Tsao 負責系統邏輯與演算法，Bingyang Chen 負責 ESP32 硬體。'], en: ['Spatial Alert: AI Disaster-Defence Verification', 'Uses satellite radar and ESP32 ground-sensor data to expose AI-generated fake disasters in seconds. Yuyun designed the logic and algorithm; Bingyang built the ESP32 hardware.'] },
@@ -1098,7 +1098,8 @@ class Component extends DCLogic {
       { cat: 'design', tags: ['design', 'idea', 'prog', 'elec', 'make'], tcats: ['tdesign', 'tprog'], by: 'team', page: 'Flow.dc.html', cover: './60876d0cad4cc6ddc9bce10d14609966.jpg', year: ['2026', '2026'], zh: ['〈流〉', '2026 超夢大賞・🏆 佳作（全國 500+ 組參賽）。互動裝置：錢從頭頂的地球垂下，流過食衣住行育樂，最後匯到一個虛化的人。'], en: ['Flow', '2026 Super Dream Award · 🏆 Honourable Mention (500+ teams nationwide). An installation where money descends from a globe, flows through daily life and ends at a blurred human figure.'] },
       { cat: 'design', tags: ['design', 'idea', 'elec', 'make'], tcats: ['tdesign'], by: 'team', page: 'Glow.dc.html', cover: './716d0fdd6dd314e2df7760d902633cad.jpg', year: ['2026', '2026'], zh: ['〈繪光燦影〉', '2026 玩具及生活用品創意設計競賽：讓光穿過透明圖卡投射在紙上，孩子沿著光影描繪，用無螢幕的方式取代數位刺激。'], en: ['Drawing with Light', '2026 Toy and Lifestyle Product Design Competition: light projects a picture card onto paper for children to trace — screen-free creativity.'] },
       { cat: 'design', tags: ['design', 'idea', 'tech', 'elec', 'invent'], tcats: ['tdesign'], by: 'team', page: 'Shoe.dc.html', cover: './b45528541507c50a54ba840d1b55e3e1.jpg', year: ['2026', '2026'], zh: ['〈步履無界〉', '2026 ICARE 輔具通用設計競賽：外觀像一般運動鞋，鞋底藏著非牛頓流體與儲能連桿，幫長輩防摔、省力、穿鞋不彎腰。'], en: ['Boundless Steps', '2026 ICARE assistive universal design competition: an everyday-looking sneaker hiding non-Newtonian fluid and an energy-storing linkage to prevent falls and save effort.'] },
-      { cat: 'sci', tags: ['eeg', 'research', 'prog', 'tech'], tcats: ['tsci'], by: 'team', page: 'Brain.dc.html', cover: './dfacd4867e23ef4313d0a11fa3a9537d.jpg', year: ['2026', '2026'], zh: ['生成式 AI 對人類大腦認知機能的重構', '2028 國際科展・研究進行中（內容保密）。'], en: ['How Generative AI Reshapes Human Cognition', '2028 International Science Fair · in progress (confidential).'] },
+      { cat: 'design', tags: ['design', 'idea', 'research'], tcats: ['tdesign'], by: 'tm', page: 'Umbrella.dc.html', cover: './cd59619ad6a12bcd1a0c48f7c533fd5e.jpg', year: ['2026', '2026'], zh: ['速乾傘・新設計', 'Bingyang Chen 的設計（Yuyun Tsao 帶領發想）：讓收起來、立著的折疊傘一到兩小時就乾。布料已經有人做了，所以從結構下手。'], en: ['A Quick-Dry Umbrella, Redesigned', 'A design by Bingyang Chen (ideation led by Yuyun Tsao): a folding umbrella that dries within one to two hours, folded and standing. Fabric has been done, so it rethinks the form.'] },
+      { cat: 'sci', tags: ['eeg', 'research', 'prog', 'tech'], tcats: ['tsci'], by: 'team', page: 'Brain.dc.html', cover: './dfacd4867e23ef4313d0a11fa3a9537d.jpg', year: ['2026', '2026'], zh: ['腦波研究（題目保密）', '2027 旺宏科學獎・研究進行中（內容保密）。'], en: ['Brainwave research (title confidential)', '2027 Macronix Science Award · in progress (confidential).'] },
       { cat: 'invent', tags: ['invent', 'idea'], by: 'tm', page: 'Inv1.dc.html', cover: './11c7fafe8b5dbf587499dc6814fc87de.jpg', year: ['2026', '2026'], zh: ["一鍵同步釋放曬衣架", "機構概念設計：將繁瑣的逐一按壓，轉化為單點觸發的連桿同步釋放。"], en: ["One-Touch Release Clothes Hanger", "Mechanism concept design: Turning one-by-one pinching into a single trigger that releases every clip at once through linkages."] },
       { cat: 'invent', tags: ['invent', 'idea'], by: 'tm', page: 'Inv2.dc.html', cover: './5a3c5436c06a63165d5fe11c165fa70d.jpg', year: ['2026', '2026'], zh: ["雙球曲面貼合擠牙膏器", "產品結構改良：針對非平面軟管盲區，打造高強度且零死角的幾何推擠結構。"], en: ["Dual-Ball Contour Toothpaste Squeezer", "Product structure improvement: A strong, no-blind-spot geometric pushing structure for the curved parts of a soft tube."] },
       { cat: 'write', tags: ['lit'], by: 'yy', page: 'Poem.dc.html', cover: './82928e1c79722a6f17bd5b925b17a131.jpg', year: ['2026', '2026'], zh: ['新詩〈落〉', '自殺防治新詩比賽參賽作品：從孤獨與墜落寫起，在深淵裡抬頭，尋一抹光。'], en: ['Fall (poem)', 'Suicide Prevention Poetry Competition entry: from loneliness and falling to looking up from the abyss for a trace of light.'] },
@@ -1217,7 +1218,8 @@ class Component extends DCLogic {
         R(11, 'live', '全球華文學生文學獎', 'Global Chinese Student Literary Awards', '文學創作', 'Creative Writing', 'solo', 'prep'),
         R(21, 'live', 'AERC 亞洲機器人運動競技大賽', 'AERC Asia Robot Sports Competition', '機器人', 'Robotics', 'duo', 'prep'),
         R(13, 'live', 'TASA Kibo 機器人程式設計挑戰賽（國際預賽）', 'TASA Kibo Robot Programming Challenge (International Preliminary)', '機器人／程式', 'Robotics / Coding', 'trio', 'prep'),
-        R(18, 'live', '2028 國際科展', '2028 International Science Fair', '科學研究', 'Scientific Research', 'duo', 'prep'),
+        R(23, 'live', '2027 旺宏科學獎', '2027 Macronix Science Award', '科學研究', 'Scientific Research', 'duo', 'prep'),
+        R(18, 'live', '2028 國際科展', '2028 International Science Fair', '科學研究', 'Scientific Research', 'solo', 'prep'),
         R(14, 'live', 'MEC 創業競賽', 'MEC Entrepreneurship Competition', '創業', 'Entrepreneurship', 'trio', 'prep'),
         R(12, 'live', '第十三屆楊牧文學獎', '13th Yang Mu Literary Award', '文學創作', 'Creative Writing', 'solo', 'prep'),
         R(1, 'wait', '鳥取漫畫比賽', 'Tottori Manga Competition', '藝術創作', 'Art', 'solo', 'wait'),
@@ -1293,19 +1295,21 @@ class Component extends DCLogic {
         tlEv('03.27', '✦ 一切軌跡交會的起點', '✦ Where all our trajectories first met', tlGold),
         tlEv('08', '組成 STARNING 星凝', 'STARNING is formed'),
         tlEv('09', '開源空間資訊黑客松：Spatial Alert', 'Open geospatial hackathon: Spatial Alert'),
-        tlEv('09', '腦波科展研究計畫啟動', 'Brainwave science fair project begins'),
-        tlEv('10.16', '量子時間科展研究啟動', 'Quantum-time science fair project begins'),
+        tlEv('09', '腦波研究計畫啟動', 'Brainwave research project begins'),
+        tlEv('10.16', '天文物理研究啟動', 'Astrophysics research project begins'),
         tlEv('10', '淨零綠生活〈菱光倚影〉初賽入圍', 'Net-Zero Green Living: Caltrop Light & Shade reaches the final'),
         tlEv('10.30', '3D 數位製造工作坊', '3D digital fabrication workshop'),
         tlEv('11.07', 'TIRT 機器人 T1 賽車競技賽・第一次參賽', 'TIRT robotics: T1 Racing, our first robot race'),
         tlEv('11.13', '🏆 淨零綠生活〈菱光倚影〉全國優勝', '🏆 Caltrop Light & Shade wins a national award'),
-        tlEv('11.20', '🏆 超夢大賞〈流〉決賽・佳作（500+ 組參賽）', '🏆 Flow wins an Honourable Mention at the Super Dream Award (500+ teams)', tlGold)
+        tlEv('11.20', '🏆 超夢大賞〈流〉決賽・佳作（500+ 組參賽）', '🏆 Flow wins an Honourable Mention at the Super Dream Award (500+ teams)', tlGold),
+        tlEv('12.01', '通過 AREE 學術倫理認證（共 6 小時 40 分）', 'Passed the AREE academic ethics certification (6 h 40 min)')
       ] },
       { year: '2027', grade: '', now: false, events: [
-        tlEv('03.13', 'SITCON 2027 Demo 展・中央研究院', 'SITCON 2027 demo exhibition, Academia Sinica', tlGold)
+        tlEv('03.13', 'SITCON 2027 Demo 展・中央研究院', 'SITCON 2027 demo exhibition, Academia Sinica', tlGold),
+        tlEv('2027', '旺宏科學獎：腦波研究', 'Macronix Science Award: brainwave research', tlGold)
       ], emptyK: L('下一章，待續', 'Next chapter — coming soon'), emptyV: L('新的比賽與作品會陸續加進來。', 'New competitions and work will appear here.') },
       { year: '2028', grade: '', now: false, events: [
-        tlEv('2028', '國際科展：生成式 AI 對人類大腦認知機能的重構', 'International science fair: how generative AI reshapes cognition', tlGold)
+        tlEv('2028', '國際科展：天文物理研究', 'International science fair: astrophysics research', tlGold)
       ] }
     ].map((y) => ({
       ...y,
@@ -1417,7 +1421,7 @@ class Component extends DCLogic {
       { id: 'words', zh: '文字座', en: 'WORDS', cx: 430, cy: 120, c: '#F4DCE3', pages: ['Poem.dc.html', 'Water.dc.html', 'Conform.dc.html', 'Philo.dc.html', 'Eng.dc.html'] },
       { id: 'sci', zh: '科學座', en: 'SCIENCE', cx: 640, cy: 140, c: '#7EE6D6', pages: ['Time.dc.html', 'Brain.dc.html', 'Math.dc.html', 'Astro.dc.html'] },
       { id: 'code', zh: '程式座', en: 'CODE', cx: 850, cy: 190, c: '#9DB4FF', pages: ['Alert.dc.html', 'Esim.dc.html', 'Sitcon.dc.html', 'Cpp.dc.html'] },
-      { id: 'design', zh: '設計座', en: 'DESIGN', cx: 270, cy: 450, c: '#FFD38A', pages: ['Ling.dc.html', 'Flow.dc.html', 'Glow.dc.html', 'Shoe.dc.html', 'Model2.dc.html', 'Model1.dc.html'] },
+      { id: 'design', zh: '設計座', en: 'DESIGN', cx: 270, cy: 450, c: '#FFD38A', pages: ['Ling.dc.html', 'Flow.dc.html', 'Glow.dc.html', 'Shoe.dc.html', 'Umbrella.dc.html', 'Model2.dc.html', 'Model1.dc.html'] },
       { id: 'robot', zh: '機器人座', en: 'ROBOTICS', cx: 540, cy: 390, c: '#EEF0FF', pages: ['Tirt.dc.html', 'Kibo.dc.html', 'Aerc.dc.html'] },
       { id: 'inv', zh: '發明座', en: 'INVENTION', cx: 800, cy: 450, c: '#FFB38A', pages: ['Inv1.dc.html', 'Inv2.dc.html'] }
     ];
@@ -1445,18 +1449,19 @@ class Component extends DCLogic {
     const g3Doms = [
       { id: 'phys', zh: '數學物理', en: 'Maths & Physics', kz: '藍巨星', ke: 'Blue giant', c: '#8FB4FF', tz: '在無垠的宇宙裡提問。', te: 'Asking questions of the boundless universe.', pages: ['Math.dc.html', 'Astro.dc.html', 'Time.dc.html', 'Brain.dc.html'] },
       { id: 'code', zh: '程式與機器人', en: 'Code & Robotics', kz: '青色脈衝星', ke: 'Cyan pulsar', c: '#7EE6D6', tz: '在微小的細節裡探尋，用科技與雙手構築真實。', te: 'Searching in the smallest details; building what’s real with technology and our own hands.', pages: ['Cpp.dc.html', 'Alert.dc.html', 'Esim.dc.html', 'Sitcon.dc.html', 'Tirt.dc.html', 'Kibo.dc.html', 'Aerc.dc.html'] },
-      { id: 'design', zh: '設計與 3D 建模', en: 'Design & 3D', kz: '金色星雲', ke: 'Golden nebula', c: '#FFD38A', tz: '讓想法長出形狀。', te: 'Giving ideas a shape.', pages: ['Ling.dc.html', 'Flow.dc.html', 'Glow.dc.html', 'Shoe.dc.html', 'Model1.dc.html', 'Model2.dc.html', 'Inv1.dc.html', 'Inv2.dc.html'] },
+      { id: 'design', zh: '設計與 3D 建模', en: 'Design & 3D', kz: '金色星雲', ke: 'Golden nebula', c: '#FFD38A', tz: '讓想法長出形狀。', te: 'Giving ideas a shape.', pages: ['Ling.dc.html', 'Flow.dc.html', 'Glow.dc.html', 'Shoe.dc.html', 'Umbrella.dc.html', 'Model1.dc.html', 'Model2.dc.html', 'Inv1.dc.html', 'Inv2.dc.html'] },
       { id: 'arts', zh: '文學與音樂・藝術', en: 'Words, Music & Art', kz: '紫羅蘭星團', ke: 'Violet cluster', c: '#C9A8FF', tz: '用藝術與哲學描繪彼方。', te: 'Picturing what lies beyond through art and philosophy.', pages: ['Philo.dc.html', 'Poem.dc.html', 'Water.dc.html', 'Conform.dc.html', 'Eng.dc.html', 'Multi.dc.html', 'Project.dc.html', 'Photo.dc.html', 'Art1.dc.html', 'Art2.dc.html', 'Art3.dc.html', 'Art4.dc.html', 'Art5.dc.html', 'Art6.dc.html', 'Art7.dc.html', 'Art8.dc.html', 'Art9.dc.html'] }
     ];
-    const qTime = L('如果宇宙是靜止的，時間從哪裡來？', 'If the universe stands still, where does time come from?');
-    const qAI = L('生成式 AI 會怎麼改變我們思考的方式？', 'How might generative AI change the way we think?');
+    const qTime = L('有些問題，要等答案準備好才說出口。', 'Some questions stay unspoken until the answer is ready.');
+    const qStar = L('從星光裡，讀出宇宙的過去。', 'Reading the universe’s past in starlight.');
+    const qAI = qTime;
     const qSafe = L('安全不一定是真正的安全，有可能是思想的枷鎖。', 'Safety isn’t always real safety; it may be a shackle on thought.');
     const qLonely = L('有可能解決人類的孤獨感嗎？', 'Is it possible to resolve human loneliness?');
     const qYY = L('在無垠的宇宙裡提問，用藝術與哲學描繪彼方。', 'Ask questions of the boundless universe; picture what lies beyond through art and philosophy.');
     const qTM = L('在微小的細節裡探尋，用科技與雙手構築真實。', 'Search in the smallest details; build what’s real with technology and our own hands.');
     const qAsk = L('答案有了，問題呢？', 'We have the answer. What’s the question?');
     const g3Grav = {
-      'Astro.dc.html': [['Math.dc.html', 'Time.dc.html', 'Philo.dc.html', 'Kibo.dc.html'], qTime],
+      'Astro.dc.html': [['Math.dc.html', 'Time.dc.html', 'Philo.dc.html', 'Kibo.dc.html'], qStar],
       'Math.dc.html': [['Astro.dc.html', 'Time.dc.html', 'Cpp.dc.html', 'Model1.dc.html'], qYY],
       'Time.dc.html': [['Math.dc.html', 'Astro.dc.html', 'Philo.dc.html'], qTime],
       'Brain.dc.html': [['Philo.dc.html', 'Cpp.dc.html', 'Alert.dc.html'], qAI],
