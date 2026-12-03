@@ -157,6 +157,17 @@ html.pg-leave::after{opacity:1;animation:none}
 </section>
 
 <section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k7}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h7}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p7}}</p></div>
+<ol aria-label="{{t.chainK}}" style="list-style: none; margin: 0; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; border-radius: 14px; background: rgba(11,15,34,.62); border: 1px solid rgba(120,132,210,.18)"><sc-for list="{{chain}}" as="cn" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid {{cn.c}}"><span style="font-size: 15px; font-weight: 700; color: #EEF0FF">{{cn.k}}</span><span class="mono" style="font-size: 12px; color: {{cn.c}}">{{cn.v}}</span></span><span aria-hidden="true" style="color: #5C648F; font-size: 18px">{{cn.arrow}}</span></li></sc-for></ol>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{topics2}}" as="tp" hint-placeholder-count="7"><li class="pg-card" style="gap: 12px"><span style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: {{tp.c}}">{{tp.n}}</span><span style="font-size: 18px; font-weight: 700">{{tp.k}}</span></span><span style="font-size: 14.5px; line-height: 1.8; color: #C9CEF0">{{tp.v}}</span><code class="mono" style="display: block; padding: 10px 12px; border-radius: 8px; background: rgba(4,6,18,.7); border: 1px solid #222852; font-size: 13px; line-height: 1.7; color: {{tp.c}}; white-space: pre-wrap; overflow-wrap: anywhere">{{tp.f}}</code></li></sc-for>
+</ul>
+<div class="pg-card" style="gap: 16px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #FFD38A">{{t.gK}}</span>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px"><sc-for list="{{guesses}}" as="gs" hint-placeholder-count="3"><li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 20px; padding-top: 14px; border-top: 1px solid rgba(120,132,210,.14)"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8F96C4">{{t.gA}}・{{gs.topic}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #A3A9CF">{{gs.guess}}</span></span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7EE6D6">{{t.gB}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #EEF0FF">{{gs.real}}</span></span></li></sc-for></ul></div>
+<div class="pg-card" style="gap: 10px; border-color: rgba(255,211,138,.28)"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #FFD38A">{{t.r7K}}</span><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 16.5px; line-height: 1.9; color: #EEF0FF">{{t.r7}}</p></div>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid rgba(120,132,210,.14); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k5}}</span><h2 class="ax-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h5}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p5}}</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; align-items: start">
 <div class="pg-card" style="gap: 14px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #9DB4FF">{{t.nA}}</span><span style="font-size: 15px; line-height: 1.75; color: #C9CEF0">{{t.nAp}}</span>
@@ -242,25 +253,46 @@ class Component extends DCLogic {
         { cls: 'ax-win ax-w4', img: './50061ee76e170f59da53b28521a32f4e.jpg', w: 1188, h: 888, pos: '50% 50%', c: '#9DB4FF', alt: L('仙女座星系的藝術風格圖：傾斜的螺旋星系，中心發出金色光芒', 'Stylised image of the Andromeda Galaxy: a tilted spiral with a golden glowing core'), sub: L('M31・約 250 萬光年', 'M31 · ABOUT 2.5 MILLION LIGHT-YEARS'), k: L('仙女座星系・最近的大鄰居', 'Andromeda · our big neighbour'), v: L('離銀河系最近的大型螺旋星系，也是肉眼能看到最遠的天體之一。', 'The nearest large spiral galaxy to the Milky Way, and one of the most distant things visible to the naked eye.'), link: L('對照筆記：可見光天文學——一切從肉眼開始。', 'From my notes: optical astronomy — it all began with the naked eye.') }
       ],
       stats: [
-        { v: '1', k: L('讀過的論文', 'Papers read'), c: '#7EE6D6' },
+        { v: '10', k: L('學過的主題', 'Topics learned'), c: '#7EE6D6' },
         { v: '17', k: L('導讀中的章節', 'Chapters in my reading guide'), c: '#9DB4FF' },
         { v: '2026.11', k: L('正式開始', 'Started formally'), c: '#FFD38A' }
       ],
       logs: [
         LG('2026.11', L('讀了第一篇天文論文', 'Read my first astronomy paper'), L('在第 3 週的自主時間讀完一篇天文論文，這是我正式自學天文學的起點。', 'In week 3’s independent study time I read an astronomy paper — the formal start of teaching myself astronomy.')),
         LG('2026.12.01', L('天文學的分類、中子星、光變曲線', 'Branches of astronomy, neutron stars, light curves'), L('整理天文學的觀測與理論分支，認識脈衝星、磁星和中子星的分層，以及怎麼用光變曲線讀出天體的變化。筆記在下面的「學習筆記」。', 'Mapped the observational and theoretical branches of astronomy, met pulsars, magnetars and the layers of a neutron star, and learned how light curves show a body changing over time. Notes are below.')),
-        LG('2026.12.01', L('開始讀《X 光宇宙》', 'Started “Exploring the X-ray Universe”'), L('用自己的話把 Seward 與 Charles 的《Exploring the X-ray Universe》（第二版）整理成高中生版導讀，17 章分成四大部分，從近到遠。', 'Retold Seward & Charles’s “Exploring the X-ray Universe” (2nd ed.) in my own words as a high-school reading guide: 17 chapters in four parts, from near to far.'))
+        LG('2026.12.01', L('開始讀《X 光宇宙》', 'Started “Exploring the X-ray Universe”'), L('用自己的話把 Seward 與 Charles 的《Exploring the X-ray Universe》（第二版）整理成高中生版導讀，17 章分成四大部分，從近到遠。', 'Retold Seward & Charles’s “Exploring the X-ray Universe” (2nd ed.) in my own words as a high-school reading guide: 17 chapters in four parts, from near to far.')),
+        LG('2026.12.02', L('緻密星與吸積：從黑體輻射到 Sco X-1', 'Compact stars and accretion: from black-body radiation to Sco X-1'), L('黑體輻射、簡併壓力、白矮星與錢卓極限、黑洞、洛希瓣、吸積盤，最後把它們串起來，看懂天空中最亮的 X 光源 Sco X-1。筆記在下面的「學習筆記・12/2」。', 'Black-body radiation, degeneracy pressure, white dwarfs and the Chandrasekhar limit, black holes, Roche lobes and accretion discs — then put together to understand Sco X-1, the brightest X-ray source in the sky. Notes below.'))
       ],
       cards: [
-        CD('#7EE6D6', 'NOW', L('中子星與 X 光天文學', 'Neutron stars and X-ray astronomy'), L('脈衝星、磁星、中子星的分層，還有用 X 光看宇宙裡最熱、最快、重力最深的地方。', 'Pulsars, magnetars and neutron-star layers, and using X-rays to see the hottest, fastest and deepest-gravity places in the universe.')),
+        CD('#7EE6D6', 'NOW', L('緻密星與吸積', 'Compact stars and accretion'), L('白矮星和中子星怎麼靠簡併壓力撐住，它們和黑洞又怎麼從伴星吸物質、在吸積盤裡加熱到發出 X 光。', 'How degeneracy pressure holds up white dwarfs and neutron stars, and how they and black holes pull gas from companions and heat it in accretion discs until it shines in X-rays.')),
         CD('#FFD38A', 'READING', L('《X 光宇宙》導讀', 'X-ray Universe reading guide'), L('照原書章節，用自己的話重講，例子和計算重新設計成高中程度。', 'Following the original chapters, retold in my own words with examples and calculations redesigned for high school.')),
         CD('#9DB4FF', 'TOOLS', L('用到的數學與物理', 'Maths and physics I use'), L('微積分、複數和近代物理，記錄在「高階物理與數學學習歷程」。', 'Calculus, complex numbers and modern physics — recorded in my Physics & Math Journal.'))
       ],
       road: [
-        RD(L('完成', 'DONE'), L('天文學地圖', 'Map of astronomy'), L('天文學的分類、第一篇論文。', 'Branches of astronomy; first paper.'), 'done'),
-        RD(L('進行中', 'NOW'), L('中子星與光變曲線', 'Neutron stars & light curves'), L('脈衝星、磁星、中子星分層。', 'Pulsars, magnetars, neutron-star layers.'), 'now'),
-        RD(L('下一步', 'NEXT'), L('《X 光宇宙》第 8–12 章', 'X-ray Universe ch. 8–12'), L('恆星的死亡、雙星與吸積。', 'Stellar death, binaries and accretion.'), 'todo'),
+        RD(L('完成', 'DONE'), L('天文學地圖・中子星', 'Map of astronomy · neutron stars'), L('天文學的分類、第一篇論文、中子星與光變曲線。', 'Branches of astronomy, first paper, neutron stars and light curves.'), 'done'),
+        RD(L('進行中', 'NOW'), L('緻密星與吸積', 'Compact stars & accretion'), L('《X 光宇宙》第 8–12 章：白矮星、中子星、黑洞與 X 光雙星。', 'X-ray Universe ch. 8–12: white dwarfs, neutron stars, black holes and X-ray binaries.'), 'now'),
+        RD(L('下一步', 'NEXT'), L('《X 光宇宙》第 13–17 章', 'X-ray Universe ch. 13–17'), L('星系、星系團與宇宙 X 光背景。', 'Galaxies, clusters and the cosmic X-ray background.'), 'todo'),
         RD(L('目標', 'GOAL'), L('重新闡述宇宙', 'Retelling the universe'), L('結合量子力學與各領域的視角，重新闡述這一切。', 'Bring quantum mechanics and other fields together to tell it all anew.'), 'todo')
+      ],
+      chain: [
+        { k: L('恆星', 'Star'), v: L('核融合撐住', 'held up by fusion'), c: '#FFD38A', arrow: '→' },
+        { k: L('白矮星', 'White dwarf'), v: '< 1.44 M☉', c: '#C9CEF0', arrow: '→' },
+        { k: L('中子星', 'Neutron star'), v: L('約 2–3 M☉ 以下', 'below ~2–3 M☉'), c: '#9DB4FF', arrow: '→' },
+        { k: L('黑洞', 'Black hole'), v: 'R_s = 2GM/c²', c: '#C9A8FF', arrow: '' }
+      ],
+      topics2: [
+        { n: '01', c: '#FFD38A', k: L('黑體輻射', 'Black-body radiation'), v: L('溫度決定發出什麼光：溫度越高，峰值波長越短。恆星、熱氣體、吸積盤都很接近黑體，量到光譜的形狀就能反推溫度。所以看到 X 光，就代表那裡有上百萬度的東西。', 'Temperature decides what light comes out: the hotter it is, the shorter the peak wavelength. Stars, hot gas and accretion discs are close to black bodies, so a spectrum’s shape gives the temperature — and X-rays mean something at millions of degrees.'), f: L('維恩位移：λ峰值 × T ≈ 2.9 × 10⁻³ m·K\n斯特凡–波茲曼：P / A = σT⁴', 'Wien: λ_peak × T ≈ 2.9 × 10⁻³ m·K\nStefan–Boltzmann: P / A = σT⁴') },
+        { n: '02', c: '#9DB4FF', k: L('簡併壓力', 'Degeneracy pressure'), v: L('把粒子關進越小的盒子，它就動得越快（測不準原理）；每個能階又只能放兩個電子（包立不相容原理）。低的位子坐滿後，粒子只能往上坐，產生跟溫度無關、只看密度和粒子種類的壓力。', 'Squeeze a particle into a smaller box and it moves faster (uncertainty principle); each level holds only two electrons (Pauli exclusion). Once the low seats fill, particles must sit higher up — a pressure that depends on density and particle type, not temperature.'), f: 'Δp ≥ ħ / (2Δx)\nE_n ∝ n² / L²' },
+        { n: '03', c: '#C9CEF0', k: L('白矮星', 'White dwarfs'), v: L('越重反而越小：質量越大、重力越強，電子得擠得更密才撐得住。接近錢卓極限時，電子快到接近光速，壓力追不上重力。從伴星吸物質而接近極限，就會變成 Ia 型超新星。', 'The heavier, the smaller: more mass means stronger gravity, so electrons must pack tighter to hold it up. Near the Chandrasekhar limit they approach light speed and pressure can’t keep up. One that feeds on a companion up to the limit explodes as a Type Ia supernova.'), f: L('錢卓極限：M_Ch ≈ 1.44 M☉', 'Chandrasekhar limit: M_Ch ≈ 1.44 M☉') },
+        { n: '04', c: '#C9A8FF', k: L('黑洞', 'Black holes'), v: L('把東西壓到表面的逃逸速度達到光速，那個半徑就是事件視界。黑洞本身不發光，但物質掉進去之前，會在吸積盤裡被加熱到發出 X 光。', 'Compress something until its escape speed reaches light speed: that radius is the event horizon. A black hole gives off no light itself, but infalling matter is heated in the accretion disc until it glows in X-rays.'), f: L('史瓦西半徑：R_s = 2GM / c² ≈ 3 km × (M / M☉)', 'Schwarzschild radius: R_s = 2GM / c² ≈ 3 km × (M / M☉)') },
+        { n: '05', c: '#7EE6D6', k: L('洛希瓣', 'Roche lobes'), v: L('雙星周圍兩個像淚滴的區域，在 L1 點相連，L1 比較靠近質量小的那顆。伴星老了膨脹（例如變成紅巨星），或兩星因重力波越靠越近，只要伴星填滿洛希瓣，氣體就會流向另一顆星，並被科氏力偏轉。', 'Two teardrop regions around a binary, joined at L1, which sits closer to the lighter star. When the companion swells with age (into a red giant, say) or gravitational waves draw the pair closer, it fills its lobe and gas flows across, deflected by the Coriolis force.'), f: 'r_L / a ≈ 0.49 q^(2/3) / [0.6 q^(2/3) + ln(1 + q^(1/3))]' },
+        { n: '06', c: '#FFB8CC', k: L('吸積盤', 'Accretion discs'), v: L('越往內越熱、轉得越快。內圈轉得快是因為克卜勒第三定律；要有黏滯產生摩擦，氣體才會一邊升溫、一邊往內掉。', 'The further in, the hotter and faster. Inner rings spin faster by Kepler’s third law; only viscosity’s friction lets the gas heat up and spiral inward.'), f: 'ω ∝ r^(−3/2)\nT ∝ r^(−3/4)' },
+        { n: '07', c: '#FFD38A', k: 'Sco X-1', v: L('天空中最亮的 X 光源：一顆中子星從低質量伴星吸物質。它吞得多所以很亮，亮到幾乎碰到愛丁頓極限；再亮，光壓就會把要掉進來的氣體吹走。', 'The brightest X-ray source in the sky: a neutron star feeding on a low-mass companion. It swallows so much it nearly reaches the Eddington limit — any brighter and radiation pressure would blow the infalling gas away.'), f: 'L ≈ 0.2 ṁc²  →  ṁ = L / (0.2c²)' }
+      ],
+      guesses: [
+        { topic: L('包立不相容原理', 'Pauli exclusion'), guess: L('「我猜跟量子疊加態有關。」', '“I guessed it had to do with superposition.”'), real: L('不是疊加態。電子是費米子，兩個費米子不能處在完全相同的量子狀態；同一能階的兩個電子能共存，是因為自旋不同。', 'Not superposition. Electrons are fermions, and no two fermions can share exactly the same quantum state; two electrons share a level because their spins differ.') },
+        { topic: L('包立不相容原理', 'Pauli exclusion'), guess: L('「我猜 n=2 用完了，粒子會量子躍遷到 n=3。」', '“I guessed that once n=2 filled, particles would jump to n=3.”'), real: L('不是躍遷。躍遷是吸收或放出能量、從一階跳到另一階；這裡比較像排座位，低的位子坐滿了，新來的只能坐到下一個空位。', 'Not a jump. A transition means absorbing or emitting energy; this is more like seating — once the low seats are taken, newcomers sit in the next empty one.') },
+        { topic: L('白矮星', 'White dwarfs'), guess: L('「越重越小，或許是因為所有能量都聚在一起。」', '“Heavier yet smaller — maybe because all the energy gathers together.”'), real: L('是簡併壓力：跟溫度無關，跟電子待的盒子有關。質量越大、重力越強，電子得被擠得更密才撐得住。', 'It’s degeneracy pressure — not temperature, but the size of the electrons’ box. More mass means stronger gravity, so the electrons must pack tighter to hold it up.') }
       ],
       bands: [
         { k: L('無線電天文學', 'Radio'), v: L('超新星、星際氣體、脈衝星、活躍星系核', 'Supernovae, interstellar gas, pulsars, active galactic nuclei') },
@@ -306,7 +338,9 @@ class Component extends DCLogic {
         k1: '01 · LOG', h1: L('學習紀錄', 'Learning log'), p1: L('每讀完一篇、想通一件事，就記在這裡。', 'Every paper finished and every idea that clicks goes here.'),
         k2: '02 · FOCUS', h2: L('目前的學習重點', 'Current focus'), p2: L('正在學什麼、在讀什麼、用到哪些工具。', 'What I’m learning, what I’m reading, and the tools I use.'),
         k3: '03 · ROADMAP', h3: L('接下來的路線', 'What comes next'),
-        k5: '04 · NOTES', h5: L('學習筆記・12/1', 'Notes · 1 Dec'), p5: L('天文學的分類、中子星、光變曲線。', 'Branches of astronomy, neutron stars, light curves.'),
+        k7: '04 · NOTES', h7: L('學習筆記・12/2', 'Notes · 2 Dec'), p7: L('從「怎麼知道一顆星有多熱」，一路走到「物質怎麼掉進中子星」：黑體輻射、簡併壓力、白矮星、黑洞、洛希瓣、吸積盤，最後是 Sco X-1。', 'From “how hot is a star?” all the way to “how does matter fall onto a neutron star?”: black-body radiation, degeneracy pressure, white dwarfs, black holes, Roche lobes, accretion discs — and finally Sco X-1.'),
+        chainK: L('恆星死後的去處', 'Where stars end up'), gK: L('我的猜想 → 學完之後', 'MY GUESS → WHAT I LEARNED'), gA: L('我的猜想', 'My guess'), gB: L('學完之後', 'What I learned'), r7K: L('12/2 今日反思', 'REFLECTION · 2 DEC'), r7: L('今天在公式上感覺有點吃力，有些看不懂；但概念理解的部分比較簡單。', 'The formulas were a struggle today and some of them I couldn’t follow yet, but the concepts themselves came more easily.'),
+        k5: '05 · NOTES', h5: L('學習筆記・12/1', 'Notes · 1 Dec'), p5: L('天文學的分類、中子星、光變曲線。', 'Branches of astronomy, neutron stars, light curves.'),
         nA: L('天文學的分類', 'BRANCHES OF ASTRONOMY'), nAp: L('天文學分成「觀測」和「理論」兩大類。觀測天文學依照用什麼「光」來看分成：', 'Astronomy splits into observation and theory. Observational astronomy is divided by the kind of “light” it looks with:'),
         thA: L('領域', 'Field'), thB: L('看什麼', 'What it sees'),
         nAq: L('理論天文學分成：太陽天文學、行星科學、恆星天文學、銀河系天文學、星系天文學、物理宇宙學。', 'Theoretical astronomy covers solar astronomy, planetary science, stellar astronomy, Galactic astronomy, extragalactic astronomy and physical cosmology.'),
@@ -315,8 +349,8 @@ class Component extends DCLogic {
         nC: L('光變曲線', 'LIGHT CURVES'), nCp: L('在某一個波段（例如 X 光或可見光）測量天體亮度隨時間變化的圖，是時間的函數。', 'A plot of a body’s brightness over time in one band (X-ray or visible, say) — brightness as a function of time.'),
         refK: L('今日反思', 'TODAY’S REFLECTION'),
         ref: L('接觸天文這個領域是從我幼兒園開始的，並不是現在才突然冒出的興趣。平常我也喜歡看宇宙裡的光與星，真的很美。今天第一次正式進入這個領域，感覺並不陌生，倒是有一種很熟悉的感覺。我想好好鑽研這個領域，結合量子力學與各個領域的視角，重新闡述這一切。', 'Astronomy has been with me since kindergarten; it isn’t a sudden new interest. I love looking at the light of the stars — it is truly beautiful. Entering the field properly for the first time today didn’t feel strange; it felt familiar. I want to study it deeply and, bringing in quantum mechanics and the views of other fields, tell it all anew.'),
-        k6: '05 · READING MAP', h6: L('閱讀地圖：《X 光宇宙》', 'Reading map: The X-ray Universe'), p6: L('Seward 與 Charles《Exploring the X-ray Universe》（第二版，2010）。我用自己的話整理成高中生版導讀：用 X 光當眼睛，找出宇宙中被加熱到上百萬度、或被加速到接近光速的地方，再反推那裡發生了什麼物理。', 'Seward & Charles, “Exploring the X-ray Universe” (2nd ed., 2010), retold in my own words as a high-school guide: using X-rays as eyes to find where matter is heated to millions of degrees or pushed close to light speed, and working back to the physics there.'),
-        k4: '06 · QUESTION', h4: L('從星空延伸出來的問題', 'A question the sky raised'),
+        k6: '06 · READING MAP', h6: L('閱讀地圖：《X 光宇宙》', 'Reading map: The X-ray Universe'), p6: L('Seward 與 Charles《Exploring the X-ray Universe》（第二版，2010）。我用自己的話整理成高中生版導讀：用 X 光當眼睛，找出宇宙中被加熱到上百萬度、或被加速到接近光速的地方，再反推那裡發生了什麼物理。', 'Seward & Charles, “Exploring the X-ray Universe” (2nd ed., 2010), retold in my own words as a high-school guide: using X-rays as eyes to find where matter is heated to millions of degrees or pushed close to light speed, and working back to the physics there.'),
+        k4: '07 · QUESTION', h4: L('從星空延伸出來的問題', 'A question the sky raised'),
         q: L('有一個從星空長出來的問題，現在成了我的科展研究。', 'A question the sky raised has become my science fair project.'),
         qFrom: L('天文物理研究・2028 國際科展・題目保密中 →', 'Astrophysics research · 2028 International Science Fair · title under wraps →'),
         nextK: L('也在自學', 'Also learning'),
