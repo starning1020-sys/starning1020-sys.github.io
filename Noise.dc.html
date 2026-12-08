@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>STARNING：個人分貝檢測儀</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+<script>
+(function(){var d=document.documentElement;
+addEventListener('pageshow',function(){d.classList.remove('pg-leave')});
+document.addEventListener('click',function(e){
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+var u;try{u=new URL(a.href,location.href)}catch(_){return}
+if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
+if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
+});})();
+</script>
+<script>
+(function(){try{
+var path=location.pathname,key='sy:'+path,done=false,t0=Date.now();
+function stop(){done=true}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true})});
+addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scrollY))}catch(_){}});
+var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
+var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){
+ if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
+ else if(document.documentElement.scrollHeight>=saved+innerHeight*0.5){scrollTo(0,saved);return true}
+ return false}
+(function tick(){if(done)return;if(go()){setTimeout(function(){if(!done)go()},450);setTimeout(function(){if(!done)go()},1200);return}
+ if(Date.now()-t0<5000)requestAnimationFrame(tick)})();
+addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
+}catch(_){}})();
+</script>
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060818}
+a{color:#EEF0FF}a:hover{color:#C9CEF0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* STARNING brand light */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 42vw at 88% -8%,rgba(157,180,255,.13),transparent 62%),radial-gradient(52vw 40vw at -8% 108%,rgba(201,168,255,.10),transparent 60%)}
+
+html,body{overflow-anchor:none}
+
+/* STARNING soft page transition */
+body{animation:pgIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.pg-leave body{animation:pgOut .3s ease forwards}
+@keyframes pgOut{to{opacity:0;transform:translateY(-6px)}}
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:radial-gradient(46vmax 36vmax at 50% 45%,rgba(157,180,255,.20),rgba(201,168,255,.07) 45%,transparent 72%);opacity:0;transition:opacity .3s ease;animation:pgGlow 1s ease both}
+html.pg-leave::after{opacity:1;animation:none}
+@keyframes pgGlow{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
+.pg-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:#0B0F22;border:1px solid #1E2448}
+.ph{color:#6E76A8}
+</style>
+</helmet>
+<div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #1A1F42; position: relative; z-index: 2">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="./969d314864f4f81c57b195951742050c.svg" alt="" aria-hidden="true" width="30" height="31" style="display: block; width: 30px; height: auto; filter: drop-shadow(0 0 6px rgba(157, 180, 255, 0.75))">
+<img src="./7d360e0a6d18bf591d8c97441450e22f.svg" alt="STARNING" width="126" height="34" style="display: block; height: 34px; width: auto; filter: drop-shadow(0 2px 0 rgba(74, 64, 170, 0.8)) drop-shadow(0 0 6px rgba(157, 180, 255, 0.45))"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" style="font-size: 15px; text-decoration: none; padding: 10px 0">{{t.back}}</a>
+<div role="group" aria-label="語言 Language" style="display: flex; gap: 4px; padding: 3px; border: 1px solid #2A3166; border-radius: 999px; background: #0B0F28">
+<button type="button" onClick="{{toZh}}" aria-pressed="{{zhPressed}}" style="{{zhBtn}}">中文</button>
+<button type="button" onClick="{{toEn}}" aria-pressed="{{enPressed}}" style="{{enBtn}}">EN</button>
+</div>
+</div>
+</nav>
+</header>
+
+<section style="position: relative; overflow: hidden; border-bottom: 1px solid #1A1F42">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 55% 70% at 80% 30%, rgba(255,211,138,.12), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 80%, rgba(126,230,214,.10), transparent 70%)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #FFD38A">{{t.kicker}}</span>
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700">{{t.title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #C9CEF0; max-width: 540px">{{t.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: rgba(11,15,34,.8); border: 1px solid #1E2448"><span class="mono" style="font-size: 20px; font-weight: 700; color: {{st.c}}">{{st.v}}</span><span style="font-size: 13px; color: #A3A9CF">{{st.k}}</span></div></sc-for>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="./01ffbbdff21751b6587dd40d75116786.jpg" alt="{{t.alt}}" width="1600" height="841" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #262C55; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 80px rgba(255,211,138,.10)"><figcaption style="font-size: 13px; color: #A3A9CF">{{t.heroCap}}</figcaption></figure>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 88px 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k0}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h0}}</h2></div>
+<div style="padding: 26px 28px; border-radius: 14px; background: radial-gradient(ellipse at 0% 0%, rgba(126,230,214,.10), transparent 60%), #0B0F22; border: 1px solid #262C55; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.16em; color: #7EE6D6">{{t.qK}}</span><span style="font-family: 'Noto Serif TC', serif; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; line-height: 1.6">{{t.q}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="3"><div class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{f.c}}">{{f.tag}}</span><span style="font-size: 15px; line-height: 1.8; color: #C9CEF0">{{f.v}}</span></div></sc-for>
+</div>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k1}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
+<sc-for list="{{protos}}" as="pr" hint-placeholder-count="3"><li class="pg-card" style="gap: 14px; border-top: 3px solid {{pr.c}}"><span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span class="mono" style="font-size: 13px; letter-spacing: 0.12em; color: {{pr.c}}">{{pr.v}}</span><span style="font-size: 12px; color: #8F96C4">{{pr.who}}</span></span><img src="{{pr.img}}" alt="{{pr.alt}}" width="{{pr.w}}" height="{{pr.h}}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid #262C55; background: #111"><span style="font-size: 18px; font-weight: 700">{{pr.k}}</span><dl style="margin: 0; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{pr.rows}}" as="rw" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: #8F96C4">{{rw.k}}</dt><dd style="margin: 0; font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{rw.v}}</dd></div></sc-for></dl></li></sc-for>
+</ol>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #FFD38A">{{t.k2}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="./6c2ad439748be5aeeebaf18f8266ff22.jpg" alt="{{t.conAlt}}" width="1448" height="1086" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #262C55"><figcaption style="font-size: 13px; color: #A3A9CF">{{t.conCap}}</figcaption></figure>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="4"><li class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{cd.c}}">{{cd.tag}}</span><span style="font-size: 18px; font-weight: 700">{{cd.k}}</span><span style="font-size: 14.5px; line-height: 1.7; color: {{cd.vc}}">{{cd.v}}</span></li></sc-for>
+</ul>
+</div>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
+<div class="pg-card" style="gap: 14px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #C9A8FF">{{t.askK}}</span><ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{asks}}" as="ak" hint-placeholder-count="3"><li style="font-size: 15.5px; line-height: 1.75; color: #EEF0FF">{{ak.v}}</li></sc-for></ol></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
+</ol>
+</section>
+
+</div>
+
+<section style="border-top: 1px solid #1A1F42; background: #03040D">
+<a href="Course.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span><span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span></span>
+<span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
+</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  state = { lang: null };
+  renderVals() {
+    const accent = this.props.accent ?? '#9DB4FF';
+    const isEn = (this.state.lang || this.props.startLang || 'zh') === 'en';
+    const L = (zh, en) => (isEn ? en : zh);
+    const tbase = 'font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; min-height: 44px; min-width: 52px; border-radius: 999px; border: none; cursor: pointer;';
+    const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
+    const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
+    const TBD = L('［待補充］', '[To be added]');
+    const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
+    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
+    const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
+    return {
+      accent,
+      toZh: () => this.setState({ lang: 'zh' }),
+      toEn: () => this.setState({ lang: 'en' }),
+      zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
+      zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      stats: [
+        { v: '3', k: L('次原型', 'prototypes'), c: '#7EE6D6' },
+        { v: '5', k: L('人小組', 'teammates'), c: '#9DB4FF' },
+        { v: '3D', k: L('我負責外殼', 'my part: the case'), c: '#FFD38A' }
+      ],
+      facts: [
+        { c: '#FFD38A', tag: L('要解決的問題', 'THE PROBLEM'), v: L('大家共用的自習空間裡，「多大聲算太吵」每個人想法都不一樣，沒有一個共同的標準。', 'In the shared study space everyone has a different idea of how loud is too loud, and there is no common standard.') },
+        { c: '#9DB4FF', tag: L('目標使用者', 'WHO IT’S FOR'), v: L('在這個共用空間裡讀書的同學。', 'Students who study in that shared space.') },
+        { c: '#7EE6D6', tag: L('核心設計理念', 'THE IDEA'), v: L('用分貝把「吵」量化成看得到的數字，建立大家都同意的規範，再用它來管理噪音。', 'Turn “noisy” into a measurable decibel number, agree on a shared rule, and use it to manage noise.') }
+      ],
+      protos: [
+        { v: L('原型 1.0', 'PROTOTYPE 1.0'), c: '#9DB4FF', who: L('小組', 'Team'), img: './61f6dc0cf893157117dc1f7a20787fc8.jpg', w: 1600, h: 1200, alt: L('麵包板上的聲音感測模組接著開發板，用杜邦線連接', 'A sound-sensor module wired to a dev board on a breadboard with jumper wires'), k: L('把規範變成一個實體裝置', 'Turning the rule into a device'), rows: [
+          { k: L('主要設計', 'Design'), v: L('用聲音感測模組加開發板，讓規範標準透過實體設備來執行。', 'A sound-sensor module and a dev board, so the rule is enforced by a physical device.') },
+          { k: L('同儕回饋', 'Peer feedback'), v: L('靈敏度不佳，容易誤觸或接觸不良。', 'Poor sensitivity; false triggers and loose connections.') },
+          { k: L('下一版改什麼', 'Next revision'), v: L('解決靈敏度的問題。', 'Fix the sensitivity.') }
+        ] },
+        { v: L('原型 2.0', 'PROTOTYPE 2.0'), c: '#7EE6D6', who: L('小組', 'Team'), img: './c5895743e4e30e25346904ecea1ce0e6.jpg', w: 1600, h: 898, alt: L('感測器接上筆電，螢幕上是讀取音量並送出提醒的程式', 'The sensor connected to a laptop running code that reads the sound level and sends an alert'), k: L('改善偵測的靈敏度', 'Better detection'), rows: [
+          { k: L('主要設計', 'Design'), v: L('改善偵測的靈敏度，接上電腦，讀到的音量超過門檻就送出提醒。', 'Improved sensitivity; connected to a computer that sends an alert when the level passes a threshold.') },
+          { k: L('同儕回饋', 'Peer feedback'), v: L('懲罰機制可以更明確。', 'The penalty system could be clearer.') },
+          { k: L('下一版改什麼', 'Next revision'), v: L('依測試結果改善硬體，並依同儕回饋改良懲罰機制。', 'Improve the hardware from test results and the penalty system from feedback.') }
+        ] },
+        { v: L('原型 3.0', 'PROTOTYPE 3.0'), c: '#FFD38A', who: L('外殼建模：Yuyun Tsao', 'Case modelled by Yuyun Tsao'), img: './01ffbbdff21751b6587dd40d75116786.jpg', w: 1600, h: 841, alt: L('金色的兩件式圓角方形外殼 3D 模型，上蓋有一個收音孔', 'A 3D model of a gold two-piece rounded-square case with a sound hole in the lid'), k: L('懲罰機制，加上外殼', 'A penalty system, and a case'), rows: [
+          { k: L('主要設計', 'Design'), v: L('確立懲罰機制，優化硬體設備與外觀。', 'Settled the penalty system; refined the hardware and the look.') },
+          { k: L('我做的部分', 'My part'), v: L('把裸露的電路板收進一個外殼：我用 3D 建模做出這一版的外殼。', 'Putting the bare circuit inside a case: I built this version’s case as a 3D model.') },
+          { k: L('還沒完成', 'Still to do'), v: L('外殼的實體還沒做出來；第三版的同儕測試結果也還在整理。', 'The physical case isn’t made yet, and the peer-test results for v3 are still being written up.') }
+        ] }
+      ],
+      cards: [
+        CD('#FFD38A', L('結構', 'STRUCTURE'), L('上蓋＋底座，兩件式', 'Lid + base, two pieces'), L('底座是一個淺盒，用來放電路；上蓋可以整個拿起來，方便放進去和調整。', 'The base is a shallow tray for the circuit; the lid lifts off so it’s easy to put things in and adjust them.')),
+        CD('#7EE6D6', L('功能', 'FUNCTION'), L('上蓋的收音孔', 'A sound hole in the lid'), L('上蓋開一個小孔，讓聲音可以傳到裡面的麥克風。', 'A small hole in the lid lets sound reach the microphone inside.')),
+        CD('#9DB4FF', L('外觀', 'LOOK'), L('圓角方形，金屬金色', 'Rounded square, metallic gold'), L('圓潤的邊角拿在手上不刮手，放在桌上也不會太突兀。', 'Soft corners feel good in the hand and don’t look out of place on a desk.')),
+        CD('#C9A8FF', L('下一步', 'NEXT'), L('從模型到實體', 'From model to object'), L('把 3D 模型做成實體，並和設計師討論怎麼讓它既耐用又好看。', 'Make the model into a real object, and work out with a designer how to make it both durable and good-looking.'))
+      ],
+      asks: [
+        { v: L('如何設計一個外觀既耐用又美觀的外殼？', 'How do we design a case that is both durable and good-looking?') },
+        { v: L('每人一個硬體，是可行的嗎？', 'Is one device per person realistic?') },
+        { v: L('偵測噪音時有很多變因，要怎麼控制？', 'Noise detection has many variables — how do we control them?') }
+      ],
+      road: [
+        RD(L('完成', 'DONE'), L('原型 1.0・2.0', 'Prototypes 1.0 & 2.0'), L('從能偵測，到偵測得準。', 'From detecting at all to detecting reliably.'), 'done'),
+        RD(L('完成', 'DONE'), L('原型 3.0・外殼建模', 'Prototype 3.0 & case model'), L('懲罰機制確立，外殼 3D 模型完成。', 'Penalty system settled; case model done.'), 'done'),
+        RD(L('下一步', 'NEXT'), L('設計師諮詢', 'Designer consultation'), L('帶著三個問題去討論設計和機制的可行性。', 'Bring our three questions and test the design and system.'), 'now'),
+        RD(L('期末', 'FINAL'), L('外觀美化、做出實體', 'Polish the look, make it real'), L('完成外觀美化；討論後若需要變動，再修改。', 'Finish the exterior; revise wherever the discussion shows we should.'), 'todo')
+      ],
+      t: {
+        back: L('← 回到所有作品', '← All works'),
+        kicker: L('COURSEWORK // 設計思考・第三次原型成果展示 · 2026.12', 'COURSEWORK // DESIGN THINKING · THIRD PROTOTYPE SHOWCASE · 2026.12'),
+        title: L('個人分貝檢測儀', 'A Personal Decibel Meter'),
+        lead: L('設計思考課的小組專題：在大家共用的自習空間，「多吵算太吵」沒有共同標準。我們用分貝把它量化，做了三次原型；第三版的外殼 3D 模型是我做的。', 'A team project for Design Thinking: in a shared study space there was no common sense of how loud is too loud. We measured it in decibels and built three prototypes; I made the 3D model of the third version’s case.'),
+        alt: L('個人分貝檢測儀外殼的 3D 模型：左邊是打開的上蓋和底座，右邊是蓋好的樣子', '3D model of the meter’s case: open lid and base on the left, closed on the right'),
+        heroCap: L('原型 3.0 外殼的 3D 模型（Yuyun Tsao 建模）', 'The prototype 3.0 case, modelled by Yuyun Tsao'),
+        k0: '01 · PROBLEM', h0: L('問題與目標使用者', 'The problem and who it’s for'),
+        qK: L('核心問題', 'THE QUESTION'),
+        q: L('能不能用一個看得到的數字，讓大家對「安靜」有同一個標準？', 'Can one visible number give everyone the same standard for “quiet”?'),
+        k1: '02 · PROTOTYPES', h1: L('三次原型演變', 'Three prototypes'), p1: L('每一版都拿給同學試，依回饋改下一版。', 'Each version was tried by classmates, and their feedback shaped the next.'),
+        k2: '03 · MY PART', h2: L('我做的：原型 3.0 的外殼', 'My part: the case for prototype 3.0'), p2: L('前兩版的電路都是裸露的，容易碰到、也容易接觸不良。我用 3D 建模做了一個外殼，把電路收進去。', 'In the first two versions the circuit was bare, easy to knock and prone to loose connections. I modelled a case to hold it.'),
+        conAlt: L('示意圖：聲音感測模組和杜邦線放進打開的金色外殼裡', 'Concept image: the sound sensor and jumper wires inside the open gold case'),
+        conCap: L('示意圖：電路放進外殼的樣子（實體還沒做出來）', 'Concept image: the circuit inside the case (the physical case isn’t made yet)'),
+        k3: '04 · NEXT', h3: L('設計師諮詢與期末修正', 'Designer consultation and final revisions'),
+        askK: L('最想請設計師幫忙的問題', 'QUESTIONS FOR THE DESIGNER'),
+        nextK: L('回到', 'Back to'),
+        nextV: L('課程學習成果', 'Coursework')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>STARNING：Bingyang 的英文自主學習</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+<script>
+(function(){var d=document.documentElement;
+addEventListener('pageshow',function(){d.classList.remove('pg-leave')});
+document.addEventListener('click',function(e){
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+var u;try{u=new URL(a.href,location.href)}catch(_){return}
+if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
+if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
+});})();
+</script>
+<script>
+(function(){try{
+var path=location.pathname,key='sy:'+path,done=false,t0=Date.now();
+function stop(){done=true}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true})});
+addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scrollY))}catch(_){}});
+var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
+var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){
+ if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
+ else if(document.documentElement.scrollHeight>=saved+innerHeight*0.5){scrollTo(0,saved);return true}
+ return false}
+(function tick(){if(done)return;if(go()){setTimeout(function(){if(!done)go()},450);setTimeout(function(){if(!done)go()},1200);return}
+ if(Date.now()-t0<5000)requestAnimationFrame(tick)})();
+addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
+}catch(_){}})();
+</script>
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060818}
+a{color:#EEF0FF}a:hover{color:#C9CEF0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* STARNING brand light */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 42vw at 88% -8%,rgba(157,180,255,.13),transparent 62%),radial-gradient(52vw 40vw at -8% 108%,rgba(201,168,255,.10),transparent 60%)}
+
+html,body{overflow-anchor:none}
+
+/* STARNING soft page transition */
+body{animation:pgIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.pg-leave body{animation:pgOut .3s ease forwards}
+@keyframes pgOut{to{opacity:0;transform:translateY(-6px)}}
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:radial-gradient(46vmax 36vmax at 50% 45%,rgba(157,180,255,.20),rgba(201,168,255,.07) 45%,transparent 72%);opacity:0;transition:opacity .3s ease;animation:pgGlow 1s ease both}
+html.pg-leave::after{opacity:1;animation:none}
+@keyframes pgGlow{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
+.pg-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:#0B0F22;border:1px solid #1E2448}
+.ph{color:#6E76A8}
+</style>
+</helmet>
+<div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #1A1F42; position: relative; z-index: 2">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="./969d314864f4f81c57b195951742050c.svg" alt="" aria-hidden="true" width="30" height="31" style="display: block; width: 30px; height: auto; filter: drop-shadow(0 0 6px rgba(157, 180, 255, 0.75))">
+<img src="./7d360e0a6d18bf591d8c97441450e22f.svg" alt="STARNING" width="126" height="34" style="display: block; height: 34px; width: auto; filter: drop-shadow(0 2px 0 rgba(74, 64, 170, 0.8)) drop-shadow(0 0 6px rgba(157, 180, 255, 0.45))"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" style="font-size: 15px; text-decoration: none; padding: 10px 0">{{t.back}}</a>
+<div role="group" aria-label="語言 Language" style="display: flex; gap: 4px; padding: 3px; border: 1px solid #2A3166; border-radius: 999px; background: #0B0F28">
+<button type="button" onClick="{{toZh}}" aria-pressed="{{zhPressed}}" style="{{zhBtn}}">中文</button>
+<button type="button" onClick="{{toEn}}" aria-pressed="{{enPressed}}" style="{{enBtn}}">EN</button>
+</div>
+</div>
+</nav>
+</header>
+
+<section style="position: relative; overflow: hidden; border-bottom: 1px solid #1A1F42">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 55% 70% at 80% 30%, rgba(157,180,255,.12), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 80%, rgba(201,168,255,.10), transparent 70%)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #9DB4FF">{{t.kicker}}</span>
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700">{{t.title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #C9CEF0; max-width: 540px">{{t.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: rgba(11,15,34,.8); border: 1px solid #1E2448"><span class="mono" style="font-size: 20px; font-weight: 700; color: {{st.c}}">{{st.v}}</span><span style="font-size: 13px; color: #A3A9CF">{{st.k}}</span></div></sc-for>
+</div>
+</div>
+<img src="./a831799c734e5004ab344758c734a520.jpg" alt="{{t.alt}}" width="1200" height="800" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #262C55; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 80px rgba(157,180,255,.10)">
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 88px 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k1}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{logs}}" as="lg" hint-placeholder-count="2"><li style="display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid #1E2448"><span class="mono" style="font-size: 14px; color: #9DB4FF">{{lg.d}}</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">{{lg.k}}</span><span style="font-size: 15px; line-height: 1.75; color: {{lg.vc}}">{{lg.v}}</span></span></li></sc-for>
+</ol>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k2}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px">
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="4"><li class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{cd.c}}">{{cd.tag}}</span><span style="font-size: 18px; font-weight: 700">{{cd.k}}</span><span style="font-size: 14.5px; line-height: 1.7; color: {{cd.vc}}">{{cd.v}}</span></li></sc-for>
+</ul>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
+</ol>
+</section>
+
+</div>
+
+<section style="border-top: 1px solid #1A1F42; background: #03040D">
+<a href="Eng.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span><span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span></span>
+<span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
+</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  state = { lang: null };
+  renderVals() {
+    const accent = this.props.accent ?? '#9DB4FF';
+    const isEn = (this.state.lang || this.props.startLang || 'zh') === 'en';
+    const L = (zh, en) => (isEn ? en : zh);
+    const tbase = 'font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; min-height: 44px; min-width: 52px; border-radius: 999px; border: none; cursor: pointer;';
+    const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
+    const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
+    const TBD = L('［待補充］', '[To be added]');
+    const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
+    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
+    const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
+    return {
+      accent,
+      toZh: () => this.setState({ lang: 'zh' }),
+      toEn: () => this.setState({ lang: 'en' }),
+      zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
+      zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      stats: [
+        { v: 'TOEFL', k: L('一起準備', 'Preparing together'), c: '#FFD38A' },
+        { v: L('每天', 'Daily'), k: L('讀一點英文', 'a little English reading'), c: '#7EE6D6' },
+        { v: L('準備中', 'Preparing'), k: L('狀態', 'Status'), c: '#9DB4FF' }
+      ],
+      logs: [
+        LG('2026.11.23–29', L('找到卡住的地方', 'Finding where I’m stuck'), L('這週最難的是英文：單字太多，因為從小基礎沒有打好。', 'English was the hardest part of the week: too many words to learn, because my foundation was never solid.')),
+        LG('2026.11.29', L('寫下反思', 'Reflecting'), L('「雖然能力沒有很好，但肯學就很不錯了。」我應該多看英文書，每天讀一點英文來加強。', '“My ability isn’t great yet, but being willing to learn already counts for a lot.” I should read more English books, and read a little every day to get stronger.')),
+        LG('2026.11.30', L('訂下目標', 'Setting the goal'), L('買一本英文書準備托福，每天都讀一點。', 'Buy an English book to prepare for the TOEFL and read a little every day.')),
+        LG('2026.12', L('開始每天讀', 'Reading every day'), TBD)
+      ],
+      cards: [
+        CD('#FFD38A', 'VOCABULARY', L('單字', 'Vocabulary'), L('目前最大的挑戰：要背的單字太多。從每天閱讀裡遇到的字開始累積。', 'The biggest challenge right now: so many words. Building up from the ones I meet in my daily reading.')),
+        CD('#7EE6D6', 'READING', L('閱讀', 'Reading'), L('用一本托福準備的英文書，每天讀一點。', 'A little every day from an English TOEFL prep book.')),
+        CD('#9DB4FF', 'LISTENING · SPEAKING', L('聽力・口說', 'Listening · Speaking'), TBD),
+        CD('#C9A8FF', 'WRITING', L('寫作', 'Writing'), TBD)
+      ],
+      road: [
+        RD(L('完成', 'DONE'), L('找到問題', 'Problem found'), L('單字量不夠，是現在最需要補的。', 'Vocabulary is what needs the most work right now.'), 'done'),
+        RD(L('進行中', 'NOW'), L('每天讀一點', 'A little every day'), L('用托福準備書養成每天閱讀的習慣。', 'Building a daily reading habit with a TOEFL prep book.'), 'now'),
+        RD(L('下一步', 'NEXT'), L('聽說讀寫都練', 'All four skills'), L('和 Yuyun 一起排托福的準備計畫，把聽力、口說和寫作也加進來。', 'Plan TOEFL prep together with Yuyun, adding listening, speaking and writing.'), 'todo'),
+        RD(L('目標', 'GOAL'), L('考托福', 'Take the TOEFL'), TBD, 'todo')
+      ],
+      t: {
+        back: L('← 回到所有作品', '← All works'),
+        kicker: 'SELF-STUDY // ENGLISH · BINGYANG CHEN · TOEFL',
+        title: L('英文自主學習', 'English Self-study'),
+        lead: L('Bingyang 的英文自學：我們兩個準備一起考托福。他發現自己最卡的是單字，所以從每天讀一點英文書開始，把基礎一點一點補起來。', 'Bingyang’s English self-study. We’re preparing for the TOEFL together. Vocabulary is where he gets stuck most, so he’s starting with a little English reading every day, rebuilding the foundation step by step.'),
+        alt: L('大寫的 Aa 字樣與聲波插圖', 'Illustration of the letters “Aa” beside a sound wave'),
+        k1: '01 · LOG', h1: L('學習紀錄', 'Learning log'), p1: L('從發現卡住，到訂下每天的目標。', 'From finding the sticking point to setting a daily goal.'),
+        k2: '02 · SKILLS', h2: L('聽說讀寫', 'Four skills'), p2: L('先從單字和閱讀開始，其他之後補上。', 'Vocabulary and reading first; the rest comes next.'),
+        k3: '03 · ROADMAP', h3: L('托福準備路線', 'The road to the TOEFL'),
+        nextK: L('一起準備托福', 'Preparing for the TOEFL together'),
+        nextV: L('Yuyun 的英文自主學習', 'Yuyun’s English Self-study')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：每週學習歷程</title>
+<title>STARNING：每週研發日誌</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -97,7 +97,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <span style="padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px; color: {{accent}}">{{t.tag}}</span>
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #FFD38A; border-radius: 999px; font-size: 14px; color: #FFD38A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD38A"></span>{{t.status}}</span>
 </div>
-<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: clamp(44px, 6vw, 76px); line-height: 1.1; font-weight: 900">{{t.title}}<span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.36em; font-weight: 500; color: #C9CEF0; letter-spacing: 0.12em; margin-top: 14px">WEEKLY JOURNAL</span></h1>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: clamp(44px, 6vw, 76px); line-height: 1.1; font-weight: 900">{{t.title}}<span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.36em; font-weight: 500; color: #C9CEF0; letter-spacing: 0.12em; margin-top: 14px">WEEKLY R&amp;D LOG</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.8; color: #C9CEF0; max-width: 560px">{{t.lead}}</p>
 </div>
 <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 14px; background: radial-gradient(ellipse at 70% 20%, rgba(157, 180, 255, 0.14), transparent 70%), #0A0D24; border: 1px solid #252B52">
@@ -139,6 +139,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border-radius: 12px; background: #0E1230; border: 1px solid #252B52"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #F28B82">{{t.hardK}}</span><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #C9CEF0; white-space: pre-line">{{w.hard}}</p></div>
 </div>
 </div>
+<sc-for list="{{w.pics}}" as="pc" hint-placeholder-count="1"><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 12px; background: #0E1230; border: 1px solid #252B52"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #FFB38A">{{pc.k}}</span><img src="{{pc.src}}" alt="{{pc.alt}}" width="{{pc.w}}" height="{{pc.h}}" loading="lazy" style="display: block; width: 100%; max-width: 520px; height: auto; border-radius: 10px; border: 1px solid #262C55"><figcaption style="font-size: 14px; line-height: 1.7; color: #A3A9CF">{{pc.cap}}</figcaption></figure></sc-for>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 14px; background: linear-gradient(135deg, rgba(201, 168, 255, 0.12), rgba(157, 180, 255, 0.04)); border: 1px solid #3A3F7A">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="color: #C9A8FF">✦</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A8FF">{{t.refK}}</span></span>
 <p style="margin: 0; font-size: 17px; line-height: 1.95; color: #EEF0FF; white-space: pre-line">{{w.ref}}</p>
@@ -193,16 +194,19 @@ class Component extends DCLogic {
         learn: X([
           L('11/30 AREC 硬體最後收尾：完成組裝，包括接線和並聯', '30 Nov, AREC hardware: finished the final assembly, including the wiring and parallel connections'),
           L('12/1 天文學：中子星（脈衝星、磁星、中子星的分層）和光變曲線，也開始整理《X 光宇宙》的導讀', '1 Dec, astronomy: neutron stars (pulsars, magnetars and their layers) and light curves; also started a reading guide to “Exploring the X-ray Universe”'),
-          L('12/2 天文學：黑體輻射、簡併壓力、白矮星與錢卓極限、黑洞、洛希瓣、吸積盤，最後串起來看懂 X 光雙星 Sco X-1。反思：公式有點吃力、有些看不懂，概念理解比較簡單', '2 Dec, astronomy: black-body radiation, degeneracy pressure, white dwarfs and the Chandrasekhar limit, black holes, Roche lobes and accretion discs — put together to understand the X-ray binary Sco X-1. Reflection: the formulas were hard going, the concepts came more easily'),
           L('12/1 網站：加入「天文學自主學習」頁面，並把成長星圖升級成 3D 星空', '1 Dec, website: added an Astronomy Self-study page and upgraded the growth star map to a 3D starfield'),
           L('12/1 通過 AREE 學術倫理認證，共 6 小時 40 分', '1 Dec: passed the AREE academic ethics certification, 6 h 40 min in total'),
           L('12/1 規劃接下來半年的托福準備', '1 Dec: planned the next six months of TOEFL preparation'),
-          L('12/1 列出接下來想挑戰的國際競賽', '1 Dec: listed the international competitions I want to take on next')
+          L('12/1 列出接下來想挑戰的國際競賽', '1 Dec: listed the international competitions I want to take on next'),
+          L('12/2 天文學：黑體輻射、簡併壓力、白矮星與錢卓極限、黑洞、洛希瓣、吸積盤，最後串起來看懂 X 光雙星 Sco X-1', '2 Dec, astronomy: black-body radiation, degeneracy pressure, white dwarfs and the Chandrasekhar limit, black holes, Roche lobes and accretion discs — put together to understand the X-ray binary Sco X-1'),
+          L('12/3 英文學習 Day 1：程度測驗、四篇寫作並重寫，寫作起點 A2+；整理出 11 條文法規則和 14 個新說法，決定先從寫作補起', '3 Dec, English Day 1: a placement test and four short pieces with rewrites, starting from A2+ in writing; collected 11 grammar rules and 14 new expressions, and decided to start with writing'),
+          L('12/5 晚上做 AREC 機器人：主控板、電池和馬達接在一起，用 Arduino 寫控制程式，為 12/12 的比賽做準備', '5 Dec, evening: worked on the AREC robot, with the control board, batteries and motors connected and the control code written in Arduino, getting ready for the 12 Dec competition')
         ]),
+        pics: [{ k: L('成果照片・12/5', 'PHOTO · 5 DEC'), src: './48c0ec818b4f49c39b174f8b139b157b.jpg', w: 1200, h: 1600, alt: L('AREC 機器人：紅色主控板、藍色電池和四個輪子，線路接好，後方筆電開著 Arduino 程式', 'The AREC robot: red control board, blue batteries and four wheels, all wired up, with the Arduino code open on a laptop behind'), cap: L('12/5 晚上的 AREC 機器人：主控板、電池、馬達線路都接好了，後面的筆電正在寫控制程式。', 'The AREC robot on the evening of 5 Dec: control board, batteries and motor wiring connected, with the control code being written on the laptop behind.') }],
         high: L('通過 AREE 學術倫理認證（共 6 小時 40 分）。\n第一次正式走進天文學：中子星和光變曲線。', 'Passed the AREE academic ethics certification (6 h 40 min in total).\nStepped properly into astronomy for the first time: neutron stars and light curves.'),
-        hard: TBD,
-        ref: TBD,
-        next: TBD
+        hard: L('這週累積的作業有點多，寫不完。\n12/2 天文學的公式有點吃力，有些還看不懂。', 'Homework piled up this week and I couldn’t finish it all.\n2 Dec: the astronomy formulas were hard going, and some of them I still can’t follow.'),
+        ref: L('這週累積的作業有點多，我寫不完，但跨入了全新的天文領域，也覺得十分有趣。我學了中子星（脈衝星、磁星、中子星的分層）和光變曲線、黑體輻射、簡併壓力、白矮星與錢卓極限、黑洞、洛希瓣、吸積盤，最後串起來看懂 X 光雙星 Sco X-1 等等內容。也重新放好腳步，重新調整目標。\n\n12/2：今天在公式上感覺有點吃力或看不懂，但概念理解的部分比較簡單。', 'Homework piled up this week and I couldn’t get through it all, but stepping into a completely new field, astronomy, was really fun. I learned about neutron stars (pulsars, magnetars and their layered structure), light curves, black-body radiation, degeneracy pressure, white dwarfs and the Chandrasekhar limit, black holes, Roche lobes and accretion discs, and finally put it all together to understand the X-ray binary Sco X-1. I also reset my pace and readjusted my goals.\n\n2 Dec: the formulas felt like a struggle today, and some I couldn’t follow, but understanding the concepts came more easily.'),
+        next: L('1. AERC：完成 12/12 機器人比賽的程式確認與操控練習\n2. 天文：持續往中子星與 X 光天文前進，每天更新學習紀錄\n3. 英文：每天練習寫作，為托福做準備', '1. AERC: finish checking the code and practise driving for the 12 Dec robot competition\n2. Astronomy: keep going into neutron stars and X-ray astronomy, updating the log every day\n3. English: practise writing every day to prepare for the TOEFL')
       },
       {
         n: 3, range: '2026.11.23 – 11.29', c: '#7EE6D6',
@@ -267,6 +271,7 @@ class Component extends DCLogic {
     ];
     const weeks = raw.map((w) => ({
       ...w,
+      pics: w.pics || [],
       id: 'w' + w.n,
       no: L('第 ' + w.n + ' 週', 'WEEK ' + String(w.n).padStart(2, '0')),
       chip: L('第 ' + w.n + ' 週', 'Week ' + w.n) + ' · ' + w.range.slice(5, 10)
@@ -301,24 +306,24 @@ class Component extends DCLogic {
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        tag: L('Yuyun Tsao・每週紀錄', 'Yuyun Tsao · Weekly log'),
+        tag: L('Yuyun Tsao・研發日誌', 'Yuyun Tsao · R&D log'),
         status: L('每週更新', 'Updated weekly'),
-        title: L('每週學習歷程', 'Weekly Journal'),
-        lead: L('一週一頁，記下這週學了什麼、哪裡發光、哪裡卡住，以及最重要的——寫給自己的學習反思。', 'One page a week: what I learned, what shone, where I got stuck, and most importantly, a reflection written to myself.'),
-        k1: L('每週紀錄', 'WEEKS'),
+        title: L('每週研發日誌', 'Weekly R&D Log'),
+        lead: L('一週一頁，記錄本週的研發進展、重要成果、遇到的問題，以及最重要的——檢討與反思。', 'One page a week: what I learned, what shone, where I got stuck, and most importantly, a reflection written to myself.'),
+        k1: L('研發紀錄', 'LOG ENTRIES'),
         h1: L('一週一週往前走', 'Week by week'),
         p1: L('最新的一週在最上面。點上面的週次可以直接跳過去。', 'The newest week is on top. Tap a week to jump to it.'),
         navLabel: L('跳到某一週', 'Jump to a week'),
-        learnK: L('這週學了什麼', 'WHAT I LEARNED'),
-        highK: L('這週的亮點', 'HIGHLIGHT'),
-        hardK: L('卡住的地方', 'WHERE I GOT STUCK'),
-        refK: L('學習反思', 'REFLECTION'),
-        nextK: L('下週目標', 'NEXT WEEK'),
-        k2: L('反思怎麼寫', 'HOW TO REFLECT'),
-        h2: L('寫反思時可以問自己', 'Questions to ask myself'),
+        learnK: L('本週進展', 'PROGRESS'),
+        highK: L('重要成果', 'KEY RESULT'),
+        hardK: L('遇到的問題', 'ISSUES'),
+        refK: L('檢討與反思', 'REVIEW & REFLECTION'),
+        nextK: L('下週計畫', 'NEXT STEPS'),
+        k2: L('檢討怎麼寫', 'HOW TO REVIEW'),
+        h2: L('寫檢討時可以問自己', 'Questions to ask myself'),
         p2: L('不用每題都回答，挑一兩個最有感覺的寫就好。', 'No need to answer them all — pick the one or two that feel most true this week.'),
         moreK: L('更完整的數學紀錄', 'The full maths record'),
-        moreV: L('數學學習歷程', 'Math Journal')
+        moreV: L('數學研究筆記', 'Math Research Notes')
       }
     };
   }
