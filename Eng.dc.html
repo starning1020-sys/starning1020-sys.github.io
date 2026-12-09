@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：Yuyun 的英文自主學習</title>
+<title>STARNING：英文自主學習</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -111,13 +111,6 @@ html.pg-leave::after{opacity:1;animation:none}
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
 
 <section style="padding: 88px 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k0}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h0}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p0}}</p></div>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px">
-<sc-for list="{{whys}}" as="wy" hint-placeholder-count="3"><li class="pg-card" style="border-top: 3px solid {{wy.c}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{wy.c}}">{{wy.tag}}</span><span style="font-size: 18px; font-weight: 700">{{wy.k}}</span><span style="font-size: 14.5px; line-height: 1.7; color: #A3A9CF">{{wy.v}}</span></li></sc-for>
-</ul>
-</section>
-
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k1}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <sc-for list="{{logs}}" as="lg" hint-placeholder-count="2"><li style="display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid #1E2448"><span class="mono" style="font-size: 14px; color: #9DB4FF">{{lg.d}}</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">{{lg.k}}</span><span style="font-size: 15px; line-height: 1.75; color: {{lg.vc}}">{{lg.v}}</span></span></li></sc-for>
@@ -132,34 +125,6 @@ html.pg-leave::after{opacity:1;animation:none}
 </section>
 
 <section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.kN}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.hN}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 720px">{{t.pN}}</p></div>
-<div class="pg-card" style="gap: 16px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #7EE6D6">{{t.lvK}}</span>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{levels}}" as="lv" hint-placeholder-count="6"><li style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 100%; height: 8px; border-radius: 999px; background: {{lv.bg}}"></span><span class="mono" style="font-size: 13px; font-weight: 700; color: {{lv.c}}">{{lv.k}}</span><span style="font-size: 11.5px; color: #FFD38A; min-height: 16px">{{lv.here}}</span></li></sc-for>
-</ol>
-<span style="font-size: 15px; line-height: 1.8; color: #C9CEF0">{{t.lv}}</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px">
-<sc-for list="{{finds}}" as="fd" hint-placeholder-count="3"><div class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{fd.c}}">{{fd.tag}}</span><span style="font-size: 15px; line-height: 1.8; color: #C9CEF0">{{fd.v}}</span></div></sc-for>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">{{t.ruleH}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #A3A9CF; max-width: 720px">{{t.ruleP}}</p></div>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px">
-<sc-for list="{{rules}}" as="ru" hint-placeholder-count="11"><li class="pg-card" style="gap: 8px; border-left: 3px solid {{ru.c}}"><span style="font-size: 15.5px; font-weight: 700">{{ru.k}}</span><span class="mono" style="font-size: 13.5px; line-height: 1.6; color: #FF9DAF">✗ {{ru.bad}}</span><span class="mono" style="font-size: 13.5px; line-height: 1.6; color: #7EE6D6">✓ {{ru.good}}</span></li></sc-for>
-</ol>
-<div class="pg-card" style="gap: 8px; background: rgba(126,230,214,.05); border-color: rgba(126,230,214,.3)"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #7EE6D6">{{t.chkK}}</span><span style="font-size: 15px; line-height: 1.8; color: #EEF0FF">{{t.chk}}</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">{{t.trapH}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #A3A9CF; max-width: 720px">{{t.trapP}}</p></div>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px">
-<sc-for list="{{traps}}" as="tp" hint-placeholder-count="5"><li class="pg-card" style="gap: 6px"><span style="font-size: 13px; color: #8F96C4">{{tp.zh}}</span><span class="mono" style="font-size: 15px; font-weight: 700; color: #EEF0FF">{{tp.en}}</span><span style="font-size: 13.5px; line-height: 1.6; color: #FFD38A">{{tp.note}}</span></li></sc-for>
-</ul>
-</section>
-
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #FFD38A">{{t.kT}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.hT}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.pT}}</p></div>
-<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px">
-<sc-for list="{{toefl}}" as="tf" hint-placeholder-count="6"><div class="pg-card" style="gap: 6px"><dt class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: #FFD38A">{{tf.k}}</dt><dd style="margin: 0; font-size: 15px; line-height: 1.7; color: {{tf.vc}}">{{tf.v}}</dd></div></sc-for>
-</dl>
-</section>
-
-<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
 <sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
@@ -169,7 +134,7 @@ html.pg-leave::after{opacity:1;animation:none}
 </div>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
-<a href="EngB.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
+<a href="Astro.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
 <span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span><span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span></span>
 <span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
 </a>
@@ -200,85 +165,36 @@ class Component extends DCLogic {
       zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
       stats: [
         { v: '30 min', k: L('每天口說', 'Speaking a day'), c: '#7EE6D6' },
-        { v: 'TOEFL', k: L('和 Bingyang 一起準備', 'Preparing with Bingyang'), c: '#FFD38A' },
-        { v: 'A2+', k: L('寫作起點（12/3）', 'Writing level (3 Dec)'), c: '#9DB4FF' }
-      ],
-      whys: [
-        { c: '#FFD38A', tag: 'TOEFL', k: L('托福', 'The TOEFL'), v: L('和 Bingyang 一起準備，12/1 已經規劃好接下來半年的準備。', 'Preparing together with Bingyang; on 1 Dec I planned the next six months.') },
-        { c: '#C9A8FF', tag: 'ESSAY', k: 'Harvard Crimson Global Essay Competition', v: L('全英文的寫作比賽，需要能用英文清楚寫出自己的想法。', 'An English essay competition: I need to put my ideas into clear written English.') },
-        { c: '#7EE6D6', tag: 'SCIENCE FAIR', k: L('2028 國際科展', '2028 International Science Fair'), v: L('國際科展要用英文寫報告、做簡報，還要用英文回答評審的問題。', 'An international fair means an English report, an English presentation, and answering the judges in English.') }
-      ],
-      toefl: [
-        { k: L('考試', 'THE TEST'), v: L('托福 iBT（新制 1–6 分）。先當作衡量程度的尺，不急著考。', 'TOEFL iBT (new 1–6 scale). A ruler for my level first; no rush to sit it.'), vc: '#C9CEF0' },
-        { k: L('考試日期', 'TEST DATE'), v: TBD, vc: '#6E76A8' },
-        { k: L('目標分數', 'TARGET SCORE'), v: TBD, vc: '#6E76A8' },
-        { k: L('準備教材', 'MATERIALS'), v: TBD, vc: '#6E76A8' },
-        { k: L('每天安排', 'DAILY PLAN'), v: L('每天 30–45 分鐘；天文、C++ 改用英文資料來學。', '30–45 minutes a day; learning astronomy and C++ from English sources.'), vc: '#C9CEF0' },
-        { k: L('模擬考成績', 'PRACTICE SCORES'), v: TBD, vc: '#6E76A8' },
-        { k: L('一起準備', 'STUDY PARTNER'), v: L('和 Bingyang 一起準備，互相督促。', 'Preparing with Bingyang, keeping each other on track.'), vc: '#C9CEF0' }
+        { v: '11.30', k: L('開始日期', 'Started'), c: '#9DB4FF' },
+        { v: L('進行中', 'Ongoing'), k: L('狀態', 'Status'), c: '#FFD38A' }
       ],
       logs: [
-        LG('2026.11.27', L('訂下目標', 'Setting the goal'), L('在第 3 週的研發日誌裡，把「每天練英文口說 30 分鐘」列進下週目標。', 'In my week-3 journal I added “practise English speaking for 30 minutes a day” to next week’s goals.')),
-        LG('2026.11.30', L('開始每天練習', 'Daily practice begins'), TBD),
-        LG('2026.12.01', L('規劃托福準備', 'Planning for the TOEFL'), L('規劃接下來半年的托福準備，也列出想挑戰的國際競賽。', 'Planned the next six months of TOEFL prep and listed the international competitions I want to enter.')),
-        LG('2026.12.03', L('英文學習 Day 1', 'English Day 1'), L('做了程度測驗、寫了四篇短文並重寫，決定先從寫作補起。整理出 11 條文法規則和 14 個新說法。', 'Took a placement test, wrote four short pieces and rewrote them, and decided to start with writing. Collected 11 grammar rules and 14 new expressions.'))
+        LG('2026.11.27', L('訂下目標', 'Setting the goal'), L('在第 3 週的學習歷程裡，把「每天練英文口說 30 分鐘」列進下週目標。', 'In my week-3 journal I added “practise English speaking for 30 minutes a day” to next week’s goals.')),
+        LG('2026.11.30', L('開始每天練習', 'Daily practice begins'), TBD)
       ],
       cards: [
         CD('#7EE6D6', 'SPEAKING', L('口說', 'Speaking'), L('每天 30 分鐘。練習方式：［待補充］', '30 minutes a day. How I practise: [to be added]')),
         CD('#9DB4FF', 'LISTENING', L('聽力', 'Listening'), TBD),
-        CD('#C9A8FF', 'READING', L('閱讀', 'Reading'), L('最難的推論題答對、最簡單的細節題卻答錯：理解和推理不錯，但還沒有真正逐句讀懂。', 'I got the hardest inference question right and the easiest detail question wrong: good at reasoning, but not yet reading every sentence closely.')),
-        CD('#FFD38A', 'WRITING', L('寫作', 'Writing'), L('現在的重點。用英文寫自己的研究內容，一次一段；可以查單字，不翻整句。', 'The focus now. Writing about my own research in English, one paragraph at a time; looking up words is fine, translating whole sentences isn’t.'))
-      ],
-      levels: ['A2', 'A2+', 'B1-', 'B1', 'B1+', 'B2'].map((k, i) => ({ k, c: i <= 1 ? '#7EE6D6' : '#5C648F', bg: i <= 1 ? '#7EE6D6' : i === 2 ? 'linear-gradient(90deg, rgba(126,230,214,.5), #1E2448)' : '#1E2448', here: i === 1 ? L('現在', 'now') : i === 2 ? L('下一站', 'next') : '' })),
-      finds: [
-        { c: '#7EE6D6', tag: L('進步', 'PROGRESS'), v: L('時態穩定；he / she 後面會加 s；第四篇第一次沒有多加 be；會用 When I…, I… 的句型；不再需要中文括號。', 'Tenses are steady; I add -s after he / she; the fourth piece was my first with no extra “be”; I can use “When I…, I…”; no more Chinese in brackets.') },
-        { c: '#FFD38A', tag: L('到 B1- 的條件', 'TO REACH B1-'), v: L('再連續兩篇沒有 be 的錯誤（多加或少加都算）。', 'Two more pieces in a row with no “be” mistakes, extra or missing.') },
-        { c: '#9DB4FF', tag: L('預估時間', 'TIMELINE'), v: L('每天 30–45 分鐘，到 B1 約 4–6 個月，到 B2 總計約 1.5 年。', '30–45 minutes a day: about 4–6 months to B1, about 1.5 years in total to B2.') }
-      ],
-      rules: [
-        ['#FFD38A', L('1. 不多加 be：動詞前面不加 am / is / be', '1. No extra “be” before a verb'), "I'm like my school", 'I like my school'],
-        ['#FFD38A', L('2. 每句一定要有動詞', '2. Every sentence needs a verb'), 'he with me every day', 'he is with me every day'],
-        ['#FFD38A', L('3. be 和 -ing 是一組', '3. “be” and “-ing” go together'), 'I usually listeing music', 'I usually listen to music'],
-        ['#9DB4FF', L('4. he / she / it 後面的動詞加 s', '4. Add -s after he / she / it'), 'it make me', 'it makes me'],
-        ['#9DB4FF', L('5. 每句都要有主詞', '5. Every sentence needs a subject'), "Don't have fixed classrooms", "We don't have fixed classrooms"],
-        ['#9DB4FF', L('6. he 主詞、him 受詞、his「他的」', '6. he / him / his'), 'I love his', 'I love him'],
-        ['#C9A8FF', L('7. 分清名詞和形容詞', '7. Nouns vs adjectives'), 'learning physical', 'learning physics'],
-        ['#C9A8FF', L('8. 時態一致，習慣用現在式', '8. Keep tenses consistent; habits in the present'), "when they didn't know", "when they don't know"],
-        ['#C9A8FF', L('9. 列舉用同一種形式', '9. Keep lists parallel'), 'playing, listens, and eat', 'playing, listening, and eating'],
-        ['#7EE6D6', L('10. 好幾樣東西用 they / them', '10. Several things → they / them'), 'I like it（五個科目）', 'I like them'],
-        ['#7EE6D6', L('11. 逗號、句號後面空一格', '11. A space after commas and full stops'), 'friendly.I', 'friendly. I']
-      ].map(([c, k, bad, good]) => ({ c, k, bad, good })),
-      traps: [
-        { zh: L('投入、沉浸在…', 'to dive into'), en: 'dive into', note: L('turn into 是「變成」', '“turn into” means “become”') },
-        { zh: L('超愛、很著迷', 'to love something'), en: "I'm crazy about it", note: L('makes me crazy 通常是「把我逼瘋」', '“makes me crazy” usually means it drives me mad') },
-        { zh: L('有時候', 'sometimes'), en: 'sometimes', note: L('sometime 是「某個時候」', '“sometime” means “at some point”') },
-        { zh: L('每天', 'every day'), en: 'every day', note: L('everyday 是形容詞「日常的」', '“everyday” is an adjective') },
-        { zh: L('時間規劃', 'time management'), en: 'time management', note: L('timer 是計時器', '“timer” is a device') }
+        CD('#C9A8FF', 'READING', L('閱讀', 'Reading'), TBD),
+        CD('#FFD38A', 'WRITING', L('寫作', 'Writing'), TBD)
       ],
       road: [
         RD(L('完成', 'DONE'), L('訂下目標', 'Goal set'), L('每天口說 30 分鐘。', '30 minutes of speaking a day.'), 'done'),
-        RD(L('進行中', 'NOW'), L('先補寫作', 'Writing first'), L('A2+ → B1-：用英文寫研究內容，下一段是 What is a neutron star?', 'A2+ → B1-: writing about my research in English; next up, “What is a neutron star?”'), 'now'),
-        RD(L('下一步', 'NEXT'), L('托福準備', 'TOEFL prep'), L('照半年計畫，和 Bingyang 一起準備托福。', 'Follow the six-month plan, preparing with Bingyang.'), 'todo'),
-        RD(L('目標', 'GOAL'), L('用英文參賽', 'Compete in English'), L('考托福，並用英文參加 Harvard Crimson 寫作比賽和 2028 國際科展。', 'Take the TOEFL, then enter the Harvard Crimson essay competition and the 2028 International Science Fair in English.'), 'todo')
+        RD(L('進行中', 'NOW'), L('養成習慣', 'Building the habit'), L('從 11/30 這一週開始，每天練習。', 'Practising every day from the week of 30 Nov.'), 'now'),
+        RD(L('下一步', 'NEXT'), L('下一個目標', 'Next goal'), TBD, 'todo'),
+        RD(L('目標', 'GOAL'), L('長期目標', 'Long-term goal'), TBD, 'todo')
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        kicker: 'SELF-STUDY // ENGLISH · YUYUN TSAO · TOEFL',
+        kicker: 'SELF-STUDY // ENGLISH · 2026.11.30',
         title: L('英文自主學習', 'English Self-study'),
-        lead: L('從 11/30 這一週開始，給自己一個簡單的規則：每天練英文口說 30 分鐘。我和 Bingyang 一起準備托福，也是為了用英文參加 Harvard Crimson 寫作比賽和 2028 國際科展。', 'From the week of 30 November, one simple rule: 30 minutes of English speaking every day. I’m preparing for the TOEFL with Bingyang, and getting ready to compete in English at the Harvard Crimson essay competition and the 2028 International Science Fair.'),
+        lead: L('從 11/30 這一週開始，給自己一個簡單的規則：每天練英文口說 30 分鐘。這一頁記錄每天的練習和進步。', 'From the week of 30 November, one simple rule: 30 minutes of English speaking every day. This page records the practice and the progress.'),
         alt: L('大寫的 Aa 字樣與聲波插圖', 'Illustration of the letters “Aa” beside a sound wave'),
-        k0: '01 · WHY', h0: L('為什麼學英文', 'Why English'), p0: L('三個目標，都需要英文。', 'Three goals, all in English.'),
-        kN: '04 · NOTES', hN: L('學習筆記・12/3', 'Notes · 3 Dec'), pN: L('英文學習的第一天：程度測驗、四篇寫作和重寫，從錯誤裡整理出規則。', 'Day one: a placement test, four short pieces and their rewrites, and the rules that came out of my mistakes.'),
-        lvK: L('寫作程度', 'WRITING LEVEL'), lv: L('寫作目前 A2+，接近 B1-。想法和內容已經有 B1 以上，語言準確度還在 A2+。', 'Writing is at A2+, close to B1-. My ideas are already B1 or above; my accuracy is still A2+.'),
-        ruleH: L('11 條文法規則', '11 grammar rules'), ruleP: L('最重要的是第 1 條：每個句子只能有一個主要動詞，不能沒有，也不能多一個。前四篇都出現「多加 be」，第四篇才消失。', 'Rule 1 matters most: one main verb per sentence, never none, never two. The extra “be” showed up in my first pieces and only disappeared in the fourth.'),
-        chkK: L('寫完後的自我檢查', 'SELF-CHECK'), chk: L('每句先找出動詞，沒有就補，有兩個就刪一個；看到 am / is / are，確認後面是 -ing 或形容詞。', 'Find the verb in each sentence: add one if missing, remove one if there are two. After am / is / are, check for an -ing word or an adjective.'),
-        trapH: L('長得很像的陷阱', 'Look-alike traps'), trapP: L('今天學了 14 個說法，其中 5 個是「長得很像、意思卻不同」。', '14 new expressions today; 5 of them look alike but mean different things.'),
-        kT: '05 · TOEFL', hT: L('托福準備', 'TOEFL prep'), pT: L('先把格子留好，準備的過程一項一項填上。', 'The slots are ready; I’ll fill them in as the preparation goes.'),
-        k1: '02 · LOG', h1: L('練習紀錄', 'Practice log'), p1: L('每天練了什麼、說了多久、卡在哪裡。', 'What I practised each day, for how long, and where I got stuck.'),
-        k2: '03 · SKILLS', h2: L('聽說讀寫', 'Four skills'), p2: L('口說是現在的重點，其他三項之後補上。', 'Speaking is the focus for now; the other three come next.'),
-        k3: '06 · ROADMAP', h3: L('接下來的路線', 'What comes next'),
-        nextK: L('一起準備托福', 'Preparing for the TOEFL together'),
-        nextV: L('Bingyang 的英文自主學習', 'Bingyang’s English Self-study')
+        k1: '01 · LOG', h1: L('練習紀錄', 'Practice log'), p1: L('每天練了什麼、說了多久、卡在哪裡。', 'What I practised each day, for how long, and where I got stuck.'),
+        k2: '02 · SKILLS', h2: L('聽說讀寫', 'Four skills'), p2: L('口說是現在的重點，其他三項之後補上。', 'Speaking is the focus for now; the other three come next.'),
+        k3: '03 · ROADMAP', h3: L('接下來的路線', 'What comes next'),
+        nextK: L('也在自學', 'Also learning'),
+        nextV: L('天文學自主學習', 'Astronomy Self-study')
       }
     };
   }

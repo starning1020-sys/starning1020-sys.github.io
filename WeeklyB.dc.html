@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：Bingyang 每週研發日誌</title>
+<title>STARNING：Bingyang 每週學習歷程</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -97,7 +97,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <span style="padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px; color: {{accent}}">{{t.tag}}</span>
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #FFD38A; border-radius: 999px; font-size: 14px; color: #FFD38A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD38A"></span>{{t.status}}</span>
 </div>
-<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: clamp(44px, 6vw, 76px); line-height: 1.1; font-weight: 900">{{t.title}}<span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.36em; font-weight: 500; color: #C9CEF0; letter-spacing: 0.12em; margin-top: 14px">WEEKLY R&amp;D LOG</span></h1>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: clamp(44px, 6vw, 76px); line-height: 1.1; font-weight: 900">{{t.title}}<span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.36em; font-weight: 500; color: #C9CEF0; letter-spacing: 0.12em; margin-top: 14px">WEEKLY JOURNAL</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.8; color: #C9CEF0; max-width: 560px">{{t.lead}}</p>
 </div>
 <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 14px; background: radial-gradient(ellipse at 70% 20%, rgba(157, 180, 255, 0.14), transparent 70%), #0A0D24; border: 1px solid #252B52">
@@ -194,8 +194,7 @@ class Component extends DCLogic {
           L('12/1 通過 AREE 學術倫理認證，共 6 小時 20 分', '1 Dec: passed the AREE academic ethics certification, 6 h 20 min in total'),
           L('12/1 速乾傘・新設計：從「下雨天傘收著立在教室裡，從早上濕到放學」出發，畫出傘的結構、找出積水的位置', '1 Dec, quick-dry umbrella: starting from umbrellas that stand folded in class and stay wet all day, I sketched the structure and found where water collects'),
           L('12/1 查到市面上已經有靠特殊布料的速乾傘，所以把方向從「換布料」轉到「改結構」', '1 Dec: found that quick-dry umbrellas with special fabric already exist, so I shifted from changing the fabric to changing the structure'),
-          L('在 Yuyun 帶領下完成發想第一步，作品放上 STARNING 網站', 'Finished step one of ideation with Yuyun’s guidance; the project is now on the STARNING website'),
-          L('12/3 新發明手稿「轉角鏡自動除霧刷」：早上水氣重，轉角凸面鏡起霧、轉彎看不到來車；想用海綿吸水變重帶動雨刷，畫了兩版機構，還在解決雨刷可能卡在中間的問題', '3 Dec, new invention sketch “self-wiping corner mirror”: on damp mornings the corner mirror fogs and you can’t see oncoming cars; the idea is a sponge that gets heavy with water and drives a wiper. Sketched two versions; still solving the wiper stopping halfway')
+          L('在 Yuyun 帶領下完成發想第一步，作品放上 STARNING 網站', 'Finished step one of ideation with Yuyun’s guidance; the project is now on the STARNING website')
         ]),
         high: L('速乾傘的發想第一步完成，也有了自己的作品頁。', 'Finished step one of ideation for the quick-dry umbrella, and it has its own project page.'),
         hard: TBD,
@@ -268,25 +267,25 @@ class Component extends DCLogic {
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        tag: L('Bingyang Chen・研發日誌', 'Bingyang Chen · R&D log'),
+        tag: L('Bingyang Chen・每週紀錄', 'Bingyang Chen · Weekly log'),
         status: L('每週更新', 'Updated weekly'),
-        title: L('每週研發日誌', 'Weekly R&D Log'),
+        title: L('每週學習歷程', 'Weekly Journal'),
         who: 'Bingyang Chen',
-        lead: L('Bingyang 的研發日誌。一週一頁，記錄本週的研發進展、重要成果、遇到的問題，以及檢討與反思。', 'Bingyang’s weekly log. One page a week: what I learned, what I built, where I got stuck, and a reflection written to myself.'),
-        k1: L('研發紀錄', 'LOG ENTRIES'),
+        lead: L('Bingyang 的每週紀錄。一週一頁，記下這週學了什麼、做了什麼、哪裡卡住，以及寫給自己的學習反思。', 'Bingyang’s weekly log. One page a week: what I learned, what I built, where I got stuck, and a reflection written to myself.'),
+        k1: L('每週紀錄', 'WEEKS'),
         h1: L('一週一週往前走', 'Week by week'),
         p1: L('最新的一週在最上面。點上面的週次可以直接跳過去。', 'The newest week is on top. Tap a week to jump to it.'),
         navLabel: L('跳到某一週', 'Jump to a week'),
-        learnK: L('本週進展', 'PROGRESS'),
-        highK: L('重要成果', 'KEY RESULT'),
-        hardK: L('遇到的問題', 'ISSUES'),
-        refK: L('檢討與反思', 'REVIEW & REFLECTION'),
-        nextK: L('下週計畫', 'NEXT STEPS'),
-        k2: L('檢討怎麼寫', 'HOW TO REVIEW'),
-        h2: L('寫檢討時可以問自己', 'Questions to ask myself'),
+        learnK: L('這週學了什麼', 'WHAT I LEARNED'),
+        highK: L('這週的亮點', 'HIGHLIGHT'),
+        hardK: L('卡住的地方', 'WHERE I GOT STUCK'),
+        refK: L('學習反思', 'REFLECTION'),
+        nextK: L('下週目標', 'NEXT WEEK'),
+        k2: L('反思怎麼寫', 'HOW TO REFLECT'),
+        h2: L('寫反思時可以問自己', 'Questions to ask myself'),
         p2: L('不用每題都回答，挑一兩個最有感覺的寫就好。', 'No need to answer them all — pick the one or two that feel most true this week.'),
-        moreK: L('隊友的研發日誌', 'My teammate’s R&D log'),
-        moreV: L('Yuyun 的每週研發日誌', 'Yuyun’s Weekly R&D Log')
+        moreK: L('隊友的每週紀錄', 'My teammate’s weekly log'),
+        moreV: L('Yuyun 的每週學習歷程', 'Yuyun’s Weekly Journal')
       }
     };
   }
