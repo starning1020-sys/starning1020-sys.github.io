@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>STARNING：轉角鏡自動除霧刷</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+<script>
+(function(){var d=document.documentElement;
+addEventListener('pageshow',function(){d.classList.remove('pg-leave')});
+document.addEventListener('click',function(e){
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+var u;try{u=new URL(a.href,location.href)}catch(_){return}
+if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
+if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
+});})();
+</script>
+<script>
+(function(){try{
+var path=location.pathname,key='sy:'+path,done=false,t0=Date.now();
+function stop(){done=true}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true})});
+addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scrollY))}catch(_){}});
+var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
+var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){
+ if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
+ else if(document.documentElement.scrollHeight>=saved+innerHeight*0.5){scrollTo(0,saved);return true}
+ return false}
+(function tick(){if(done)return;if(go()){setTimeout(function(){if(!done)go()},450);setTimeout(function(){if(!done)go()},1200);return}
+ if(Date.now()-t0<5000)requestAnimationFrame(tick)})();
+addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
+}catch(_){}})();
+</script>
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060818}
+a{color:#EEF0FF}a:hover{color:#C9CEF0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* STARNING brand light */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 42vw at 88% -8%,rgba(157,180,255,.13),transparent 62%),radial-gradient(52vw 40vw at -8% 108%,rgba(201,168,255,.10),transparent 60%)}
+
+html,body{overflow-anchor:none}
+
+/* STARNING soft page transition */
+body{animation:pgIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.pg-leave body{animation:pgOut .3s ease forwards}
+@keyframes pgOut{to{opacity:0;transform:translateY(-6px)}}
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:radial-gradient(46vmax 36vmax at 50% 45%,rgba(157,180,255,.20),rgba(201,168,255,.07) 45%,transparent 72%);opacity:0;transition:opacity .3s ease;animation:pgGlow 1s ease both}
+html.pg-leave::after{opacity:1;animation:none}
+@keyframes pgGlow{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
+.pg-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:#0B0F22;border:1px solid #1E2448}
+.ph{color:#6E76A8}
+</style>
+</helmet>
+<div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #1A1F42; position: relative; z-index: 2">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="./969d314864f4f81c57b195951742050c.svg" alt="" aria-hidden="true" width="30" height="31" style="display: block; width: 30px; height: auto; filter: drop-shadow(0 0 6px rgba(157, 180, 255, 0.75))">
+<img src="./7d360e0a6d18bf591d8c97441450e22f.svg" alt="STARNING" width="126" height="34" style="display: block; height: 34px; width: auto; filter: drop-shadow(0 2px 0 rgba(74, 64, 170, 0.8)) drop-shadow(0 0 6px rgba(157, 180, 255, 0.45))"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" style="font-size: 15px; text-decoration: none; padding: 10px 0">{{t.back}}</a>
+<div role="group" aria-label="語言 Language" style="display: flex; gap: 4px; padding: 3px; border: 1px solid #2A3166; border-radius: 999px; background: #0B0F28">
+<button type="button" onClick="{{toZh}}" aria-pressed="{{zhPressed}}" style="{{zhBtn}}">中文</button>
+<button type="button" onClick="{{toEn}}" aria-pressed="{{enPressed}}" style="{{enBtn}}">EN</button>
+</div>
+</div>
+</nav>
+</header>
+
+<section style="position: relative; overflow: hidden; border-bottom: 1px solid #1A1F42">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 55% 70% at 80% 30%, rgba(255,179,138,.12), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 80%, rgba(157,180,255,.10), transparent 70%)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #FFB38A">{{t.kicker}}</span>
+<h1 style="margin: 0; font-size: clamp(42px, 5.6vw, 68px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700">{{t.title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #C9CEF0; max-width: 540px">{{t.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: rgba(11,15,34,.8); border: 1px solid #1E2448"><span class="mono" style="font-size: 20px; font-weight: 700; color: {{st.c}}">{{st.v}}</span><span style="font-size: 13px; color: #A3A9CF">{{st.k}}</span></div></sc-for>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 480px; justify-self: center"><img src="./641975a54505e8f06a5fe7d459eb90db.jpg" alt="{{t.alt2}}" width="1080" height="1405" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #262C55; box-shadow: 0 30px 80px rgba(0,0,0,.55)"><figcaption style="font-size: 13px; color: #A3A9CF">{{t.cap2}}</figcaption></figure>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 88px 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #9DB4FF">{{t.k0}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h0}}</h2></div>
+<div style="padding: 26px 28px; border-radius: 14px; background: radial-gradient(ellipse at 0% 0%, rgba(157,180,255,.10), transparent 60%), #0B0F22; border: 1px solid #262C55; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.16em; color: #9DB4FF">{{t.qK}}</span><span style="font-family: 'Noto Serif TC', serif; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; line-height: 1.6">{{t.q}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px; align-items: start">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><li class="pg-card"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{f.c}}">{{f.tag}}</span><span style="font-size: 15px; line-height: 1.8; color: #C9CEF0">{{f.v}}</span></li></sc-for>
+</ol>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="./bb2a985f3b5d7899934333a1e8b5ffe9.jpg" alt="{{t.alt1}}" width="1080" height="1575" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #262C55"><figcaption style="font-size: 13px; color: #A3A9CF">{{t.cap1}}</figcaption></figure>
+</div>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #FFB38A">{{t.k1}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h1}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p1}}</p></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<sc-for list="{{steps}}" as="sp" hint-placeholder-count="3"><li class="pg-card" style="gap: 12px; border-top: 3px solid {{sp.c}}"><span class="mono" style="font-size: 13px; letter-spacing: 0.12em; color: {{sp.c}}">{{sp.v}}</span><span style="font-size: 18px; font-weight: 700">{{sp.k}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{sp.d}}</span><span style="font-size: 13.5px; line-height: 1.7; color: #FFD38A">{{sp.why}}</span></li></sc-for>
+</ol>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.kS}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.hS}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 720px">{{t.pS}}</p></div>
+<div onClick="{{pickWx}}" role="group" aria-label="{{t.wxK}}" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{weathers}}" as="wx" hint-placeholder-count="5"><button type="button" data-w="{{wx.id}}" aria-pressed="{{wx.pressed}}" style="{{wx.style}}">{{wx.label}}</button></sc-for></div>
+<div style="border-radius: 14px; overflow: hidden; border: 1px solid #262C55; background: #05070F; box-shadow: 0 30px 80px rgba(0,0,0,.5)"><canvas ref="{{simRef}}" role="img" aria-label="{{t.simAlt}}" style="display: block; width: 100%; aspect-ratio: 16 / 10"></canvas></div>
+<div ref="{{hudRef}}" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px">
+<div class="pg-card" style="gap: 4px; padding: 14px 16px"><span style="font-size: 12.5px; color: #8F96C4">{{t.hClar}}</span><span class="mono" data-k="clar" style="font-size: 24px; font-weight: 700; color: #7EE6D6">—</span></div>
+<div class="pg-card" style="gap: 6px; padding: 14px 16px"><span style="font-size: 12.5px; color: #8F96C4">{{t.hWater}}</span><span class="mono" data-k="water" style="font-size: 24px; font-weight: 700; color: #FFD38A">—</span><span style="display: block; height: 6px; border-radius: 99px; background: #1E2448; overflow: hidden"><span data-k="bar" style="display: block; height: 100%; width: 0; background: linear-gradient(90deg, #F4D35E, #FFB38A)"></span></span></div>
+<div class="pg-card" style="gap: 4px; padding: 14px 16px"><span style="font-size: 12.5px; color: #8F96C4">{{t.hWipes}}</span><span class="mono" data-k="wipes" style="font-size: 24px; font-weight: 700; color: #9DB4FF">0</span></div>
+<div class="pg-card" style="gap: 4px; padding: 14px 16px"><span style="font-size: 12.5px; color: #8F96C4">{{t.hSee}}</span><span data-k="see" style="font-size: 22px; font-weight: 700; color: #EEF0FF">—</span></div>
+</div>
+<p data-k="status" aria-live="polite" style="margin: 0; padding: 14px 18px; border-radius: 10px; background: rgba(126,230,214,.06); border: 1px solid rgba(126,230,214,.25); font-size: 15px; line-height: 1.7; color: #EEF0FF">…</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{toggleSpeed}}" style="{{speedStyle}}">{{speedLabel}}</button><button type="button" onClick="{{toggleOn}}" style="{{onStyle2}}">{{onLabel}}</button><button type="button" onClick="{{resetSim}}" style="{{speedStyle}}">{{resetLabel}}</button></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #C9CEF0; max-width: 820px">{{wxNote}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.7; color: #6E76A8">{{t.simNote}}</p>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #C9A8FF">{{t.k2}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
+<sc-for list="{{opts}}" as="op" hint-placeholder-count="2"><li class="pg-card" style="gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{op.c}}">{{op.tag}}</span><span style="font-size: 18px; font-weight: 700">{{op.k}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{op.d}}</span><span style="font-size: 13.5px; line-height: 1.7; color: #FF9DAF">{{op.con}}</span></li></sc-for>
+</ul>
+</section>
+
+<section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #7EE6D6">{{t.k3}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h3}}</h2></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<sc-for list="{{road}}" as="rd" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: {{rd.bg}}; border: 1px solid {{rd.bd}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{rd.c}}">{{rd.st}}</span><span style="font-size: 17px; font-weight: 700">{{rd.k}}</span><span style="font-size: 14px; line-height: 1.7; color: {{rd.vc}}">{{rd.v}}</span></li></sc-for>
+</ol>
+</section>
+
+</div>
+
+<section style="border-top: 1px solid #1A1F42; background: #03040D">
+<a href="Umbrella.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span><span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span></span>
+<span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
+</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  state = { lang: null, wx: 'dew', speed: 1, on: true };
+  renderVals() {
+    const accent = this.props.accent ?? '#9DB4FF';
+    const isEn = (this.state.lang || this.props.startLang || 'zh') === 'en';
+    const L = (zh, en) => (isEn ? en : zh);
+    const tbase = 'font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; min-height: 44px; min-width: 52px; border-radius: 999px; border: none; cursor: pointer;';
+    const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
+    const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
+    const TBD = L('［待補充］', '[To be added]');
+    const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
+    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
+    const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
+    this._isEn = isEn;
+    const pill = (on) => 'font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (on ? '#9DB4FF' : '#262C55') + '; background: ' + (on ? 'rgba(157,180,255,.16)' : '#0B0F22') + '; color: ' + (on ? '#EEF0FF' : '#A3A9CF') + ';';
+    const WXL = [
+      ['sun', L('☀️ 晴天', '☀️ Sunny'), L('晴天：沒有水氣，海綿不吸水，整個裝置不會動。這也說明它只在需要的時候才工作。', 'Sunny: no moisture, the sponge stays dry and nothing moves. It only works when it’s needed.')],
+      ['dew', L('🌫️ 清晨水氣', '🌫️ Damp morning'), L('清晨水氣（凌晨下雨、清晨沒下雨）：這正是 Bingyang 要解決的情況。水氣讓鏡子慢慢起霧，海綿也慢慢吸水，吸滿就刷一次。', 'Damp morning (rain overnight, dry by dawn): exactly the case Bingyang set out to solve. The mirror fogs slowly and the sponge slowly fills; once full, it wipes.')],
+      ['fog', L('🌁 濃霧', '🌁 Thick fog'), L('濃霧：鏡子起霧最快，整個街景也看不太清楚。海綿吸水比清晨快，刷得比較頻繁。', 'Thick fog: the mirror fogs fastest and the whole street is hazy. The sponge fills faster than on a damp morning, so it wipes more often.')],
+      ['drizzle', L('🌦️ 毛毛雨', '🌦️ Drizzle'), L('毛毛雨：鏡面除了霧，還會有水珠。雨水讓海綿吸得更快。', 'Drizzle: droplets as well as fog on the mirror, and the rain fills the sponge faster.')],
+      ['storm', L('⛈️ 大雨', '⛈️ Heavy rain'), L('大雨：海綿很快就吸滿，幾乎一直在刷。真正做出來時，要確認大雨下雨刷不會刷太頻繁、零件會不會磨損。', 'Heavy rain: the sponge fills almost at once and the wiper runs nearly non-stop. A real build would need to check wear and whether it wipes too often.')]
+    ];
+    return {
+      accent,
+      weathers: WXL.map(([id, label]) => ({ id, label, pressed: this.state.wx === id ? 'true' : 'false', style: pill(this.state.wx === id) })),
+      wxNote: (WXL.find((x) => x[0] === this.state.wx) || WXL[1])[2],
+      pickWx: (e) => { const b = e && e.target && e.target.closest && e.target.closest('[data-w]'); if (!b) return; const id = b.getAttribute('data-w'); if (this._sim) this._sim.wx = id; this.setState({ wx: id }); },
+      speedLabel: this.state.speed === 1 ? L('⏩ 快轉 ×5', '⏩ Fast ×5') : L('▶ 正常速度', '▶ Normal speed'),
+      speedStyle: pill(this.state.speed !== 1),
+      toggleSpeed: () => { const v = this.state.speed === 1 ? 5 : 1; if (this._sim) this._sim.speed = v; this.setState({ speed: v }); },
+      onLabel: this.state.on ? L('裝置：開', 'Device: on') : L('裝置：關（對照）', 'Device: off (compare)'),
+      onStyle2: pill(!this.state.on),
+      toggleOn: () => { const v = !this.state.on; if (this._sim) this._sim.on = v; this.setState({ on: v }); },
+      resetSim: () => { if (this._sim && this._sim.reset) this._sim.reset(); },
+      resetLabel: L('↺ 重新開始', '↺ Restart'),
+      simRef: this._simRef || (this._simRef = (el) => this.simAttach(el)),
+      hudRef: this._hudRef || (this._hudRef = (el) => { this._hudEl = el; }),
+      toZh: () => this.setState({ lang: 'zh' }),
+      toEn: () => this.setState({ lang: 'en' }),
+      zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
+      zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      stats: [
+        { v: '0', k: L('不用插電', 'no electricity'), c: '#7EE6D6' },
+        { v: '2', k: L('版機構草圖', 'mechanism sketches'), c: '#FFB38A' },
+        { v: '12.03', k: L('手稿日期', 'sketched'), c: '#9DB4FF' }
+      ],
+      facts: [
+        { c: '#9DB4FF', tag: L('什麼時候', 'WHEN'), v: L('凌晨下雨、清晨沒下雨的早上，水氣很重，很多東西表面都是小水滴，像車子的外殼、停在外面的 U-bike。', 'On mornings after rain in the small hours, the air is so damp that everything is covered in tiny droplets: car bodies, the shared bikes parked outside.') },
+        { c: '#FFB38A', tag: L('出了什麼問題', 'WHAT GOES WRONG'), v: L('轉角的凸面鏡上面也都是水氣、霧霧的，轉彎時根本看不清楚，變成一個毫無作用的裝飾品。', 'The convex mirror at the corner fogs up too. When you turn, you can’t see anything in it; it becomes a useless decoration.') },
+        { c: '#FF9DAF', tag: L('會發生什麼', 'WHY IT MATTERS'), v: L('右轉的時候，從鏡子裡看不到另一邊開過來的車，兩台車就可能在轉角相撞。', 'Turning right, you can’t see the car coming from the other side in the mirror, and the two cars can collide at the corner.') },
+        { c: '#7EE6D6', tag: L('想法', 'THE IDEA'), v: L('讓水氣自己變成動力：用會吸水的海綿當配重，吸飽水變重就帶動雨刷，把鏡面刷乾淨，不用插電。', 'Let the moisture power the fix: a sponge acts as a counterweight; when it soaks up water and gets heavy, it drives a wiper across the mirror. No electricity.') }
+      ],
+      steps: [
+        { c: '#9DB4FF', v: L('第一版', 'VERSION 1'), k: L('海綿和重物的蹺蹺板', 'A sponge-and-weight seesaw'), d: L('一根桿子中間是支點，一端是海綿，另一端是重物。乾的時候重物比較重；海綿吸水後要比重物重，桿子就會翻過去。', 'A rod on a pivot, with a sponge on one end and a weight on the other. Dry, the weight is heavier; once the sponge soaks up water it must outweigh the weight, so the rod tips.'), why: L('關鍵：兩邊的重量要控制好。', 'Key: getting the two weights right.') },
+        { c: '#FFB38A', v: L('第二版', 'VERSION 2'), k: L('加一塊抵板，一次刷兩次', 'Add a stop plate: two wipes per cycle'), d: L('在海綿下方加一塊抵板。海綿吸水後靠重力往下掉，撞到抵板時順便把海綿裡的水擠乾，變輕之後再彈回來。', 'A stop plate goes under the sponge. When it fills and falls, it hits the plate, which squeezes the water out; lighter again, it swings back.'), why: L('下去一次、回來一次，所以一次可以刷兩次。', 'Down once, back once: two wipes each cycle.') },
+        { c: '#C9A8FF', v: L('雨刷', 'THE WIPER'), k: L('用軟彈簧貼住凸面鏡', 'A soft spring keeps it on the curve'), d: L('雨刷連在桿子上，上方用軟彈簧拉住，讓雨刷能貼著弧形的凸面鏡刷過去。', 'The wiper is linked to the rod and held by a soft spring at the top, so it stays pressed to the curved mirror as it sweeps.'), why: L('用彈簧，是因為鏡子是凸的，雨刷要能跟著曲面走。', 'A spring because the mirror is convex: the wiper has to follow the curve.') }
+      ],
+      opts: [
+        { c: '#FFB38A', tag: L('想法 A', 'IDEA A'), k: L('彈簧加硬，讓凸面當卡榫', 'Stiffer spring, using the bulge as a catch'), d: L('問題是：水如果沒吸滿，雨刷可能卡在中間。把雨刷的彈簧加硬，剛好可以讓凸面鏡凸出來的地方當卡榫。', 'The worry: if the sponge doesn’t fill completely, the wiper could stop halfway. A stiffer spring would let the mirror’s bulge act as a catch.'), con: L('缺點：卡住之後，下去了還能刷上來嗎？還在想辦法改良。', 'Downside: once it’s caught, can it still wipe back up? Still working on it.') },
+        { c: '#7EE6D6', tag: L('想法 B', 'IDEA B'), k: L('像水上樂園的大水桶', 'Like a water-park tipping bucket'), d: L('水裝滿之後整桶倒下來，一次就有足夠的力量帶動雨刷，不會停在半路。', 'Fill it up and the whole bucket tips at once, with enough force to drive the wiper all the way, never stopping halfway.'), con: L('目前還沒畫出構想圖。', 'No sketch yet.') }
+      ],
+      road: [
+        RD(L('完成', 'DONE'), L('找到問題・畫出手稿', 'Problem found, sketched'), L('12/3 畫出情境和兩版機構。', 'On 3 Dec: the scenario and two mechanism versions.'), 'done'),
+        RD(L('進行中', 'NOW'), L('解決「卡在中間」', 'Stopping it sticking'), L('水沒吸滿時雨刷會不會停在半路。', 'Whether the wiper stalls when the sponge is half full.'), 'now'),
+        RD(L('下一步', 'NEXT'), L('畫水桶版構想圖', 'Sketch the bucket idea'), TBD, 'todo'),
+        RD(L('目標', 'GOAL'), L('做出模型實測', 'Build and test a model'), TBD, 'todo')
+      ],
+      t: {
+        back: L('← 回到所有作品', '← All works'),
+        kicker: L('INVENTION // BINGYANG CHEN · 手稿 2026.12.03', 'INVENTION // BINGYANG CHEN · SKETCHED 2026.12.03'),
+        title: L('轉角鏡自動除霧刷', 'A Self-Wiping Corner Mirror'),
+        lead: L('Bingyang 的新發明手稿。早上水氣一重，轉角凸面鏡就霧成一片，轉彎時看不到來車。他的想法是讓水氣自己變成動力：海綿吸水變重，帶動雨刷把鏡面刷乾淨，不用插電。', 'A new invention sketched by Bingyang. On damp mornings the convex mirror at a corner fogs over, and you can’t see oncoming cars. His idea: let the moisture power the fix. A sponge gets heavy with water and drives a wiper across the mirror, with no electricity.'),
+        alt2: L('手稿：海綿與重物的槓桿機構第一版、加上抵板的第二版，以及用軟彈簧貼住凸面鏡的雨刷側面圖', 'Sketch: the sponge-and-weight lever (v1), the version with a stop plate (v2), and a side view of the spring-loaded wiper on the convex mirror'),
+        cap2: L('Bingyang 的手稿：兩版機構和雨刷側面圖（2026.12.03）', 'Bingyang’s sketch: two mechanism versions and the wiper side view (3 Dec 2026)'),
+        alt1: L('手稿：十字路口示意圖，轉角鏡上都是水氣，右轉的車看不到另一台車，兩台車會碰撞', 'Sketch: a junction where the corner mirror is fogged, so a car turning right can’t see the other car and they collide'),
+        cap1: L('情境手稿：鏡子霧了，右轉時看不到來車', 'Scenario sketch: with the mirror fogged, the car turning right can’t see the other car'),
+        k0: '01 · PROBLEM', h0: L('起霧的轉角鏡', 'The fogged-up mirror'),
+        qK: L('核心問題', 'THE QUESTION'),
+        q: L('能不能讓造成問題的水氣，自己變成解決問題的動力？', 'Can the moisture that causes the problem also power its solution?'),
+        k1: '02 · MECHANISM', h1: L('機構怎麼動', 'How it moves'), p1: L('兩版草圖，加上雨刷貼住凸面鏡的方式。', 'Two sketched versions, and how the wiper stays on the convex mirror.'),
+        kS: '03 · SIMULATION', hS: L('3D 模擬：各種天氣下怎麼動', '3D simulation: how it behaves in different weather'), pS: L('依照手稿第二版的機構做的動態模擬。選一種天氣，看鏡子起霧、海綿吸水變重、桿子翻過去帶動雨刷，撞到抵板擠乾後再刷回來。', 'An animated model of version 2 from the sketch. Pick a weather and watch the mirror fog, the sponge grow heavy, the rod tip and drive the wiper, then squeeze dry on the stop plate and wipe back.'),
+        wxK: L('天氣', 'Weather'),
+        simAlt: L('轉角凸面鏡的動態模擬：鏡子上方有海綿和重物組成的槓桿，海綿吸水變重後帶動雨刷刷過鏡面', 'Animated model: above a convex corner mirror, a sponge-and-weight lever drives a wiper across the mirror when the sponge fills with water'),
+        hClar: L('鏡面清晰度', 'Mirror clarity'), hWater: L('海綿重量（100% 就會翻過去）', 'Sponge weight (tips at 100%)'), hWipes: L('已刷次數', 'Wipes'), hSee: L('看得到來車嗎？', 'Can you see the car?'),
+        simNote: L('這是示意模擬：重量、吸水速度和起霧速度都是假設的數值，用來看機構在不同天氣下怎麼動，不是實測結果。', 'An illustrative simulation: the weights, absorption and fogging rates are assumed values to show how the mechanism behaves. They are not measurements.'),
+        k2: '04 · OPEN QUESTION', h2: L('還沒解決的問題', 'Still to solve'), p2: L('海綿的方法感覺可行，但如果水沒有吸滿，雨刷可能卡在中間。目前想到兩個方向。', 'The sponge idea seems to work, but if it doesn’t fill completely the wiper could stop halfway. Two directions so far.'),
+        k3: '05 · ROADMAP', h3: L('接下來', 'What’s next'),
+        nextK: L('Bingyang 的另一個設計', 'Another design by Bingyang'),
+        nextV: L('速乾傘・新設計', 'Quick-Dry Umbrella')
+      }
+    };
+  }
+  componentWillUnmount() { this.simAttach(null); }
+  simAttach(cv) {
+    const S = this._sim || (this._sim = { wx: 'dew', speed: 1, on: true });
+    if (S.cv === cv) return;
+    if (S.stop) { S.stop(); S.stop = null; }
+    S.cv = cv;
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const W = 1000, H = 625;
+    const P = { x: 560, y: 128 };
+    const M = { x: 560, y: 292, r: 148 };
+    const LS = 150, LW = 108, A_REST = -0.30, A_DOWN = 0.42;
+    const PHI = 1.0;
+    const G = 64;
+    const fog = new Float32Array(G * G), nz = new Float32Array(G * G);
+    for (let i = 0; i < G * G; i++) nz[i] = 0.55 + 0.45 * Math.random();
+    const fc = document.createElement('canvas'); fc.width = G; fc.height = G;
+    const fx = fc.getContext('2d'); const img = fx.createImageData(G, G);
+    const WX = {
+      sun: { abs: 0, evap: 0.08, fog: -0.06, rain: 0, haze: 0, sky: ['#5DA9F0', '#BFE3FF'], ground: '#5E646C', sunA: 1 },
+      dew: { abs: 0.016, evap: 0.012, fog: 0.022, rain: 0, haze: 0.18, sky: ['#9FB6CF', '#E8D8C6'], ground: '#4B5058', sunA: 0.45 },
+      fog: { abs: 0.026, evap: 0.006, fog: 0.04, rain: 0, haze: 0.55, sky: ['#B8C0C8', '#D9DDE0'], ground: '#5A5F66', sunA: 0 },
+      drizzle: { abs: 0.06, evap: 0.004, fog: 0.018, rain: 0.35, haze: 0.25, sky: ['#7D8794', '#AEB6BF'], ground: '#3E434A', sunA: 0 },
+      storm: { abs: 0.16, evap: 0.0, fog: 0.008, rain: 1, haze: 0.32, sky: ['#3B4350', '#6E7783'], ground: '#2C3036', sunA: 0 }
+    };
+    let a = A_REST, av = 0, w = 0, mode = 'rest', wipes = 0, squeeze = 0, t = 0, lastHud = 0, prevPhi = null;
+    const drops = [], rain = [], drips = [];
+    const phiOf = (al) => -PHI + (al - A_REST) / (A_DOWN - A_REST) * 2 * PHI;
+    const ratio = () => (0.4 + w) * LS / (1.0 * LW);
+    S.reset = () => { fog.fill(0); drops.length = 0; w = 0; a = A_REST; av = 0; mode = 'rest'; wipes = 0; prevPhi = null; };
+    const clearSweep = (p0, p1) => {
+      const lo = Math.min(p0, p1) - 0.025, hi = Math.max(p0, p1) + 0.025;
+      for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
+        const x = M.x - M.r + (i + 0.5) / G * 2 * M.r, y = M.y - M.r + (j + 0.5) / G * 2 * M.r;
+        const dx = x - P.x, dy = y - P.y, r = Math.hypot(dx, dy);
+        if (r < 12 || r > 318) continue;
+        const th = Math.atan2(-dx, dy);
+        if (th >= lo && th <= hi) fog[j * G + i] = Math.min(fog[j * G + i], 0.04);
+      }
+      for (let k = drops.length - 1; k >= 0; k--) {
+        const d = drops[k], dx = d.x - P.x, dy = d.y - P.y, th = Math.atan2(-dx, dy), r = Math.hypot(dx, dy);
+        if (r > 12 && r < 318 && th >= lo && th <= hi) drops.splice(k, 1);
+      }
+    };
+    const step = (dt) => {
+      const C = WX[S.wx];
+      t += dt;
+      for (let i = 0; i < G * G; i++) { const v = fog[i] + C.fog * nz[i] * dt; fog[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
+      if (C.rain > 0 && Math.random() < C.rain * dt * 9) {
+        const ang = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * M.r * 0.95;
+        drops.push({ x: M.x + Math.cos(ang) * rr, y: M.y + Math.sin(ang) * rr, s: 2 + Math.random() * (2 + 3 * C.rain) });
+        if (drops.length > 260) drops.shift();
+      }
+      if (S.wx === 'sun') for (let k = drops.length - 1; k >= 0; k--) if (Math.random() < dt * 0.5) drops.splice(k, 1);
+      w += (C.abs - C.evap * w) * dt; if (w < 0) w = 0;
+      const pa = a;
+      if (!S.on) { a = A_REST; av = 0; mode = 'rest'; }
+      else if (mode === 'rest') { if (ratio() > 1) { mode = 'down'; av = 0; } }
+      else if (mode === 'down') {
+        av += 6.5 * dt; a += av * dt;
+        if (a >= A_DOWN) { a = A_DOWN; av = 0; mode = 'squeeze'; squeeze = 0; wipes++; }
+      } else if (mode === 'squeeze') {
+        squeeze += dt; const k = Math.min(1, dt * 3.2); w -= (w - 0.04) * k;
+        if (Math.random() < 0.6) drips.push({ x: P.x - LS * Math.cos(A_DOWN) + (Math.random() - 0.5) * 50, y: P.y + LS * Math.sin(A_DOWN) + 28, v: 0 });
+        if (ratio() < 1 && squeeze > 0.7) { mode = 'up'; av = 0; }
+      } else if (mode === 'up') {
+        av -= 5.5 * dt; a += av * dt;
+        if (a <= A_REST) { a = A_REST; av = 0; mode = 'rest'; wipes++; }
+      }
+      const phi = phiOf(a);
+      if (prevPhi !== null && phi !== prevPhi) clearSweep(prevPhi, phi);
+      prevPhi = phi;
+      for (let k = drips.length - 1; k >= 0; k--) { const d = drips[k]; d.v += 900 * dt; d.y += d.v * dt; if (d.y > H) drips.splice(k, 1); }
+    };
+    const rainP = () => {
+      const C = WX[S.wx]; const n = Math.floor(C.rain * 160);
+      while (rain.length < n) rain.push({ x: Math.random() * W, y: Math.random() * H, l: 12 + Math.random() * 18 });
+      if (rain.length > n) rain.length = n;
+    };
+    const cub = (x, y, w2, h2, d, cf, ct, cs) => {
+      ctx.fillStyle = ct; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + d, y - d * 0.6); ctx.lineTo(x + w2 + d, y - d * 0.6); ctx.lineTo(x + w2, y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = cs; ctx.beginPath(); ctx.moveTo(x + w2, y); ctx.lineTo(x + w2 + d, y - d * 0.6); ctx.lineTo(x + w2 + d, y + h2 - d * 0.6); ctx.lineTo(x + w2, y + h2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = cf; ctx.fillRect(x, y, w2, h2);
+    };
+    const mix = (c1, c2, k) => { const p = (c) => [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16)); const A = p(c1), B = p(c2); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; };
+    const draw = () => {
+      const C = WX[S.wx];
+      const g = ctx.createLinearGradient(0, 0, 0, 360); g.addColorStop(0, C.sky[0]); g.addColorStop(1, C.sky[1]);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (C.sunA > 0) { const sg = ctx.createRadialGradient(170, 110, 0, 170, 110, 120); sg.addColorStop(0, 'rgba(255,244,214,' + C.sunA + ')'); sg.addColorStop(1, 'rgba(255,244,214,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, 400, 300); ctx.fillStyle = 'rgba(255,250,235,' + C.sunA + ')'; ctx.beginPath(); ctx.arc(170, 110, 30, 0, 7); ctx.fill(); }
+      ctx.fillStyle = 'rgba(40,46,58,.55)';
+      [[0, 250, 90, 110], [95, 220, 70, 140], [170, 270, 110, 90], [780, 230, 80, 130], [865, 200, 135, 160]].forEach(([x, y, w2, h2]) => ctx.fillRect(x, y, w2, h2));
+      ctx.fillStyle = C.ground; ctx.fillRect(0, 360, W, H - 360);
+      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.moveTo(0, 430); ctx.lineTo(W, 430); ctx.lineTo(W, 520); ctx.lineTo(0, 520); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let x = (t * 40) % 80 - 80; x < W; x += 80) ctx.fillRect(x, 474, 40, 4);
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.moveTo(250, 430); ctx.lineTo(390, 430); ctx.lineTo(330, 360); ctx.lineTo(290, 360); ctx.fill();
+      if (C.rain > 0) { ctx.fillStyle = 'rgba(210,225,240,.10)'; ctx.fillRect(0, 520, W, 105); }
+      const pg = ctx.createLinearGradient(M.x - 9, 0, M.x + 9, 0); pg.addColorStop(0, '#6B7280'); pg.addColorStop(0.45, '#D7DCE2'); pg.addColorStop(1, '#4B5160');
+      ctx.fillStyle = pg; ctx.fillRect(M.x - 8, M.y, 16, H - M.y - 20);
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(M.x + 30, H - 20, 70, 10, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#2A2F3A'; ctx.beginPath(); ctx.ellipse(M.x + 12, M.y + 8, M.r + 12, M.r * 0.97 + 12, 0, 0, 7); ctx.fill();
+      const rim = ctx.createLinearGradient(M.x - M.r, M.y - M.r, M.x + M.r, M.y + M.r); rim.addColorStop(0, '#FF8A3D'); rim.addColorStop(1, '#C2410C');
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.ellipse(M.x, M.y, M.r + 14, M.r * 0.97 + 14, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(M.x, M.y, M.r, M.r * 0.97, 0, 0, 7); ctx.clip();
+      const rg = ctx.createLinearGradient(0, M.y - M.r, 0, M.y + M.r); rg.addColorStop(0, C.sky[1]); rg.addColorStop(0.45, C.sky[0]); rg.addColorStop(0.5, C.ground); rg.addColorStop(1, '#22262c');
+      ctx.fillStyle = rg; ctx.fillRect(M.x - M.r, M.y - M.r, 2 * M.r, 2 * M.r);
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(M.x, M.y + 40, M.r * 1.1, 46, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.5)'; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.ellipse(M.x + k * 40, M.y + 40 + Math.abs(k) * -3, 10, 2, 0, 0, 7); ctx.fill(); }
+      const cp = ((t * 0.16) % 1.6) - 0.3, cx = M.x - M.r + cp * 2 * M.r, cs = 0.6 + 0.6 * Math.sin(Math.max(0, Math.min(1, cp)) * Math.PI);
+      if (cp > -0.2 && cp < 1.2) { ctx.save(); ctx.translate(cx, M.y + 34); ctx.scale(cs, cs); ctx.fillStyle = '#D9342B'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-34, -14, 68, 22, 6) : ctx.rect(-34, -14, 68, 22); ctx.fill(); ctx.fillStyle = '#7A1D17'; ctx.fillRect(-20, -24, 40, 12); ctx.fillStyle = '#FFF4C2'; ctx.fillRect(28, -8, 6, 5); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-20, 9, 6, 0, 7); ctx.arc(20, 9, 6, 0, 7); ctx.fill(); ctx.restore(); }
+      for (let i = 0; i < G * G; i++) { const v = fog[i]; img.data[i * 4] = 236; img.data[i * 4 + 1] = 240; img.data[i * 4 + 2] = 244; img.data[i * 4 + 3] = Math.round(Math.min(1, v * 1.15) * 245); }
+      fx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true; try { ctx.filter = 'blur(3px)'; } catch (_) {}
+      ctx.drawImage(fc, M.x - M.r, M.y - M.r, 2 * M.r, 2 * M.r);
+      try { ctx.filter = 'none'; } catch (_) {}
+      drops.forEach((d) => { ctx.fillStyle = 'rgba(200,215,230,.55)'; ctx.beginPath(); ctx.arc(d.x, d.y, d.s, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(d.x - d.s * 0.35, d.y - d.s * 0.35, d.s * 0.3, 0, 7); ctx.fill(); });
+      const hl = ctx.createRadialGradient(M.x - 55, M.y - 60, 4, M.x - 40, M.y - 40, M.r * 1.2); hl.addColorStop(0, 'rgba(255,255,255,.45)'); hl.addColorStop(0.35, 'rgba(255,255,255,.08)'); hl.addColorStop(1, 'rgba(0,0,0,.25)');
+      ctx.fillStyle = hl; ctx.fillRect(M.x - M.r, M.y - M.r, 2 * M.r, 2 * M.r);
+      ctx.restore();
+      const phi = phiOf(a);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(M.x, M.y, M.r + 16, M.r * 0.97 + 16, 0, 0, 7); ctx.rect(P.x - 14, P.y - 4, 28, 30); ctx.clip(); ctx.translate(P.x, P.y); ctx.rotate(phi);
+      ctx.strokeStyle = '#9AA3B2'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 312); ctx.stroke();
+      ctx.strokeStyle = '#111418'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 24); ctx.lineTo(0, 316); ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = '#C9CED8'; ctx.lineWidth = 2; ctx.beginPath();
+      const sx = P.x + 34 * Math.sin(-phi), sy = P.y + 34 * Math.cos(phi);
+      for (let k = 0; k <= 12; k++) { const u = k / 12, x = P.x + 26 + (sx - P.x - 26) * u + (k % 2 ? 6 : -6) * (k > 0 && k < 12), y = P.y - 60 + (sy - P.y + 60) * u; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+      cub(P.x - 34, P.y - 70, 68, 54, 14, '#3A4252', '#566074', '#2A303C');
+      ctx.fillStyle = '#566074'; ctx.fillRect(P.x - 4, P.y - 16, 8, 20);
+      const lx = P.x - LS * Math.cos(a), ly = P.y + LS * Math.sin(a), rx = P.x + LW * Math.cos(a), ry = P.y - LW * Math.sin(a);
+      const plY = P.y + LS * Math.sin(A_DOWN) + 30, plX = P.x - LS * Math.cos(A_DOWN);
+      ctx.strokeStyle = '#4B5262'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(P.x - 30, P.y - 20); ctx.lineTo(plX - 10, P.y - 20); ctx.lineTo(plX - 10, plY); ctx.stroke();
+      cub(plX - 46, plY, 78, 9, 10, '#7C8596', '#A3ABB9', '#5B6373');
+      ctx.strokeStyle = '#B6BDC9'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+      ctx.fillStyle = '#E2E6EC'; ctx.beginPath(); ctx.arc(P.x, P.y, 9, 0, 7); ctx.fill();
+      const sq = mode === 'squeeze' ? Math.max(0.72, 1 - squeeze * 0.6) : 1;
+      const wk = Math.min(1, w / 0.6);
+      const bw = 70, bh = 50 * sq;
+      cub(lx - bw / 2, ly - bh + 4, bw, bh, 12, mix('#F4D35E', '#8A7A2E', wk), mix('#FFE38A', '#A8963E', wk), mix('#C9A93A', '#6B5E22', wk));
+      ctx.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.arc(lx - bw / 2 + 8 + (k * 37) % (bw - 12), ly - bh + 10 + (k * 23) % Math.max(8, bh - 14), 2, 0, 7); ctx.fill(); }
+      const bg2 = ctx.createRadialGradient(rx - 8, ry - 8, 2, rx, ry, 26); bg2.addColorStop(0, '#E5E7EB'); bg2.addColorStop(1, '#3F4652');
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(rx, ry, 24, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(140,190,255,.8)'; drips.forEach((d) => { ctx.beginPath(); ctx.ellipse(d.x, d.y, 2.2, 4.5, 0, 0, 7); ctx.fill(); });
+      if (C.haze > 0) { ctx.fillStyle = 'rgba(225,230,236,' + C.haze * 0.55 + ')'; ctx.fillRect(0, 0, W, H); }
+      if (C.rain > 0) { ctx.strokeStyle = 'rgba(220,230,245,.55)'; ctx.lineWidth = 1.4; ctx.beginPath(); rain.forEach((r) => { ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 4, r.y + r.l); }); ctx.stroke(); }
+    };
+    const moveRain = (dt) => rain.forEach((r) => { r.y += 900 * dt; r.x -= 200 * dt; if (r.y > H) { r.y = -20; r.x = Math.random() * (W + 200); } });
+    const hud = () => {
+      const el = this._hudEl; if (!el) return;
+      let s = 0, n = 0;
+      for (let j = 16; j < 56; j++) for (let i = 10; i < 54; i++) { s += fog[j * G + i]; n++; }
+      const clar = Math.max(0, 1 - s / n - drops.length / 500);
+      const isEn = this._isEn, L = (zh, en) => (isEn ? en : zh);
+      const set = (k, v) => { const e = el.querySelector('[data-k="' + k + '"]'); if (e && e.textContent !== v) e.textContent = v; };
+      set('clar', Math.round(clar * 100) + '%');
+      set('water', Math.round(Math.min(ratio(), 9.99) * 100) + '%');
+      set('wipes', String(wipes));
+      set('see', clar > 0.55 ? L('看得到', 'Yes') : L('看不清楚', 'No'));
+      const st = !S.on ? L('裝置關閉：鏡子會一直霧下去。', 'Device off: the mirror just keeps fogging up.')
+        : mode === 'down' ? L('海綿吸飽水變重，往下掉 → 雨刷刷過去（第 1 次）', 'Sponge full and heavy, dropping → the wiper sweeps across (wipe 1)')
+        : mode === 'squeeze' ? L('撞到抵板，把海綿裡的水擠乾', 'Hits the stop plate; the water is squeezed out')
+        : mode === 'up' ? L('海綿變輕，重物把桿子拉回來 → 雨刷刷回去（第 2 次）', 'Sponge light again; the weight pulls the rod back → the wiper sweeps back (wipe 2)')
+        : S.wx === 'sun' ? L('晴天：海綿不吸水，裝置不動；鏡子本來就清楚。', 'Sunny: the sponge stays dry and nothing moves; the mirror is already clear.')
+        : L('海綿正在吸水……', 'The sponge is soaking up water…');
+      const se = el.querySelector('[data-k="status"]'); if (se && se.textContent !== st) se.textContent = st;
+      const bar = el.querySelector('[data-k="bar"]'); if (bar) bar.style.width = Math.min(100, ratio() * 100) + '%';
+    };
+    let raf = 0, last = 0, vis = true;
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { vis = es[0].isIntersecting; }) : null;
+    if (io) io.observe(cv);
+    const resize = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.width * dpr * H / W); ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); };
+    resize(); window.addEventListener('resize', resize);
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loop = (ts) => {
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016); last = ts;
+      if (!vis) return;
+      const sd = dt * S.speed;
+      const nSub = Math.ceil(sd / 0.02);
+      for (let k = 0; k < nSub; k++) step(sd / nSub);
+      rainP(); moveRain(dt);
+      ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      draw();
+      if (ts - lastHud > 150) { lastHud = ts; hud(); }
+    };
+    if (reduce) { for (let k = 0; k < 400; k++) step(0.05); rainP(); draw(); hud(); }
+    else raf = requestAnimationFrame(loop);
+    S.stop = () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); if (io) io.disconnect(); };
+  }
+}
+</script>
+</body>
+</html>

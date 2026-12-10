@@ -182,6 +182,16 @@ html.pg-leave::after{opacity:1;animation:none}
 <p style="margin: 0; font-size: 13px; color: #7C84B3">{{t.simNote}}</p>
 </section>
 
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #3fd4e8">{{t.progK}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.progH}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 720px">{{t.progP}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<sc-for list="{{scores}}" as="sc" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #0A0F20; border: 1px solid #1d2a42"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: #8F96C4">{{sc.k}}</span><span class="mono" style="font-size: 34px; font-weight: 700; color: {{sc.c}}">{{sc.v}}</span><span style="font-size: 13.5px; color: #A3A9CF">{{sc.d}}</span></div></sc-for>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px">
+<sc-for list="{{finds}}" as="fd" hint-placeholder-count="5"><li style="display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-radius: 12px; background: #0A0F20; border: 1px solid #1d2a42; border-left: 3px solid {{fd.c}}"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{fd.c}}">{{fd.tag}}</span><span style="font-size: 17px; font-weight: 700">{{fd.k}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #A3A9CF">{{fd.v}}</span></li></sc-for>
+</ul>
+</section>
+
 <section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: #3fd4e8">{{t.logK}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.logH}}</h2></div>
 <ol style="list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid rgba(63,212,232,.35); display: flex; flex-direction: column; gap: 16px">
@@ -239,6 +249,9 @@ class Component extends DCLogic {
         robotP: L('Int-Ball2 是 JAXA 放在國際太空站希望號實驗艙裡的球形自由飛行機器人。它沒有手腳，在微重力中靠風扇推進移動，用相機看世界。比賽時，我們寫的程式就是它的大腦：讀取位置與姿態、決定下一步往哪飛、對準目標。', 'Int-Ball2 is JAXA’s spherical free-flying robot inside the Kibo module of the ISS. It has no arms or legs; it moves in microgravity using fans and sees the world through its camera. In the challenge, our code is its brain: reading its position and attitude, deciding where to fly next, and lining up with targets.'),
         ruleK: L('MISSION RULES // 任務規則', 'MISSION RULES'),
         ruleH: L('三個決定成績的關鍵', 'Three things that decide the score'),
+        progK: L('PROGRESS // 12.10 研發進度', 'PROGRESS // 10 DEC'),
+        progH: L('從 C++ 失敗，到 Very Hard 穩定 92～95 分', 'From a failed C++ build to a steady 92–95 on Very Hard'),
+        progP: L('分數來自模擬環境的測試；我們把每一次實驗都寫進研究紀錄。', 'Scores are from tests in the simulator; every experiment goes into our research log.'),
         logK: L('MISSION LOG // 我們的紀錄', 'MISSION LOG'),
         logH: L('從準備到比賽', 'From preparation to competition'),
         intro: L('在國際太空站「希望號」（Kibo）實驗艙的模擬環境中，為自由飛行機器人撰寫程式、完成指定任務的程式設計挑戰；台灣由國家太空中心（TASA）辦理國內選拔，優勝隊伍代表參加國際賽。', 'A programming challenge set in a simulation of the Kibo module on the International Space Station: teams code a free-flying robot to complete missions. In Taiwan, the national round is run by the Taiwan Space Agency (TASA), and the winners go on to the international final.'),
@@ -268,11 +281,23 @@ class Component extends DCLogic {
         { code: 'YEAR', k: L('年份', 'Year'), v: '2026' },
         { code: 'STATUS', k: L('狀態', 'Status'), v: L('準備中', 'Preparing') }
       ],
+      scores: [
+        { k: 'EASY', v: '112', d: L('Python 版最高分', 'Best score, Python version'), c: '#7EE6D6' },
+        { k: 'VERY HARD', v: '92–95', d: L('穩定分數區間', 'Steady score range'), c: '#3fd4e8' },
+        { k: L('實驗', 'EXPERIMENTS'), v: '13', d: L('研究紀錄裡的實驗次數', 'Experiments in the research log'), c: '#FFD38A' }
+      ],
+      finds: [
+        { c: '#3fd4e8', tag: L('計分', 'SCORING'), k: L('找出計分公式', 'Worked out the scoring formula'), v: L('每一點的配分：Lv3 = 10、Lv2 = 8、Lv1 = 5。知道每一級差多少分，才能決定值不值得多花時間對準。', 'Points per grade: Lv3 = 10, Lv2 = 8, Lv1 = 5. Knowing the gap between grades tells us whether extra time spent aiming is worth it.') },
+        { c: '#9DB4FF', tag: L('時間', 'TIME'), k: L('找出時間模型', 'Worked out the time model'), v: L('機器人是邊飛邊轉，所以一段移動花的時間，取「飛行」和「旋轉」兩者中較慢的那個。', 'The robot flies and turns at the same time, so each move takes whichever is slower: the flight or the turn.') },
+        { c: '#7EE6D6', tag: L('路線', 'ROUTING'), k: L('會自己挑點的路線程式', 'A route program that picks its own points'), v: L('程式自己決定要去哪些點，而且每到一點就重新規劃剩下的路線。', 'The program chooses which points to visit, and replans the rest of the route at every stop.') },
+        { c: '#C9A8FF', tag: L('實驗', 'EXPERIMENTS'), k: L('提出兩個假設，又推翻了它們', 'Two hypotheses, both disproved'), v: L('我們提出兩個假設，再用實驗測試，結果兩個都被推翻。研究紀錄目前寫了 13 次實驗。', 'We proposed two hypotheses and tested them; both were disproved. The research log now holds 13 experiments.') },
+        { c: '#FFB38A', tag: L('語言', 'LANGUAGE'), k: L('從 C++ 改成 Python', 'From C++ to Python'), v: L('C++ 版沒有成功，改寫成 Python 版之後，分數才穩定下來。', 'The C++ version didn’t work; scores only became steady after rewriting it in Python.') }
+      ],
       sections: [
         { n: '01', h: L('比賽任務', 'The challenge'), p: L('[這次比賽要機器人完成什麼任務？規則和得分方式是什麼？]', '[What does the robot have to do? What are the rules and scoring?]') },
-        { n: '02', h: L('我們的機器人', 'Our robot'), p: L('[機器人的結構、感測器、程式邏輯與設計巧思。]', '[Structure, sensors, code logic and design ideas.]') },
+        { n: '02', h: L('我們的機器人', 'Our robot'), p: L('程式用 Python 寫成：會自己挑要去的點，每到一點就重新規劃路線；規劃時用我們找出的時間模型（邊飛邊轉，取較慢的那個）估算每段移動要花多久。', 'Written in Python: it picks the points to visit and replans at every stop, estimating each move with the time model we found (it flies and turns at once, so the slower of the two counts).') },
         { n: '03', h: L('團隊分工', 'Who did what'), p: L('[每個人負責的部分。]', '[What each member worked on.]') },
-        { n: '04', h: L('過程與困難', 'Process & challenges'), p: L('[準備過程中遇到的問題，以及怎麼解決。]', '[Problems you ran into and how you solved them.]') },
+        { n: '04', h: L('過程與困難', 'Process & challenges'), p: L('一開始的 C++ 版沒有成功，改用 Python 重寫。過程中我們提出兩個假設，又用實驗把它們推翻，到 12/10 研究紀錄累積了 13 次實驗。', 'The first C++ version failed, so we rewrote it in Python. Along the way we proposed two hypotheses and disproved both by experiment; by 10 Dec the research log held 13 experiments.') },
         { n: '05', h: L('成果與收穫', 'Results & takeaways'), p: L('[比賽結果，以及學到什麼。]', '[The result, and what you learned.]') }
       ]
     };
