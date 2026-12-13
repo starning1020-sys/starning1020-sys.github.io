@@ -1235,17 +1235,16 @@ class Component extends DCLogic {
 
     const T = {
       duo: ['STARNING', 'STARNING'], trio: ['三人（Yuyun Tsao、Bingyang Chen 與其他隊友）', 'Team of 3 (Yuyun Tsao, Bingyang Chen and a teammate)'], solo: ['Yuyun Tsao', 'Yuyun Tsao'], none: ['—', '—'],
-      prep: ['準備中', 'Preparing'], dnf: ['已參賽・回程斷線，未完賽', 'Competed · wire broke on the return, did not finish'], tbc: ['狀態待確認', 'Status TBC'], wait: ['已完成，待公布', 'Submitted, awaiting results'],
+      prep: ['準備中', 'Preparing'], k0130: ['準備中・全國初賽 2027/01/30', 'Preparing · national preliminary 30 Jan 2027'], dnf: ['已完賽', 'Completed'], tbc: ['狀態待確認', 'Status TBC'], wait: ['已完成，待公布', 'Submitted, awaiting results'],
       eval: ['評估中', 'Considering'], e0210: ['評估中・2027/02/10', 'Considering · 10 Feb 2027'], e0221: ['評估中・2027/02/21', 'Considering · 21 Feb 2027'], e0401: ['評估中・2027/04/01', 'Considering · 1 Apr 2027'], both: ['Yuyun Tsao、Bingyang Chen', 'Yuyun Tsao & Bingyang Chen'], fail1: ['未過一審', 'Did not pass first round'], notSel: ['未入選', 'Not selected'], merit500: ['🏆 佳作（全國 500+ 組）', '🏆 Honourable Mention (500+ teams)'], r1out: ['第一輪止步', 'Out in round 1'], yyLin: ['STARNING', 'STARNING'], sitcon: ['準備中・2027/03/13 中央研究院', 'Preparing · 13 Mar 2027, Academia Sinica'], final1120: ['入選決賽・11/20 台南南科大', 'Finalist · final 20 Nov, Tainan'], natWin: ['🏆 全國優勝', '🏆 National Winner'], pass1: ['一審通過，決賽準備中', 'Passed first round, preparing for finals']
     };
     const R = (n, g, zhName, enName, zhCat, enCat, team, note, hi) => ({ n, g, name: [zhName, enName], cat: [zhCat, enCat], team: T[team], note: T[note], hi: !!hi });
     const allRows = {
       g1: [
         R(22, 'live', 'SITCON 2027 學生計算機年會・Demo 展', 'SITCON 2027 (Students’ Information Technology Conference) · Demo Exhibition', '資訊／科技展示', 'IT / Tech demo', 'yyLin', 'sitcon'),
-        R(9, 'live', '校內科展', 'School Science Fair', '科學研究', 'Scientific Research', 'solo', 'prep'),
         R(11, 'live', '全球華文學生文學獎', 'Global Chinese Student Literary Awards', '文學創作', 'Creative Writing', 'solo', 'prep'),
         R(21, 'done', 'AERC 亞洲機器人運動競技大賽', 'AERC Asia Robot Sports Competition', '機器人', 'Robotics', 'duo', 'dnf'),
-        R(13, 'live', 'TASA Kibo 機器人程式設計挑戰賽（國際預賽）', 'TASA Kibo Robot Programming Challenge (International Preliminary)', '機器人／程式', 'Robotics / Coding', 'trio', 'prep'),
+        R(13, 'live', 'TASA Kibo 機器人程式設計挑戰賽（國際預賽）', 'TASA Kibo Robot Programming Challenge (International Preliminary)', '機器人／程式', 'Robotics / Coding', 'trio', 'k0130'),
         R(23, 'live', '2027 旺宏科學獎', '2027 Macronix Science Award', '科學研究', 'Scientific Research', 'duo', 'prep'),
         R(18, 'live', '2028 國際科展', '2028 International Science Fair', '科學研究', 'Scientific Research', 'solo', 'prep'),
         R(14, 'live', 'MEC 創業競賽', 'MEC Entrepreneurship Competition', '創業', 'Entrepreneurship', 'trio', 'prep'),
@@ -1336,9 +1335,11 @@ class Component extends DCLogic {
         tlEv('11.07', 'TIRT 機器人 T1 賽車競技賽・第一次參賽', 'TIRT robotics: T1 Racing, our first robot race'),
         tlEv('11.13', '🏆 淨零綠生活〈菱光倚影〉全國優勝', '🏆 Caltrop Light & Shade wins a national award'),
         tlEv('11.20', '🏆 超夢大賞〈流〉決賽・佳作（500+ 組參賽）', '🏆 Flow wins an Honourable Mention at the Super Dream Award (500+ teams)', tlGold),
-        tlEv('12.01', '兩人都通過 AREE 學術倫理認證', 'Both passed the AREE academic ethics certification')
+        tlEv('12.01', '兩人都通過 AREE 學術倫理認證', 'Both passed the AREE academic ethics certification'),
+        tlEv('12.12', 'AERC 亞洲機器人運動競技大賽・C03 遙控障礙挑戰', 'AERC Asia Robot Sports Competition: C03 remote obstacle challenge')
       ] },
       { year: '2027', grade: '', now: false, events: [
+        tlEv('01.30', 'Kibo-RPC 全國初賽', 'Kibo-RPC national preliminary round', tlGold),
         tlEv('03.13', 'SITCON 2027 Demo 展・中央研究院', 'SITCON 2027 demo exhibition, Academia Sinica', tlGold),
         tlEv('2027', '旺宏科學獎：腦波研究', 'Macronix Science Award: brainwave research', tlGold)
       ], emptyK: L('下一章，待續', 'Next chapter — coming soon'), emptyV: L('新的比賽與作品會陸續加進來。', 'New competitions and work will appear here.') },
@@ -1431,7 +1432,7 @@ class Component extends DCLogic {
 
       // ---------- 資料：比賽（含別名）、時間軸、成員 ----------
       const compAlias = {
-        22: ['sitcon', '學生計算機年會', '計算機年會', 'demo展', '中研院', '中央研究院'], 9: ['校內科展', '校科展'], 11: ['全球華文', '華文學生文學獎', '華文文學獎'],
+        22: ['sitcon', '學生計算機年會', '計算機年會', 'demo展', '中研院', '中央研究院'], 11: ['全球華文', '華文學生文學獎', '華文文學獎'],
         21: ['aerc', 'arec', '亞洲機器人', '運動競技', '崑山', '避障賽'], 13: ['kibo', 'tasa', '希望號', 'astrobee', '太空站'], 23: ['旺宏', 'macronix'],
         18: ['國際科展', 'isef'], 14: ['mec', '創業競賽'], 12: ['楊牧'], 1: ['鳥取', '漫畫比賽', 'tottori', 'manga'], 16: ['荊山', 'jingshan', '新創獎'],
         17: ['ai專題', '全國ai'], 24: ['harvard', 'crimson', '哈佛', 'essay competition'], 25: ['conrad', '康萊德'], 26: ['再生元', 'regeneron'], 27: ['藍海'], 28: ['tisdc', '國際學生創意設計'], 29: ['托福', 'toefl'], 19: ['環境關懷', '友善設計'], 3: ['淨零', '綠生活', '街道家具'], 8: ['超夢', 'superdream', '數位創意構想', '南臺', '南科大'],
