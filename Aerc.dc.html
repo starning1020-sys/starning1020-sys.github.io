@@ -52,8 +52,9 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 body{margin:0;background:#060818}
 a{color:#EEF0FF}a:hover{color:#C9CEF0}
 
@@ -94,7 +95,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px; color: {{accent}}">{{t.tag}}</span>
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #EEF0FF"></span>STARNING</span>
-<span style="padding: 6px 12px; border: 1px solid #FFD38A; border-radius: 999px; font-size: 14px; color: #FFD38A">{{t.status}}</span>
+<span style="padding: 6px 12px; border: 1px solid #7EE6D6; border-radius: 999px; font-size: 14px; color: #7EE6D6">{{t.status}}</span>
 </div>
 <h1 style="margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700">{{t.title}}</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.7; color: #C9CEF0; max-width: 820px">{{t.intro}}</p>
@@ -106,19 +107,32 @@ html.pg-leave::after{opacity:1;animation:none}
 </section>
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
-<div style="aspect-ratio: 16 / 9; border: 1.5px dashed #2F366A; border-radius: 6px; background: #0A0D24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center">
-<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{{accent}}" stroke-width="1.5"><rect x="12" y="18" width="32" height="24" rx="6"></rect><circle cx="22" cy="30" r="3"></circle><circle cx="34" cy="30" r="3"></circle><line x1="28" y1="18" x2="28" y2="10"></line><circle cx="28" cy="8" r="2"></circle><line x1="12" y1="30" x2="6" y2="30"></line><line x1="44" y1="30" x2="50" y2="30"></line></svg>
-<span style="font-size: 16px; color: #A3A9CF">{{t.photoTodo}}</span>
-</div>
+<figure style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; align-items: center">
+<img src="./48c0ec818b4f49c39b174f8b139b157b.jpg" alt="{{t.photoAlt}}" width="1200" height="1600" loading="lazy" style="display: block; width: 100%; max-width: 460px; height: auto; border-radius: 14px; border: 1px solid #262C55; justify-self: center">
+<figcaption style="display: flex; flex-direction: column; gap: 16px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">{{t.specK}}</span>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{specs}}" as="sp" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: #0A0F20; border: 1px solid #1d2a42"><dt style="font-size: 12.5px; color: #8F96C4">{{sp.k}}</dt><dd style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">{{sp.v}}</dd></div></sc-for>
+</dl>
+<span style="font-size: 13px; color: #8F96C4">{{t.photoCap}}</span>
+</figcaption>
+</figure>
 </div>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 64px">
-<sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 64px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; letter-spacing: 0.2em; color: {{accent}}">{{s.n}}</span><h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{s.h}}</h2></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; grid-column: span 2; min-width: 0; color: #C9CEF0">{{s.p}}</p>
-</div>
-</sc-for>
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.22em; color: {{accent}}">{{t.logK}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.logH}}</h2></div>
+<ol style="list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid #2A3166; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="7"><li style="position: relative; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-radius: 12px; background: #0A0F20; border: 1px solid #1d2a42">
+<span aria-hidden="true" style="position: absolute; left: -29px; top: 28px; width: 13px; height: 13px; border-radius: 50%; background: #060818; border: 2px solid {{st.c}}"></span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px"><span class="mono" style="font-size: 13px; color: {{st.c}}">{{st.n}}</span><span style="font-size: 20px; font-weight: 700">{{st.h}}</span><span class="mono" style="font-size: 13px; color: #8F96C4">{{st.d}}</span></span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{st.items}}" as="it" hint-placeholder-count="3"><li style="font-size: 15.5px; line-height: 1.75; color: #C9CEF0">{{it.x}}</li></sc-for></ul>
+</li></sc-for>
+</ol>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border-radius: 14px; background: radial-gradient(ellipse at 0% 0%, rgba(255,157,175,.10), transparent 60%), #0B0F22; border: 1px solid #3A2A44"><span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #FF9DAF">{{t.resK}}</span><span style="font-size: 22px; font-weight: 700; line-height: 1.5">{{t.resH}}</span><span style="font-size: 15.5px; line-height: 1.8; color: #C9CEF0">{{t.resP}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border-radius: 14px; background: #0B0F22; border: 1px solid #262C55"><span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #7EE6D6">{{t.lessK}}</span><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{lessons}}" as="ls" hint-placeholder-count="5"><li style="font-size: 15.5px; line-height: 1.75; color: #C9CEF0">{{ls.x}}</li></sc-for></ul></div>
 </section>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
@@ -143,6 +157,7 @@ class Component extends DCLogic {
     const tbase = 'font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; min-height: 44px; min-width: 52px; border-radius: 999px; border: none; cursor: pointer;';
     const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
+    const X = (arr) => arr.map((x) => ({ x }));
     return {
       accent, nextHref: 'Ling.dc.html',
       toZh: () => this.setState({ lang: 'zh' }),
@@ -152,26 +167,75 @@ class Component extends DCLogic {
       t: {
         back: L('← 回到所有作品', '← All works'),
         tag: L('機器人競賽', 'Robotics competition'),
-        status: L('準備中', 'Preparing'),
+        status: L('已參賽・2026.12.12', 'Competed · 12 Dec 2026'),
         title: L('AERC 亞洲機器人運動競技大賽', 'AERC Asia Robot Sports Competition'),
-        intro: L('[用一兩句話介紹 AERC：比賽項目、任務與組別。]', '[Introduce AERC in a sentence or two: events, tasks and division.]'),
-        photoTodo: L('機器人照片／比賽現場照片（待補）', 'Robot / competition photos (coming soon)'),
+        intro: L('參加 C03 機器人遙控障礙挑戰（D 組）：用 PS2 手把遙控自己做的 Arduino 車，去程、回程都要穿過障礙越野區。我們把舊車整台重做成 3D 列印的四輪驅動車。', 'We entered C03, the remote-controlled obstacle challenge (Division D): drive our own Arduino car with a PS2 controller through an off-road obstacle zone, there and back. We rebuilt our old car from scratch as a 3D-printed four-wheel-drive car.'),
+        photoAlt: L('AERC 參賽車：紅色主控板、藍色電池和四個輪子，線路接好，後方筆電開著 Arduino 程式', 'Our AERC car: red control board, blue batteries and four wheels, all wired up, with the Arduino code open on a laptop behind'),
+        photoCap: L('12/5 晚上，接線和寫程式中的參賽車。', 'The car on the evening of 5 Dec, mid-wiring and coding.'),
+        specK: L('THE CAR // 參賽車', 'THE CAR'),
+        logK: L('BUILD LOG // 製作紀錄', 'BUILD LOG'),
+        logH: L('從選項目到上場', 'From picking an event to race day'),
+        resK: L('RESULT // 比賽結果', 'RESULT'),
+        resH: L('一路順利，回程時斷線停下', 'Running smoothly, until a wire snapped on the way back'),
+        resP: L('比賽時原本很順利，但回程時，線在路中間斷掉，車子直接斷電，沒能跑完全程。', 'The run was going well, but on the way back a wire broke mid-course, the car lost power and we couldn’t finish.'),
+        lessK: L('LESSONS // 學到的事', 'LESSONS'),
         nextK: L('下一件作品', 'Next work'),
         nextV: L('〈菱光倚影〉', 'Caltrop Light & Shade')
       },
       meta: [
         { k: L('團隊', 'Team'), v: L('STARNING｜Yuyun Tsao、Bingyang Chen', 'STARNING · Yuyun Tsao, Bingyang Chen') },
-        { k: L('類別', 'Category'), v: L('機器人', 'Robotics') },
-        { k: L('年份', 'Year'), v: '2026' },
-        { k: L('狀態', 'Status'), v: L('準備中', 'Preparing') }
+        { k: L('項目', 'Event'), v: L('C03 機器人遙控障礙挑戰・D 組', 'C03 remote obstacle challenge · Division D') },
+        { k: L('比賽日期', 'Date'), v: '2026.12.12' },
+        { k: L('結果', 'Result'), v: L('回程斷線，未完賽', 'Wire broke on the return; did not finish') }
       ],
-      sections: [
-        { n: '01', h: L('比賽任務', 'The challenge'), p: L('[這次比賽要機器人完成什麼任務？規則和得分方式是什麼？]', '[What does the robot have to do? What are the rules and scoring?]') },
-        { n: '02', h: L('我們的機器人', 'Our robot'), p: L('[機器人的結構、感測器、程式邏輯與設計巧思。]', '[Structure, sensors, code logic and design ideas.]') },
-        { n: '03', h: L('團隊分工', 'Who did what'), p: L('[每個人負責的部分。]', '[What each member worked on.]') },
-        { n: '04', h: L('過程與困難', 'Process & challenges'), p: L('[準備過程中遇到的問題，以及怎麼解決。]', '[Problems you ran into and how you solved them.]') },
-        { n: '05', h: L('成果與收穫', 'Results & takeaways'), p: L('[比賽結果，以及學到什麼。]', '[The result, and what you learned.]') }
-      ]
+      specs: [
+        { k: L('尺寸', 'Size'), v: L('約 18 × 19 cm', 'About 18 × 19 cm') },
+        { k: L('驅動', 'Drive'), v: L('四輪驅動・4 顆 TT 馬達', '4WD · four TT motors') },
+        { k: L('底盤', 'Chassis'), v: L('3D 列印・6 mm 底板', '3D-printed · 6 mm base') },
+        { k: L('離地高度', 'Clearance'), v: L('中間 44 mm', '44 mm at the centre') },
+        { k: L('控制', 'Control'), v: L('Arduino＋PS2 手把', 'Arduino + PS2 controller') },
+        { k: L('操作', 'Driving'), v: L('R1 切快慢・方向鍵低速', 'R1 toggles speed · D-pad slow') }
+      ],
+      steps: [
+        { n: '01', c: '#9DB4FF', h: L('選項目、研究規則', 'Choosing an event, reading the rules'), d: '11/9', items: X([
+          L('從 C01 到 C09 裡選了 C03 機器人遙控障礙挑戰，因為原本的車就有 PS2 遙控，最適合直接參加。', 'Out of C01–C09 we chose C03, the remote obstacle challenge, because our old car already had PS2 control.'),
+          L('自製的 Arduino 車要報 D 組（不限廠牌）；規則沒有尺寸和重量限制。', 'A home-built Arduino car goes in Division D (any brand); there are no size or weight limits.'),
+          L('路線中間有一條障礙越野區，最高的積木 24 mm，去程、回程都一定要經過。', 'The course has an off-road zone with blocks up to 24 mm high, crossed both there and back.')
+        ]) },
+        { n: '02', c: '#C9A8FF', h: L('決定重做車子', 'Deciding to rebuild'), d: '11/9', items: X([
+          L('本來打算直接用舊車參賽，但檢查照片後發現結構不穩：杜邦線又多又鬆、控制板架得太高、循跡感測板突出在車頭、後輪是很小的萬向輪。', 'We planned to use the old car, but photos showed it was unstable: too many loose jumper wires, a control board mounted too high, a line sensor sticking out the front and a tiny caster at the back.'),
+          L('決定把萬向輪換成兩顆輪子，改成四輪驅動，用 3D 列印重做底盤。', 'We swapped the caster for two wheels, went to four-wheel drive and redesigned the chassis for 3D printing.')
+        ]) },
+        { n: '03', c: '#FFD38A', h: L('設計 3D 列印底盤', 'Designing the 3D-printed chassis'), d: '11/14 – 11/24', items: X([
+          L('底板 150 × 120 mm，整台車大約 18 × 19 公分。', 'A 150 × 120 mm base; the whole car is about 18 × 19 cm.'),
+          L('四顆 TT 馬達用定位擋牆、前端擋塊和束帶固定；預留中央穿線孔、電池綁帶孔和走線槽。', 'Four TT motors held by locating walls, front stops and cable ties, with a central wire hole, battery-strap slots and cable channels.'),
+          L('車子正中間離地 44 mm，讓高積木可以從中間通過；11/24 把底板從 4 mm 加厚到 6 mm，提高強度。', '44 mm of clearance at the centre so tall blocks pass underneath; on 24 Nov the base went from 4 mm to 6 mm for strength.')
+        ]) },
+        { n: '04', c: '#7EE6D6', h: L('組裝', 'Assembly'), d: '11/28 – 11/30', items: X([
+          L('印好、裝上四顆馬達；控制板平放、不架高，讓重心比較低。', 'Printed it and fitted the four motors; mounted the control board flat to keep the centre of gravity low.'),
+          L('確認車子大小適合場地；馬達接法是同一側的兩顆並聯，接到同一個馬達輸出。', 'Checked the car fits the course; the two motors on each side are wired in parallel to one motor output.')
+        ]) },
+        { n: '05', c: '#FFB38A', h: L('寫程式與除錯', 'Coding and debugging'), d: '12/5 – 12/9', items: X([
+          L('第一版用了另一個 PS2 函式庫，編譯時找不到函式庫；改用舊車的程式和函式庫，照舊車的腳位和手把設定重寫成 v2。', 'Version 1 used a different PS2 library that wouldn’t compile; we rewrote it as v2 from the old car’s code, library, pins and controller settings.'),
+          L('上傳成功但車子不動。寫測試程式檢查後發現：同一側的前後輪轉向相反、互相拉扯，因為後面的馬達反過來裝，紅白線卻接得一樣。並聯的馬達只能改接線，不能用程式改。', 'It uploaded but didn’t move. A test program showed the front and rear wheels on each side turning against each other: the rear motors were mounted reversed but wired the same way. With parallel motors, only rewiring can fix that, not code.'),
+          L('重新接線後車子完全不動：做了 v3、拿掉斷訊保護；板子上的燈會跟著搖桿變化但輪子不轉，判斷是電池電量太低，拿去充電。', 'After rewiring it stopped entirely. We made v3 without the signal-loss cutoff; the board’s lights followed the joystick but the wheels didn’t turn, so we decided the battery was too low and charged it.'),
+          L('12/9 看接線照片，發現接點銅線外露、有一條黑線懸空。整理出正確接法：ML 接左邊兩顆、MR 接右邊兩顆，每個接點都是「一條紅加一條白」。', 'On 9 Dec the wiring photos showed bare copper at the joints and a loose black wire. The correct layout: ML to the two left motors, MR to the two right, each joint one red and one white.')
+        ]) },
+        { n: '06', c: '#9DB4FF', h: L('賽前準備', 'Getting ready'), d: '12/11', items: X([
+          L('複習規則、障礙物和出局條件；確認車子條件足夠。', 'Reviewed the rules, obstacles and elimination conditions; confirmed the car was ready.'),
+          L('策略是穩比快重要，目標是不撞瓶、走完全程；操作方式是 R1 切換快慢，方向鍵固定低速。', 'Strategy: steady beats fast; aim to hit no bottles and finish. Controls: R1 toggles speed, the D-pad stays slow.')
+        ]) },
+        { n: '07', c: '#FF9DAF', h: L('比賽當天', 'Race day'), d: '12/12', items: X([
+          L('比賽時原本很順利，回程時線在路中間斷掉，直接斷電。', 'The run went smoothly until, on the way back, a wire broke mid-course and cut the power.')
+        ]) }
+      ],
+      lessons: X([
+        L('並聯的馬達，方向只能靠接線決定，程式改不了。', 'With motors in parallel, direction is set by the wiring; code can’t change it.'),
+        L('先用最簡單的測試程式把問題分開：硬體、接線、電源、手把一次只查一個。', 'Split problems with the simplest possible test program: hardware, wiring, power and controller, one at a time.'),
+        L('電量不足時燈還會亮，但馬達會轉不動，所以除錯前要先確認電池。', 'With a low battery the lights still come on but the motors won’t turn, so check the battery before debugging.'),
+        L('接點一定要包好：外露的銅線很容易短路。', 'Always insulate the joints: bare copper shorts easily.'),
+        L('時間要留給練習：這次大部分時間都花在硬體和接線上。', 'Leave time to practise: most of our time went into hardware and wiring.')
+      ])
     };
   }
 }
