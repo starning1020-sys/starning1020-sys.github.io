@@ -149,7 +149,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <section style="padding: 88px 0; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: #C9A8FF">{{t.k2}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.h2}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.p2}}</p></div>
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
-<sc-for list="{{opts}}" as="op" hint-placeholder-count="2"><li class="pg-card" style="gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{op.c}}">{{op.tag}}</span><span style="font-size: 18px; font-weight: 700">{{op.k}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{op.d}}</span><span style="font-size: 13.5px; line-height: 1.7; color: #FF9DAF">{{op.con}}</span></li></sc-for>
+<sc-for list="{{opts}}" as="op" hint-placeholder-count="3"><li class="pg-card" style="gap: 10px"><span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: {{op.c}}">{{op.tag}}</span><span style="font-size: 18px; font-weight: 700">{{op.k}}</span><span style="font-size: 14.5px; line-height: 1.75; color: #C9CEF0">{{op.d}}</span><span style="font-size: 13.5px; line-height: 1.7; color: #FF9DAF">{{op.con}}</span></li></sc-for>
 </ul>
 </section>
 
@@ -232,7 +232,8 @@ class Component extends DCLogic {
       ],
       opts: [
         { c: '#FFB38A', tag: L('想法 A', 'IDEA A'), k: L('彈簧加硬，讓凸面當卡榫', 'Stiffer spring, using the bulge as a catch'), d: L('問題是：水如果沒吸滿，雨刷可能卡在中間。把雨刷的彈簧加硬，剛好可以讓凸面鏡凸出來的地方當卡榫。', 'The worry: if the sponge doesn’t fill completely, the wiper could stop halfway. A stiffer spring would let the mirror’s bulge act as a catch.'), con: L('缺點：卡住之後，下去了還能刷上來嗎？還在想辦法改良。', 'Downside: once it’s caught, can it still wipe back up? Still working on it.') },
-        { c: '#7EE6D6', tag: L('想法 B', 'IDEA B'), k: L('像水上樂園的大水桶', 'Like a water-park tipping bucket'), d: L('水裝滿之後整桶倒下來，一次就有足夠的力量帶動雨刷，不會停在半路。', 'Fill it up and the whole bucket tips at once, with enough force to drive the wiper all the way, never stopping halfway.'), con: L('目前還沒畫出構想圖。', 'No sketch yet.') }
+        { c: '#7EE6D6', tag: L('想法 B', 'IDEA B'), k: L('像水上樂園的大水桶', 'Like a water-park tipping bucket'), d: L('水裝滿之後整桶倒下來，一次就有足夠的力量帶動雨刷，不會停在半路。', 'Fill it up and the whole bucket tips at once, with enough force to drive the wiper all the way, never stopping halfway.'), con: L('目前還沒畫出構想圖。', 'No sketch yet.') },
+        { c: '#FFD38A', tag: L('想法 C・12/10', 'IDEA C · 10 DEC'), k: L('在轉角鏡上面加裝太陽能', 'Add solar power on top of the mirror'), d: L('在鏡子上方裝一片太陽能板，讓裝置有自己的電力來源，剛好可以讓整個循環一直運作下去，不用人去維護。', 'A solar panel on top of the mirror gives the device its own power, so the whole cycle can keep running on its own, with no one needing to maintain it.'), con: L('要注意：裝置長期放在戶外，日曬雨淋之下的損壞率。', 'Watch out for: how often parts break after long periods outdoors in sun and rain.') }
       ],
       road: [
         RD(L('完成', 'DONE'), L('找到問題・畫出手稿', 'Problem found, sketched'), L('12/3 畫出情境和兩版機構。', 'On 3 Dec: the scenario and two mechanism versions.'), 'done'),
@@ -258,7 +259,7 @@ class Component extends DCLogic {
         simAlt: L('轉角凸面鏡的動態模擬：鏡子上方有海綿和重物組成的槓桿，海綿吸水變重後帶動雨刷刷過鏡面', 'Animated model: above a convex corner mirror, a sponge-and-weight lever drives a wiper across the mirror when the sponge fills with water'),
         hClar: L('鏡面清晰度', 'Mirror clarity'), hWater: L('海綿重量（100% 就會翻過去）', 'Sponge weight (tips at 100%)'), hWipes: L('已刷次數', 'Wipes'), hSee: L('看得到來車嗎？', 'Can you see the car?'),
         simNote: L('這是示意模擬：重量、吸水速度和起霧速度都是假設的數值，用來看機構在不同天氣下怎麼動，不是實測結果。', 'An illustrative simulation: the weights, absorption and fogging rates are assumed values to show how the mechanism behaves. They are not measurements.'),
-        k2: '04 · OPEN QUESTION', h2: L('還沒解決的問題', 'Still to solve'), p2: L('海綿的方法感覺可行，但如果水沒有吸滿，雨刷可能卡在中間。目前想到兩個方向。', 'The sponge idea seems to work, but if it doesn’t fill completely the wiper could stop halfway. Two directions so far.'),
+        k2: '04 · OPEN QUESTION', h2: L('還沒解決的問題', 'Still to solve'), p2: L('海綿的方法感覺可行，但如果水沒有吸滿，雨刷可能卡在中間。目前想到三個方向。', 'The sponge idea seems to work, but if it doesn’t fill completely the wiper could stop halfway. Three directions so far.'),
         k3: '05 · ROADMAP', h3: L('接下來', 'What’s next'),
         nextK: L('Bingyang 的另一個設計', 'Another design by Bingyang'),
         nextV: L('速乾傘・新設計', 'Quick-Dry Umbrella')
