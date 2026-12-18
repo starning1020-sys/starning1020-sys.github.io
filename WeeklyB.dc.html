@@ -187,6 +187,21 @@ class Component extends DCLogic {
     // 每週一筆：最新的放最上面。新增一週就在 raw 最前面加一筆。
     const raw = [
       {
+        n: 4, range: '2026.12.07 – 12.13', c: '#FFB38A',
+        title: L('音樂盒的燈為什麼只亮一下', 'Why the music box light only flashed once'),
+        tags: X([L('電子', 'Electronics'), L('除錯', 'Debugging'), L('AERC', 'AERC'), L('上台報告', 'Presenting')]),
+        learn: X([
+          L('音樂盒除錯：燈泡開機只閃一下就不亮，猜是保險絲燒斷，結果真的猜中；原因是有一個零件裝反', 'Debugging the music box: the bulb flashed once at power-on and then stayed dark. I guessed a blown fuse and was right; one part had been installed backwards'),
+          L('12/12 AERC 比賽前發現車子完全不亮，換了電池也沒用，最後發現是正負極接反，所以沒辦法導電', '12 Dec, before the AERC race: the car was completely dead and new batteries didn’t help; in the end the polarity was reversed, so no current could flow'),
+          L('查清楚從台南火車站到一所科技大學的公車路線，以後自己就知道怎麼去', 'Worked out the bus route from Tainan Station to a university of technology, so now I can get there on my own'),
+          L('12/9 帶國二學弟妹參觀學校：秩序要嚴肅一點才管得住，真的不行時，請班導出面最有效', '9 Dec, showed Grade 8 students around school: you have to be firm to keep order, and when that isn’t enough, asking their homeroom teacher to step in works best')
+        ]),
+        high: L('終於把音樂盒弄好了。\n12/12 AERC 差點拿到好成績，可惜線掉了，整台斷電。\n12/11 有一所科技大學的老師來學校演講 AI，最後要兩人一組現場報告，我拿到的稿子不太能用，只好臨機應變，沒想到講得挺順利的！', 'I finally got the music box working.\n12 Dec: we nearly got a good result at AERC, but a wire came loose and the whole car lost power.\n11 Dec: a professor from a university of technology gave a talk on AI and asked us to present in pairs on the spot. The notes I was handed weren’t much use, so I improvised, and it went surprisingly well!'),
+        hard: L('音樂盒一開始完全不知道為什麼燈泡只亮一下就不亮，重開電源也沒用。最後才發現是一個零件裝反，讓保險絲燒壞了。', 'At first I had no idea why the music box bulb lit once and then went dark, even after restarting the power. It turned out one part was installed backwards, which blew the fuse.'),
+        ref: L('這週學到的數學跟電子，一堆堆的公式多到快把人累死了。上課一直認真聽，也沒有睡覺，但就是很難把聽到的全部吸收，所以我需要找多一點時間多看看公式。', 'The maths and electronics this week came in piles of formulas, enough to wear anyone out. I listened carefully in class and didn’t doze off, but it’s still hard to take it all in, so I need to find more time to go over the formulas.'),
+        next: L('1. 英文單字要多看，看太少完全沒有幫助\n2. 好好休息一下，也跟家人溝通未來\n3. 把數學公式背熟、多算幾次：這單元比上一個單元簡單很多', '1. Look at English vocabulary more: too little doesn’t help at all\n2. Get some proper rest, and talk with my family about the future\n3. Memorise the maths formulas and practise a lot; this unit is much easier than the last one')
+      },
+      {
         n: 3, range: '2026.11.30 – 12.06', c: '#7EE6D6',
         title: L('一把乾不了的傘，變成一個新設計', 'An umbrella that never dries becomes a new design'),
         tags: X([L('產品設計', 'Product design'), L('發想', 'Ideation'), L('電子', 'Electronics'), L('數學', 'Maths')]),
@@ -200,7 +215,7 @@ class Component extends DCLogic {
         ]),
         high: L('電子老師教的方式跟大學很像，一直畫圖，但那些圖很難看懂，直接看了一堆問號。\n速乾傘的發想第一步完成，也有了自己的作品頁。', 'My electronics teacher teaches like a university course, drawing diagram after diagram, but they’re hard to follow; I just ended up with a head full of question marks.\nFinished step one of ideation for the quick-dry umbrella, and it has its own project page.'),
         hard: L('數學的一些公式和算式變得很複雜；程式設計也有點卡卡的，因為有很多之前基本上沒聽過的東西。', 'Some of the maths formulas and calculations have become really complicated; programming is a bit stuck too, because a lot of it is stuff I’d basically never heard of before.'),
-        ref: TBD,
+        ref: L('我覺得我需要多睡一點。常常不知道在東想西想什麼，所以常常睡不好，我要放下那些多餘的想法。', 'I think I need more sleep. I often lie awake thinking about all sorts of things without knowing why, so I don’t sleep well. I need to let go of the thoughts I don’t need.'),
         next: L('1. 數學要更加油一點，因為越來越亂，需要多加整理\n2. 電子老師畫的圖還需要多看看，才能知道在做什麼\n3. 把速乾傘的想法做出來：先測量一般折疊傘立著放要多久才乾，再畫結構草圖', '1. Put more effort into maths: it’s getting messier, so I need to organise it better\n2. Spend more time on my electronics teacher’s diagrams until I understand what they’re for\n3. Make the quick-dry umbrella real: first measure how long an ordinary folding umbrella takes to dry standing up, then sketch the structure'),
       },
       {
