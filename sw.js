@@ -3,7 +3,7 @@
  * 網頁（HTML）與未加雜湊的程式檔一律「網路優先」：有網路就拿最新版，離線才用快取。
  * 檔名是 32 碼雜湊的圖片永遠不會變內容，所以「快取優先」。
  */
-const VERSION = '2026-12-21';
+const VERSION = '2026-12-21b';
 const CACHE = 'starning-' + VERSION;
 const PRECACHE = [
   './',
