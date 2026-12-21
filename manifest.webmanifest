@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "STARNING 星凝",
+  "short_name": "STARNING",
+  "description": "Yuyun Tsao 與 Bingyang Chen 的 STARNING 星凝團隊作品集。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#142B4A",
+  "background_color": "#142B4A",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
