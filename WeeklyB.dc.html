@@ -187,6 +187,19 @@ class Component extends DCLogic {
     // 每週一筆：最新的放最上面。新增一週就在 raw 最前面加一筆。
     const raw = [
       {
+        n: 5, range: '2026.12.14 – 12.20', c: '#7FD1C7',
+        title: L('串聯並聯，像變魔術一樣', 'Series and parallel, like a magic trick'),
+        tags: X([L('基本電學', 'Basic electricity'), L('電子學', 'Electronics'), L('公式', 'Formulas'), L('休息', 'Rest')]),
+        learn: X([
+          L('基本電學：串聯和並聯的公式。一開始學很簡單，學到後面卻可以拆來拆去、變來變去，跟變魔術一樣', 'Basic electricity: the formulas for series and parallel circuits. They were simple at first, but later they could be split apart and rearranged like a magic trick'),
+          L('電子學和基本電學卡了很多：數學課黑板上的公式就那幾個，這兩科的黑板卻滿滿都是公式，像在看佛經，一堆一樣的字卻有很多種變化', 'Got stuck a lot in electronics and basic electricity: a maths board has only a few formulas, but these boards are covered in them, like reading scripture, the same characters in endless variations')
+        ]),
+        high: L('禮拜三下午看電影，有一段美好的休息時光。\n體育課打球打到後面直接下大雨，只好回教室，一路淋雨回家。', 'Wednesday afternoon was a film and a proper rest.\nIn PE we were playing ball when a downpour hit, so we went back inside, and I got soaked all the way home.'),
+        hard: L('電子學和基本電學的公式太多、變化太多，課堂上很難馬上理解。', 'Electronics and basic electricity have too many formulas with too many variations to understand on the spot in class.'),
+        ref: L('基本電學的課我有些恍神了，因為基本上沒有人能馬上理解，腦袋直接當機。希望下次能多懂一點是一點。自習課的時候要叫自己多看點書，而不是在那裡休息，不然都浪費時間了。', 'I zoned out a bit in basic electricity, because hardly anyone can understand it straight away, and my brain just froze. Next time I hope to understand a bit more, however little. In study periods I need to make myself read more instead of resting, or the time is wasted.'),
+        next: L('1. 把該記得的公式都記起來\n2. 多算題目：只記公式的話常常會忘記\n3. 弄懂基本電學的公式為什麼可以換來換去', '1. Memorise the formulas I need\n2. Do more problems: memorising formulas alone, I often forget them\n3. Understand why the basic electricity formulas can be rearranged')
+      },
+      {
         n: 4, range: '2026.12.07 – 12.13', c: '#FFB38A',
         title: L('音樂盒的燈為什麼只亮一下', 'Why the music box light only flashed once'),
         tags: X([L('電子', 'Electronics'), L('除錯', 'Debugging'), L('AERC', 'AERC'), L('上台報告', 'Presenting')]),
