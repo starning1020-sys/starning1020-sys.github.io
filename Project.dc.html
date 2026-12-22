@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：〈宇宙凝縮〉（保密中）</title>
+<title>STARNING：〈宇宙凝縮〉</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -45,8 +45,25 @@ function go(){
 addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
 }catch(_){}})();
 </script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -101,7 +118,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px; color: {{accent}}">{{t.tag}}</span>
-<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #FFD38A; color: #060818; font-size: 14px; font-weight: 700">🔒 {{t.status}}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #FFD38A; color: #060818; font-size: 14px; font-weight: 700">{{t.status}}</span>
 </div>
 <h1 style="margin: 0; max-width: 900px; font-size: clamp(40px, 6vw, 76px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700">{{t.title}}</h1>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; padding-top: 26px; border-top: 1px solid #1F2550; max-width: 860px">
@@ -175,16 +192,16 @@ class Component extends DCLogic {
       meta: [
         { k: L('作者', 'By'), v: 'Yuyun Tsao' },
         { k: L('比賽', 'Competition'), v: L('鳥取漫畫比賽', 'Tottori Manga Competition') },
-        { k: L('狀態', 'Status'), v: L('已投稿・結果待公布', 'Submitted · awaiting results') }
+        { k: L('狀態', 'Status'), v: L('已完賽・未入選', 'Completed · not selected') }
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
         tag: L('藝術創作・漫畫', 'Art · Manga'),
-        status: L('結果待公布・作品保密', 'Awaiting results · confidential'),
+        status: L('已完賽・未入選', 'Completed · not selected'),
         title: L('〈宇宙凝縮〉', 'Cosmos Condensed'),
-        lockH: L('內容保密中', 'Details are confidential for now'),
-        lockP: L('這件作品已投稿鳥取漫畫比賽，目前結果還沒公布。作品圖與創作內容會在結果公布後公開。', 'This piece has been entered in the Tottori Manga Competition and results are not out yet. The artwork and notes will be shared once results are announced.'),
-        openWhen: L('結果公布後公開', 'Public after results are announced'),
+        lockH: L('作品整理中', 'Artwork coming soon'),
+        lockP: L('這件作品參加了鳥取漫畫比賽，已經完賽（這次沒有入選）。作品圖與創作內容整理好之後會放上來。', 'This piece was entered in the Tottori Manga Competition. The competition is over (it was not selected this time). The artwork and notes will be added here soon.'),
+        openWhen: L('整理後公開', 'Coming soon'),
         nextK: L('下一件作品', 'Next work'),
         nextV: L('〈日落〉', 'Sunset')
       }

@@ -48,6 +48,7 @@ function go(){
 addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
 }catch(_){}})();
 </script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -315,6 +316,34 @@ html.pg-leave::after{opacity:1;animation:none}
 .h-glow{color:#F4F5FF;text-shadow:0 0 1px rgba(232,236,255,.6),0 0 14px rgba(157,180,255,.42),0 0 34px rgba(120,110,240,.22);animation:hGlow 6s ease-in-out infinite}
 @keyframes hGlow{50%{text-shadow:0 0 1px rgba(232,236,255,.7),0 0 18px rgba(157,180,255,.58),0 0 42px rgba(120,110,240,.3)}}
 @media (prefers-reduced-motion:reduce){.h-glow{animation:none}}
+
+.mb-bar,.mb-space{display:none}
+@media (max-width:760px){
+.hn .hn-a,.hn .hn-cta{display:none!important}
+.mb-space{display:block;height:calc(86px + env(safe-area-inset-bottom))}
+.mb-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;padding:6px;border-radius:22px;background:rgba(9,14,34,.86);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(157,180,255,.18);box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.mb-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:16px;text-decoration:none;color:#8A93C2;font-size:11px;letter-spacing:.06em;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
+.mb-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mb-tab[aria-current="true"]{color:#EFFFFC;background:rgba(95,212,200,.13)}
+.mb-tab[aria-current="true"] svg{stroke:#5FD4C8;filter:drop-shadow(0 0 6px rgba(95,212,200,.6))}
+.mb-tab:active{background:rgba(157,180,255,.12)}
+.gd-wrap{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:12px!important}
+.gd-bubble{display:none!important}
+.gd-btn{transform:scale(.78);transform-origin:100% 100%}
+.wk-chips{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -24px!important;padding:2px 24px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wk-chips::-webkit-scrollbar{display:none}
+.wk-chips>*{flex:none!important}
+.wk-subs{margin:0!important;padding:10px 12px!important}
+.wk-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.wk-card{flex-direction:row!important;align-items:center;gap:14px!important;padding:10px;border-radius:14px;background:rgba(20,43,74,.28);border:1px solid #1C2450}
+.wk-cov{flex:none;width:104px!important;height:104px!important;aspect-ratio:1/1!important;border-radius:10px!important;overflow:hidden}
+.wk-cov svg{width:22px;height:22px}.wk-cov span{display:none}
+.wk-info{gap:4px!important;min-width:0}
+.wk-meta{font-size:12px!important}
+.wk-title{font-size:16px!important;line-height:1.4!important}
+.wk-desc{font-size:13px!important;line-height:1.55!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wk-by{display:none!important}
+}
 
 .cp-blk{display:flex;flex-direction:column;gap:18px;margin-top:12px}
 .cp-h3{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em;color:#F4F5FF;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -659,19 +688,19 @@ html.pg-leave::after{opacity:1;animation:none}
 <span style="font-size: 15px; color: #A3A9CF">{{countLabel}}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div role="group" aria-label="{{whoAria}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div role="group" class="wk-chips" aria-label="{{whoAria}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="font-size: 13px; color: #A3A9CF; margin-right: 4px">{{whoTitle}}</span>
 <sc-for list="{{whos}}" as="m" hint-placeholder-count="4">
 <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="{{m.style}}">{{m.label}}</button>
 </sc-for>
 </div>
-<div role="group" aria-label="{{filterAria}}" style="display: flex; flex-wrap: wrap; gap: 10px">
+<div role="group" class="wk-chips" aria-label="{{filterAria}}" style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="8">
 <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}</button>
 </sc-for>
 </div>
 <sc-if value="{{showSubs}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="{{subAria}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; background: #0B0F28; border: 1px solid #1F2550; border-radius: 6px">
+<div role="group" class="wk-chips wk-subs" aria-label="{{subAria}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; background: #0B0F28; border: 1px solid #1F2550; border-radius: 6px">
 <span style="font-size: 13px; color: #A3A9CF; margin-right: 4px">{{subTitle}}</span>
 <sc-for list="{{subs}}" as="sb" hint-placeholder-count="5">
 <button type="button" onClick="{{sb.pick}}" aria-pressed="{{sb.pressed}}" style="{{sb.style}}">{{sb.label}}</button>
@@ -679,41 +708,41 @@ html.pg-leave::after{opacity:1;animation:none}
 </div>
 </sc-if>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 32px">
+<div class="wk-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 32px">
 <sc-for list="{{works}}" as="w" hint-placeholder-count="8">
 <sc-if value="{{w.hasPage}}" hint-placeholder-val="{{ false }}">
-<a class="bx-card" href="{{w.href}}" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #EEF0FF">
-<div class="bx-cover" style="{{w.coverStyle}}">
+<a class="bx-card wk-card" href="{{w.href}}" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #EEF0FF">
+<div class="bx-cover wk-cov" style="{{w.coverStyle}}">
 <sc-if value="{{w.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{w.cover}}" alt="{{w.coverAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
 <sc-if value="{{w.noCover}}" hint-placeholder-val="{{ true }}">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3A9CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>
 <span style="font-size: 13px; color: #A3A9CF">{{coverLabel}}</span>
 </sc-if>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; color: #A3A9CF">{{w.catLabel}} · {{w.year}}</span>
-<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4">{{w.title}} <span style="color: {{accent}}" aria-hidden="true">→</span></span>
-<span style="font-size: 15px; line-height: 1.6; color: #C9CEF0">{{w.desc}}</span>
-<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid #2A3166; border-radius: 999px; font-size: 13px; color: #C9CEF0">
+<div class="wk-info" style="display: flex; flex-direction: column; gap: 8px">
+<span class="wk-meta" style="font-size: 14px; color: #A3A9CF">{{w.catLabel}} · {{w.year}}</span>
+<span class="wk-title" style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4">{{w.title}} <span style="color: {{accent}}" aria-hidden="true">→</span></span>
+<span class="wk-desc" style="font-size: 15px; line-height: 1.6; color: #C9CEF0">{{w.desc}}</span>
+<span class="wk-by" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid #2A3166; border-radius: 999px; font-size: 13px; color: #C9CEF0">
 <span style="{{w.byDot}}"></span>{{w.by}}
 </span>
 </div>
 </a>
 </sc-if>
 <sc-if value="{{w.noPage}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 16px; color: #EEF0FF">
-<div style="{{w.coverStyle}}">
+<div class="wk-card" style="display: flex; flex-direction: column; gap: 16px; color: #EEF0FF">
+<div class="wk-cov" style="{{w.coverStyle}}">
 <sc-if value="{{w.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{w.cover}}" alt="{{w.coverAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
 <sc-if value="{{w.noCover}}" hint-placeholder-val="{{ true }}">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3A9CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>
 <span style="font-size: 13px; color: #A3A9CF">{{coverLabel}}</span>
 </sc-if>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; color: #A3A9CF">{{w.catLabel}} · {{w.year}}</span>
-<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4">{{w.title}}</span>
-<span style="font-size: 15px; line-height: 1.6; color: #C9CEF0">{{w.desc}}</span>
-<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid #2A3166; border-radius: 999px; font-size: 13px; color: #C9CEF0">
+<div class="wk-info" style="display: flex; flex-direction: column; gap: 8px">
+<span class="wk-meta" style="font-size: 14px; color: #A3A9CF">{{w.catLabel}} · {{w.year}}</span>
+<span class="wk-title" style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4">{{w.title}}</span>
+<span class="wk-desc" style="font-size: 15px; line-height: 1.6; color: #C9CEF0">{{w.desc}}</span>
+<span class="wk-by" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid #2A3166; border-radius: 999px; font-size: 13px; color: #C9CEF0">
 <span style="{{w.byDot}}"></span>{{w.by}}
 </span>
 </div>
@@ -1096,12 +1125,19 @@ html.pg-leave::after{opacity:1;animation:none}
 </div>
 </div>
 </section>
-
+<nav class="mb-bar" aria-label="{{mb.aria}}">
+<a class="mb-tab" href="#top" aria-current="{{mb.cTop}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>{{mb.home}}</span></a>
+<a class="mb-tab" href="#work" aria-current="{{mb.cWork}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg><span>{{mb.work}}</span></a>
+<a class="mb-tab" href="#awards" aria-current="{{mb.cAwards}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"></path><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.2M17 6h2.5a2.5 2.5 0 0 1-2.6 3.2"></path><path d="M12 13v4M8.5 20.5h7M9.5 17h5"></path></svg><span>{{mb.awards}}</span></a>
+<a class="mb-tab" href="#journey" aria-current="{{mb.cLog}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"></path><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8.5h6"></path></svg><span>{{mb.log}}</span></a>
+<a class="mb-tab" href="#about" aria-current="{{mb.cAbout}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c1.2-3.7 4-5.6 7.2-5.6s6 1.9 7.2 5.6"></path></svg><span>{{mb.about}}</span></a>
+</nav>
+<div class="mb-space" aria-hidden="true"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"grade":{"editor":"enum","default":"高一","options":["高一","高二","高三"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":6400}}'>
 class Component extends DCLogic {
-  state = { filter: 'all', sub: 'all', who: 'all', year: 'g1', status: 'all', doneOpen: false, lang: null, gOpen: false, gMsgs: [] };
+  state = { filter: 'all', sub: 'all', who: 'all', year: 'g1', status: 'all', doneOpen: false, mbSec: 'top', lang: null, gOpen: false, gMsgs: [] };
   renderVals() {
     const accent = this.props.accent ?? '#9DB4FF';
     const gold = '#FFD38A';
@@ -1217,7 +1253,7 @@ class Component extends DCLogic {
       { cat: 'lang', tags: ['lang'], by: 'tm', page: 'EngB.dc.html', cover: './a831799c734e5004ab344758c734a520.jpg', year: ['2026', '2026'], zh: ['英文自主學習・Bingyang', 'Bingyang 準備托福：從最卡的單字下手，每天讀一點英文書。'], en: ['English Self-study · Bingyang', 'Bingyang’s TOEFL prep: tackling vocabulary first, with a little English reading every day.'] },
       { cat: 'philo', tags: ['philo'], by: 'yy', page: 'Philo.dc.html', cover: './41378f461b76be8d8e73bcaa25f0f20a.jpg', year: ['2026', '2026'], zh: ['哲學筆記', '讀哲學、想問題的筆記：時間、心靈、AI，還有「問題」本身。持續更新中。'], en: ['Philosophy Notebook', 'Notes on reading philosophy and thinking through questions: time, mind, AI and questions themselves. Ongoing.'] },
       { cat: 'write', cats2: ['philo'], tags: ['lit', 'philo'], by: 'yy', page: 'Conform.dc.html', cover: './9477d44a62bcd35e81018cc90710664b.jpg', year: ['2026', '2026'], zh: ['〈從眾的本質是什麼？〉', '哲思散文：如果抹去從眾，我們還會是人嗎？從細胞、語言到哥白尼，寫從眾的必要與代價。'], en: ['What Is the Nature of Conformity?', 'Philosophical essay: if conformity were erased, would we still be human? From cells and language to Copernicus, on what conformity gives and costs.'] },
-      { cat: 'art', tags: ['draw'], by: 'yy', page: 'Project.dc.html', cover: './2edebad853fc502b605cf8ca1f604afd.jpg', year: ['2026', '2026'], zh: ['〈宇宙凝縮〉', '鳥取漫畫比賽參賽作品・結果公布前保密。'], en: ['Cosmos Condensed', 'Tottori Manga Competition entry · confidential until results are out.'] },
+      { cat: 'art', tags: ['draw'], by: 'yy', page: 'Project.dc.html', cover: './2edebad853fc502b605cf8ca1f604afd.jpg', year: ['2026', '2026'], zh: ['〈宇宙凝縮〉', '鳥取漫畫比賽參賽作品・已完賽（未入選）。'], en: ['Cosmos Condensed', 'Tottori Manga Competition entry · completed (not selected).'] },
       { cat: 'art', tags: ['draw'], by: 'yy', page: 'Art1.dc.html', cover: './fbe4aecb9f31406207fa8718feed1610.jpg', year: ['2026', '2026'], zh: ['〈日落〉', '濃烈的黃、橘、紅色筆觸中，一輪白色的落日沉在地平線上，上方漸漸轉為藍色。'], en: ['Sunset', 'A white sun setting on the horizon in thick strokes of yellow, orange and red, fading to blue above.'] },
       { cat: 'art', tags: ['draw'], by: 'yy', page: 'Art2.dc.html', cover: './e55ef7ed3385e03f15496f2cdac0d4fc.jpg', year: ['2026', '2026'], zh: ['〈意識流〉', '黑色線條一層層纏繞出眼睛、漩渦、圓點與三角形，下方的弧形垂落成密集的線。'], en: ['Stream of Consciousness', 'Tangled black lines form an eye, swirls, dots and triangles above a curve that drips into dense strands.'] },
       { cat: 'art', tags: ['draw'], by: 'yy', page: 'Art3.dc.html', cover: './2ce0e6927084c9e19dfd51b39537297e.jpg', year: ['2026', '2026'], zh: ['〈虛無〉', '一張臉也是一個鐘面，指針穿過臉孔，一個彩色的人形站在眼睛上。'], en: ['Void', 'A face that is also a clock, its hands cutting across, with a coloured figure standing on one eye.'] },
@@ -1336,7 +1372,7 @@ class Component extends DCLogic {
         R(31, 'maybe', '遠哲盃', 'Yuan-Tseh Cup', '科學研究', 'Science', 'duo', 'eval'),
         R(32, 'maybe', 'Robofest 機器人競賽', 'Robofest', '機器人', 'Robotics', 'duo', 'eval'),
         R(33, 'maybe', 'Agentic AI 競賽', 'Agentic AI Competition', '資訊／AI', 'IT / AI', 'duo', 'eval'),
-        R(1, 'wait', '鳥取漫畫比賽', 'Tottori Manga Competition', '藝術創作', 'Art', 'solo', 'wait'),
+        R(1, 'done', '鳥取漫畫比賽', 'Tottori Manga Competition', '藝術創作', 'Art', 'solo', 'notSel'),
         R(3, 'done', '2026「淨零綠生活」3D 列印街道家具設計競賽', '2026 “Net-Zero Green Living” 3D-Printed Street Furniture Design Competition', '產品設計／永續', 'Product Design / Sustainability', 'duo', 'natWin', true),
         R(8, 'done', '2026 超夢大賞 全國高中職數位創意構想競賽', '2026 Super Dream Award: National High School Digital Creativity Competition', '數位創意', 'Digital Creativity', 'duo', 'merit500', true),
         R(7, 'done', '2026 玩具及生活用品創意設計競賽', '2026 Toy and Lifestyle Product Creative Design Competition', '產品設計', 'Product Design', 'duo', 'notSel'),
@@ -1629,8 +1665,8 @@ class Component extends DCLogic {
       if (re(/你是誰|你是什麼|你是ai|你是機器人|你是真人|領航員是|who are you\b|are you (a |an )?(ai|bot|robot|human)/) && !re(/你們/)) return { text: L('我是這個網站的太空人領航員，不是真人，也不會上網查資料。我只用網站上的內容回答：作品、比賽、時間軸、研發日誌和成員介紹。找不到答案時，我會老實說。', 'I’m this site’s astronaut guide — not a person, and I don’t search the web. I answer only from what’s on this site: works, competitions, the timeline, learning journals and member profiles. If I can’t find something, I’ll say so.'), links: [] };
 
       // ---------- 2. 保密內容 ----------
-      if (re(/題目|主題|研究內容|研究什麼|在研究什麼|研究方向|研究的是|做什麼研究|內容是什麼|研究計畫|title|topic/) && re(/科展|研究|腦波|天文物理|旺宏|國際科展|宇宙凝縮|鳥取|sitcon|demo|science fair|research|brainwave|astrophysics/)) {
-        return { text: L('這部分目前保密。腦波研究（2027 旺宏科學獎）、天文物理研究（2028 國際科展）和〈宇宙凝縮〉的題目與內容，會在比賽結果公布後再公開。現在可以看到的是參加哪些比賽和目前的進度。', 'That’s confidential for now. The titles and details of the brainwave research (2027 Macronix Science Award), the astrophysics research (2028 International Science Fair) and Cosmic Condensation will be shared after the results are announced. What you can see now is which competitions they’re for and how they’re going.'), links: byPage('Brain.dc.html').concat(byPage('Time.dc.html')) };
+      if (re(/題目|主題|研究內容|研究什麼|在研究什麼|研究方向|研究的是|做什麼研究|內容是什麼|研究計畫|title|topic/) && re(/科展|研究|腦波|天文物理|旺宏|國際科展|sitcon|demo|science fair|research|brainwave|astrophysics/)) {
+        return { text: L('這部分目前保密。腦波研究（2027 旺宏科學獎）、天文物理研究（2028 國際科展）的題目與內容，會在比賽結果公布後再公開。現在可以看到的是參加哪些比賽和目前的進度。', 'That’s confidential for now. The titles and details of the brainwave research (2027 Macronix Science Award), the astrophysics research (2028 International Science Fair) will be shared after the results are announced. What you can see now is which competitions they’re for and how they’re going.'), links: byPage('Brain.dc.html').concat(byPage('Time.dc.html')) };
       }
 
       // ---------- 2.5 「有哪些○○比賽」→ 列出該類比賽 ----------
@@ -1921,6 +1957,7 @@ class Component extends DCLogic {
       years, yearAria: L('選擇年級', 'Choose grade'),
       statuses, statusAria: L('依狀態篩選', 'Filter by status'),
       summary, rows, cp,
+      mb: (() => { const s = this.state.mbSec || 'top'; return { aria: L('快速導覽', 'Quick navigation'), home: L('首頁', 'Home'), work: L('作品', 'Works'), awards: L('競賽', 'Awards'), log: L('日誌', 'Log'), about: L('關於', 'About'), cTop: s === 'top' ? 'true' : 'false', cWork: s === 'work' ? 'true' : 'false', cAwards: s === 'awards' ? 'true' : 'false', cLog: s === 'journey' ? 'true' : 'false', cAbout: s === 'about' ? 'true' : 'false' }; })(),
       th: { name: L('比賽名稱', 'Competition'), cat: L('類型', 'Category'), team: L('參賽者', 'Entrant'), status: L('狀態', 'Status') },
       hasRows: yearRows.length > 0, noRows: yearRows.length === 0,
       emptyText: L('這一年的旅程還在航行中，敬請期待。', 'This year’s journey is still underway. Stay tuned.'),
@@ -1943,6 +1980,20 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     try {
+      const MAP = { top: 'top', timeline: 'top', starmap: 'top', work: 'work', awards: 'awards', prize: 'awards', journey: 'journey', about: 'about', contact: 'about' };
+      this._mbScroll = () => {
+        if (this._mbRaf) return;
+        this._mbRaf = requestAnimationFrame(() => {
+          this._mbRaf = 0;
+          const line = window.innerHeight * 0.4; let cur = 'top';
+          Object.keys(MAP).forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; });
+          const v = MAP[cur];
+          if (v !== this.state.mbSec) this.setState({ mbSec: v });
+        });
+      };
+      window.addEventListener('scroll', this._mbScroll, { passive: true });
+    } catch (_) {}
+    try {
       const key = 'dcsy:' + location.pathname;
       this._dcSave = (e) => { const a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return; try { const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname === location.pathname) return; sessionStorage.setItem(key, String(window.scrollY)); sessionStorage.setItem(key + ':ret', '1'); } catch (_) {} };
       document.addEventListener('click', this._dcSave, true);
@@ -1957,7 +2008,7 @@ class Component extends DCLogic {
       }
     } catch (_) {}
   }
-  componentWillUnmount() { this.g3Attach(null); try { document.removeEventListener('click', this._dcSave, true); } catch (_) {} }
+  componentWillUnmount() { try { window.removeEventListener('scroll', this._mbScroll); } catch (_) {} this.g3Attach(null); try { document.removeEventListener('click', this._dcSave, true); } catch (_) {} }
   g3Attach(cv) {
     const S = this._g3s || (this._g3s = {});
     if (S.cv === cv) return;
