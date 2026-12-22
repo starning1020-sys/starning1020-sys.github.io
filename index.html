@@ -316,6 +316,42 @@ html.pg-leave::after{opacity:1;animation:none}
 @keyframes hGlow{50%{text-shadow:0 0 1px rgba(232,236,255,.7),0 0 18px rgba(157,180,255,.58),0 0 42px rgba(120,110,240,.3)}}
 @media (prefers-reduced-motion:reduce){.h-glow{animation:none}}
 
+.cp-blk{display:flex;flex-direction:column;gap:18px;margin-top:12px}
+.cp-h3{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em;color:#F4F5FF;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cp-h3 small{font-size:12px;font-weight:500;color:#7F8AB8;letter-spacing:.2em}
+.cp-up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.cp-up{grid-template-columns:minmax(0,1fr)}}
+.cp-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;border-radius:16px;background:radial-gradient(120% 90% at 100% 0%,rgba(95,212,200,.16),transparent 55%),linear-gradient(160deg,#142B4A 0%,#0B1634 58%,#070B1E 100%);border:1px solid rgba(95,212,200,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 44px -18px rgba(95,212,200,.45)}
+.cp-card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 16% 34%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 68% 64%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.4px 1.4px at 38% 84%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 88% 78%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1.2px 1.2px at 54% 18%,rgba(255,255,255,.4),transparent 60%)}
+.cp-card>*{position:relative}
+.cp-card>.cp-mascot{position:absolute;right:-10px;top:-8px;width:88px;opacity:.14;transform:rotate(14deg);pointer-events:none}
+.cp-cname{margin:4px 0 0;font-size:19px;font-weight:700;line-height:1.45;color:#F4F5FF;overflow-wrap:anywhere}
+.cp-what{font-size:14px;color:#C9CEF0}
+.cp-count{display:flex;align-items:baseline;gap:8px;margin-top:8px;color:#5FD4C8;font-size:15px}
+.cp-count b{font-size:clamp(52px,6vw,68px);line-height:1;font-weight:700;color:#EFFFFC;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(95,212,200,.55)}
+.cp-date{font-size:13px;letter-spacing:.08em;color:#A3A9CF}
+.cp-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;white-space:nowrap;font-size:13px;line-height:1;padding:6px 11px;border-radius:999px;border:1px solid}
+.cp-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.cp-row .cp-tag{align-self:center}
+.cp-list{list-style:none;margin:0;padding:0;border-top:1px solid #1A1F42}
+.cp-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid #1A1F42}
+.cp-d{font-size:14px;color:#A3A9CF;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cp-n{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.cp-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#0F1B3A;border:1px solid #22305A;font-size:15px}
+.cp-n b{display:block;font-weight:500;font-size:16px;line-height:1.5;color:#EEF0FF;overflow-wrap:anywhere}
+.cp-n small{display:block;font-size:13px;line-height:1.5;color:#A3A9CF;margin-top:2px}
+.cp-old b{color:#C9CEF0}
+@media (max-width:640px){.cp-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;column-gap:12px}.cp-d{grid-column:1/-1;font-size:13px}}
+.cp-more{align-self:flex-start;font:inherit;font-size:14px;color:#EEF0FF;background:transparent;border:1px solid #2F366A;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:border-color .2s}
+.cp-more:hover{border-color:#5FD4C8}
+.cp-hon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cp-hcard{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:14px;background:linear-gradient(160deg,#142B4A,#0A1230);border:1px solid #2A3A66;text-decoration:none;color:inherit;transition:border-color .2s}
+.cp-hcard:hover{border-color:rgba(255,211,138,.5)}
+.cp-hy{font-size:13px;letter-spacing:.14em;color:#FFD38A}
+.cp-hn{font-size:17px;font-weight:700;line-height:1.5;color:#F4F5FF}
+.cp-hl{font-size:14px;line-height:1.7;color:#C9CEF0}
+.cp-empty{padding:40px 24px;border:1px dashed #2F366A;border-radius:14px;text-align:center;font-size:15px;color:#A3A9CF}
+
 
 .g3-sky{touch-action:pan-y;cursor:grab}.g3-sky.drag{cursor:grabbing}
 .g3-hit{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:3;cursor:pointer}
@@ -695,44 +731,70 @@ html.pg-leave::after{opacity:1;animation:none}
 <sc-if value="{{zh}}" hint-placeholder-val="{{ true }}"><h2 class="h-glow" style="margin: 0; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; font-weight: 700">星漢・征途</h2></sc-if>
 <sc-if value="{{en}}" hint-placeholder-val="{{ false }}"><h2 class="h-glow" lang="en" style="margin: 0; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; font-weight: 700">Galaxy · Expedition</h2></sc-if>
 </div>
-<div role="group" aria-label="{{yearAria}}" style="display: flex; gap: 6px; padding: 4px; background: #060818; border: 1px solid #2A3166; border-radius: 999px">
-<sc-for list="{{years}}" as="y" hint-placeholder-count="3">
-<button type="button" onClick="{{y.pick}}" aria-pressed="{{y.pressed}}" style="{{y.style}}">{{y.label}}</button>
+</div>
+<div class="cp-blk">
+<h3 class="cp-h3">{{cp.upH}}<small>{{cp.upK}}</small></h3>
+<sc-if value="{{cp.hasUp}}" hint-placeholder-val="{{ true }}">
+<div class="cp-up">
+<sc-for list="{{cp.up}}" as="u" hint-placeholder-count="3">
+<article class="cp-card">
+<img class="cp-mascot" src="./969d314864f4f81c57b195951742050c.svg" alt="">
+<span class="cp-tag" style="{{u.tagStyle}}">{{u.tag}}</span>
+<h4 class="cp-cname">{{u.name}}</h4>
+<span class="cp-what">{{u.what}}</span>
+<div class="cp-count" aria-label="{{u.aria}}"><span>{{u.pre}}</span><b>{{u.big}}</b><span>{{u.unit}}</span></div>
+<span class="cp-date">{{u.date}}</span>
+</article>
 </sc-for>
-</div>
-</div>
-<sc-if value="{{hasRows}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 16px; color: #C9CEF0">{{summary}}</p>
-<div role="group" aria-label="{{statusAria}}" style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{statuses}}" as="s" hint-placeholder-count="5">
-<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">{{s.label}}</button>
-</sc-for>
-</div>
-<div style="overflow-x: auto; background: #0E1230; border: 1px solid #252B52; border-radius: 6px">
-<div style="min-width: 820px; display: flex; flex-direction: column">
-<div style="display: grid; grid-template-columns: 40px minmax(0, 2.4fr) 170px 110px minmax(0, 1.3fr); gap: 16px; padding: 14px 24px; font-size: 13px; color: #A3A9CF; border-bottom: 1px solid #252B52">
-<span>#</span><span>{{th.name}}</span><span>{{th.cat}}</span><span>{{th.team}}</span><span>{{th.status}}</span>
-</div>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
-<div style="display: grid; grid-template-columns: 40px minmax(0, 2.4fr) 170px 110px minmax(0, 1.3fr); gap: 16px; padding: 16px 24px; font-size: 16px; border-bottom: 1px solid #1A1F42; align-items: center">
-<span style="font-size: 14px; color: #A3A9CF">{{r.n}}</span>
-<span style="font-weight: 500; line-height: 1.5">{{r.name}}</span>
-<span style="font-size: 14px; color: #C9CEF0">{{r.cat}}</span>
-<span style="font-size: 14px; color: #C9CEF0">{{r.team}}</span>
-<span style="display: flex; align-items: center; gap: 8px; font-size: 15px">
-<span style="{{r.dotStyle}}"></span>
-<span style="{{r.noteStyle}}">{{r.note}}</span>
-</span>
-</div>
-</sc-for>
-</div>
-</div>
 </div>
 </sc-if>
-<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 56px 24px; background: #0E1230; border: 1px dashed #2F366A; border-radius: 6px; text-align: center; font-size: 16px; color: #A3A9CF">{{emptyText}}</div>
+<sc-if value="{{cp.noUp}}" hint-placeholder-val="{{ false }}">
+<div class="cp-empty">{{cp.upEmpty}}</div>
 </sc-if>
+</div>
+
+<div class="cp-blk">
+<h3 class="cp-h3">{{cp.listH}}<small>{{cp.listK}}</small></h3>
+<ul class="cp-list">
+<sc-for list="{{cp.rows}}" as="r" hint-placeholder-count="12">
+<li class="cp-row">
+<span class="cp-d">{{r.date}}</span>
+<span class="cp-n"><span class="cp-ic" aria-hidden="true">{{r.icon}}</span><span><b>{{r.name}}</b><sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ true }}"><small>{{r.note}}</small></sc-if></span></span>
+<span class="cp-tag" style="{{r.tagStyle}}">{{r.tag}}</span>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{cp.doneOpen}}" hint-placeholder-val="{{ false }}">
+<ul class="cp-list" style="border-top: none">
+<sc-for list="{{cp.doneRows}}" as="r" hint-placeholder-count="9">
+<li class="cp-row cp-old">
+<span class="cp-d">{{r.date}}</span>
+<span class="cp-n"><span class="cp-ic" aria-hidden="true">{{r.icon}}</span><span><b>{{r.name}}</b><sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ true }}"><small>{{r.note}}</small></sc-if></span></span>
+<span class="cp-tag" style="{{r.tagStyle}}">{{r.tag}}</span>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<button type="button" class="cp-more" onClick="{{cp.toggleDone}}" aria-expanded="{{cp.doneExp}}">{{cp.doneBtn}}</button>
+</div>
+
+<div class="cp-blk">
+<h3 class="cp-h3">{{cp.honH}}<small>{{cp.honK}}</small></h3>
+<sc-if value="{{cp.hasHon}}" hint-placeholder-val="{{ true }}">
+<div class="cp-hon">
+<sc-for list="{{cp.honors}}" as="h" hint-placeholder-count="2">
+<a class="cp-hcard" href="{{h.href}}">
+<span class="cp-hy">✦ {{h.year}}</span>
+<span class="cp-hn">{{h.name}}</span>
+<span class="cp-hl">{{h.line}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{cp.noHon}}" hint-placeholder-val="{{ false }}">
+<div class="cp-empty">{{cp.honEmpty}}</div>
+</sc-if>
+</div>
 </div>
 </section>
 
@@ -1039,7 +1101,7 @@ html.pg-leave::after{opacity:1;animation:none}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"grade":{"editor":"enum","default":"高一","options":["高一","高二","高三"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":6400}}'>
 class Component extends DCLogic {
-  state = { filter: 'all', sub: 'all', who: 'all', year: 'g1', status: 'all', lang: null, gOpen: false, gMsgs: [] };
+  state = { filter: 'all', sub: 'all', who: 'all', year: 'g1', status: 'all', doneOpen: false, lang: null, gOpen: false, gMsgs: [] };
   renderVals() {
     const accent = this.props.accent ?? '#9DB4FF';
     const gold = '#FFD38A';
@@ -1129,7 +1191,7 @@ class Component extends DCLogic {
     const tints = { sci: '#141B4A', code: '#0F2633', robot: '#161B36', design: '#24183A', write: '#1E1A3C', philo: '#1E1A3C', math: '#141B4A', art: '#2A1734', music: '#1A1844', photo: '#16233A', model3d: '#1A2440', make: '#2A2216', prog: '#0F2633', tmrobot: '#161B36', invent: '#2A2216', tech: '#141B4A', elec: '#1D2A16', research: '#1A1844', idea: '#2A1734' };
     const raw = [
       { cat: 'sci', tags: ['research'], by: 'yy', page: 'Time.dc.html', cover: './80e2f90693b0936c94efac2d01564d54.jpg', year: ['2026', '2026'], zh: ['天文物理研究（題目保密）', '2028 國際科展・研究進行中（內容保密）。'], en: ['Astrophysics research (title confidential)', '2028 International Science Fair · in progress (confidential).'] },
-      { cat: 'code', tags: ['prog', 'tech'], by: 'yy', page: 'Sitcon.dc.html', cover: './19901de7a885d0a7e0368f071585655c.jpg', year: ['2027', '2027'], zh: ['SITCON 2027・Demo 展', '今年主題「42」・2027/03/13 中央研究院 Demo 展（內容保密）。'], en: ['SITCON 2027 · Demo', 'Theme “42” · demo on 13 Mar 2027 at Academia Sinica (confidential).'] },
+      { cat: 'code', tags: ['prog', 'tech'], by: 'yy', page: 'Sitcon.dc.html', cover: './19901de7a885d0a7e0368f071585655c.jpg', year: ['2027', '2027'], zh: ['SITCON 2027・演講投稿', '今年主題「42」・演講投稿《沒有答案之後》，年會 2027/03/13 在中央研究院。'], en: ['SITCON 2027 · Talk submission', 'Theme “42” · talk submitted, “After There Are No Answers”; conference on 13 Mar 2027 at Academia Sinica.'] },
       { cat: 'code', tags: ['prog', 'tech', 'idea', 'research'], tcats: ['tprog', 'hack'], by: 'team', page: 'Esim.dc.html', cover: './3d5ddbdc69dddab2c093c0ead9bc3cd9.jpg', year: ['2026', '2026'], zh: ['行程配網師', '2026 和泰 AI 黑客松：為去趣設計的 eSIM 智能推薦，用旅遊人格加行程資料算出上網需求，並做出可操作的互動原型。'], en: ['Trip Data Planner', '2026 Hotai AI Hackathon: an AI eSIM recommender for chicTrip that works out data needs from your persona and itinerary, with a working prototype.'] },
       { cat: 'code', tags: ['prog', 'tech', 'idea', 'elec', 'research'], tcats: ['tprog', 'hack'], by: 'team', page: 'Alert.dc.html', cover: './1cb5349d1fa12830634cfa95d6daed06.jpg', year: ['2026', '2026'], zh: ['Spatial Alert：AI 災害防衛驗證系統', '用衛星雷達與 ESP32 地面感測器的物理數據，秒速分辨 AI 生成的假災情。Yuyun Tsao 負責系統邏輯與演算法，Bingyang Chen 負責 ESP32 硬體。'], en: ['Spatial Alert: AI Disaster-Defence Verification', 'Uses satellite radar and ESP32 ground-sensor data to expose AI-generated fake disasters in seconds. Yuyun designed the logic and algorithm; Bingyang built the ESP32 hardware.'] },
       { cat: 'robot', tags: ['robot', 'prog', 'make', 'elec'], tcats: ['trobot', 'tprog'], by: 'team', page: 'Tirt.dc.html', cover: './81ef52fb85f2a9357d41113443bfc710.jpg', year: ['2026', '2026'], zh: ['TIRT 機器人競賽', '第一次機器人比賽：T1 賽車競技賽（11/7），自己建模、列印、組裝與寫程式，經歷無數次除錯，第一輪止步。'], en: ['TIRT Robotics Competition', 'Our first robotics competition: T1 Racing on 7 Nov — modelled, printed, built and coded ourselves. Getting ready.'] },
@@ -1255,30 +1317,26 @@ class Component extends DCLogic {
 
     const T = {
       duo: ['STARNING', 'STARNING'], trio: ['三人（Yuyun Tsao、Bingyang Chen 與其他隊友）', 'Team of 3 (Yuyun Tsao, Bingyang Chen and a teammate)'], solo: ['Yuyun Tsao', 'Yuyun Tsao'], none: ['—', '—'],
-      prep: ['準備中', 'Preparing'], k0130: ['準備中・全國初賽 2027/01/30', 'Preparing · national preliminary 30 Jan 2027'], dnf: ['已完賽', 'Completed'], tbc: ['狀態待確認', 'Status TBC'], wait: ['已完成，待公布', 'Submitted, awaiting results'],
-      eval: ['評估中', 'Considering'], e0210: ['評估中・2027/02/10', 'Considering · 10 Feb 2027'], e0221: ['評估中・2027/02/21', 'Considering · 21 Feb 2027'], e0401: ['評估中・2027/04/01', 'Considering · 1 Apr 2027'], both: ['Yuyun Tsao、Bingyang Chen', 'Yuyun Tsao & Bingyang Chen'], fail1: ['未過一審', 'Did not pass first round'], notSel: ['未入選', 'Not selected'], merit500: ['🏆 佳作（全國 500+ 組）', '🏆 Honourable Mention (500+ teams)'], r1out: ['第一輪止步', 'Out in round 1'], yyLin: ['STARNING', 'STARNING'], sitcon: ['準備中・2027/03/13 中央研究院', 'Preparing · 13 Mar 2027, Academia Sinica'], final1120: ['入選決賽・11/20 台南南科大', 'Finalist · final 20 Nov, Tainan'], natWin: ['🏆 全國優勝', '🏆 National Winner'], pass1: ['一審通過，決賽準備中', 'Passed first round, preparing for finals']
+      prep: ['準備中', 'Preparing'], k0130: ['準備中・程式提交 2027/01/20・台灣預賽 2027/01/30', 'Preparing · code due 20 Jan 2027 · Taiwan preliminary 30 Jan 2027'], kt0126: ['已報名・2027/01/26–01/29', 'Registered · 26–29 Jan 2027'], dnf: ['已完賽', 'Completed'], tbc: ['狀態待確認', 'Status TBC'], wait: ['已完成，待公布', 'Submitted, awaiting results'],
+      eval: ['評估中', 'Considering'], e0210: ['評估中・2027/02/10', 'Considering · 10 Feb 2027'], e0221: ['評估中・2027/02/21', 'Considering · 21 Feb 2027'], e0401: ['評估中・2027/04/01', 'Considering · 1 Apr 2027'], both: ['Yuyun Tsao、Bingyang Chen', 'Yuyun Tsao & Bingyang Chen'], fail1: ['未過一審', 'Did not pass first round'], notSel: ['未入選', 'Not selected'], merit500: ['🏆 佳作（全國 500+ 組）', '🏆 Honourable Mention (500+ teams)'], r1out: ['第一輪止步', 'Out in round 1'], yyLin: ['STARNING', 'STARNING'], sitcon: ['投稿中・年會 2027/03/13 中央研究院', 'Submitted · conference 13 Mar 2027, Academia Sinica'], final1120: ['入選決賽・11/20 台南南科大', 'Finalist · final 20 Nov, Tainan'], natWin: ['🏆 全國優勝', '🏆 National Winner'], pass1: ['一審通過，決賽準備中', 'Passed first round, preparing for finals']
     };
     const R = (n, g, zhName, enName, zhCat, enCat, team, note, hi) => ({ n, g, name: [zhName, enName], cat: [zhCat, enCat], team: T[team], note: T[note], hi: !!hi });
     const allRows = {
       g1: [
-        R(22, 'live', 'SITCON 2027 學生計算機年會・Demo 展', 'SITCON 2027 (Students’ Information Technology Conference) · Demo Exhibition', '資訊／科技展示', 'IT / Tech demo', 'yyLin', 'sitcon'),
+        R(22, 'live', 'SITCON 2027 學生計算機年會・演講投稿', 'SITCON 2027 (Students’ Information Technology Conference) · Talk submission', '資訊／演講', 'IT / Talk', 'both', 'sitcon'),
+        R(30, 'live', '墾丁天文台 2027 寒假高中生研習營', 'Kenting Observatory 2027 Winter Astronomy Camp for High School Students', '天文研習', 'Astronomy camp', 'solo', 'kt0126'),
         R(11, 'live', '全球華文學生文學獎', 'Global Chinese Student Literary Awards', '文學創作', 'Creative Writing', 'solo', 'prep'),
         R(21, 'done', 'AERC 亞洲機器人運動競技大賽', 'AERC Asia Robot Sports Competition', '機器人', 'Robotics', 'duo', 'dnf'),
-        R(13, 'live', 'TASA Kibo 機器人程式設計挑戰賽（國際預賽）', 'TASA Kibo Robot Programming Challenge (International Preliminary)', '機器人／程式', 'Robotics / Coding', 'trio', 'k0130'),
+        R(13, 'live', 'JAXA 第七屆 Kibo-RPC 太空機器人程式競賽', '7th JAXA Kibo Robot Programming Challenge (Kibo-RPC)', '機器人／程式', 'Robotics / Coding', 'trio', 'k0130'),
         R(23, 'live', '2027 旺宏科學獎', '2027 Macronix Science Award', '科學研究', 'Scientific Research', 'duo', 'prep'),
         R(18, 'live', '2028 國際科展', '2028 International Science Fair', '科學研究', 'Scientific Research', 'solo', 'prep'),
         R(14, 'live', 'MEC 創業競賽', 'MEC Entrepreneurship Competition', '創業', 'Entrepreneurship', 'trio', 'prep'),
         R(12, 'live', '第十三屆楊牧文學獎', '13th Yang Mu Literary Award', '文學創作', 'Creative Writing', 'solo', 'prep'),
         R(29, 'live', '托福 TOEFL', 'TOEFL', '語言檢定', 'Language test', 'both', 'prep'),
+        R(31, 'maybe', '遠哲盃', 'Yuan-Tseh Cup', '科學研究', 'Science', 'duo', 'eval'),
+        R(32, 'maybe', 'Robofest 機器人競賽', 'Robofest', '機器人', 'Robotics', 'duo', 'eval'),
+        R(33, 'maybe', 'Agentic AI 競賽', 'Agentic AI Competition', '資訊／AI', 'IT / AI', 'duo', 'eval'),
         R(1, 'wait', '鳥取漫畫比賽', 'Tottori Manga Competition', '藝術創作', 'Art', 'solo', 'wait'),
-        R(24, 'maybe', 'Harvard Crimson Global Essay Competition', 'Harvard Crimson Global Essay Competition', '英文寫作', 'English Essay', 'duo', 'e0210'),
-        R(25, 'maybe', 'The Conrad Challenge 康萊德創新挑戰賽', 'The Conrad Challenge', '科技創新', 'Innovation', 'duo', 'eval'),
-        R(26, 'maybe', '再生元科學獎', 'Regeneron Science Award', '科學研究', 'Scientific Research', 'duo', 'eval'),
-        R(27, 'maybe', '藍海學生創業大賽', 'Blue Ocean Student Entrepreneurship Competition', '創業', 'Entrepreneurship', 'duo', 'e0221'),
-        R(28, 'maybe', 'TISDC 台灣國際學生創意設計大賽', 'TISDC Taiwan International Student Design Competition', '設計', 'Design', 'duo', 'e0401'),
-        R(16, 'maybe', '第五屆荊山新創獎', '5th Jingshan Startup Award', '創業', 'Entrepreneurship', 'duo', 'eval'),
-        R(17, 'maybe', '2026 全國 AI 專題創意競賽', '2026 National AI Project Competition', '資訊／AI', 'IT / AI', 'duo', 'eval'),
-        R(19, 'maybe', '2026-2027 環境關懷友善設計競賽', '2026–2027 Environmentally Friendly Design Competition', '產品設計／永續', 'Product Design / Sustainability', 'duo', 'eval'),
         R(3, 'done', '2026「淨零綠生活」3D 列印街道家具設計競賽', '2026 “Net-Zero Green Living” 3D-Printed Street Furniture Design Competition', '產品設計／永續', 'Product Design / Sustainability', 'duo', 'natWin', true),
         R(8, 'done', '2026 超夢大賞 全國高中職數位創意構想競賽', '2026 Super Dream Award: National High School Digital Creativity Competition', '數位創意', 'Digital Creativity', 'duo', 'merit500', true),
         R(7, 'done', '2026 玩具及生活用品創意設計競賽', '2026 Toy and Lifestyle Product Creative Design Competition', '產品設計', 'Product Design', 'duo', 'notSel'),
@@ -1312,10 +1370,11 @@ class Component extends DCLogic {
     groups.forEach((g) => { dotOf[g.id] = g.dot; });
     const yearRows = allRows[y];
     const countOf = (id) => yearRows.filter((r) => r.g === id).length;
+    const shownGroups = groups.filter((g) => countOf(g.id) > 0);
     const st = this.state.status || 'all';
     const sbase = 'font: inherit; font-size: 14px; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid; cursor: pointer;';
     const statuses = [{ id: 'all', label: L('全部', 'All') + ' ' + yearRows.length }]
-      .concat(groups.map((g) => ({ id: g.id, label: L(g.zh, g.en) + ' ' + countOf(g.id) })))
+      .concat(shownGroups.map((g) => ({ id: g.id, label: L(g.zh, g.en) + ' ' + countOf(g.id) })))
       .map((s) => ({
         label: s.label,
         pressed: s.id === st ? 'true' : 'false',
@@ -1325,8 +1384,8 @@ class Component extends DCLogic {
           : sbase + ' background: transparent; color: #EEF0FF; border-color: #2F366A;'
       }));
     const summary = isEn
-      ? yearRows.length + ' competitions: ' + groups.map((g) => countOf(g.id) + ' ' + g.en.toLowerCase()).join(', ') + '.'
-      : '共 ' + yearRows.length + ' 場：' + groups.map((g) => g.zh + ' ' + countOf(g.id)).join('、') + '。';
+      ? yearRows.length + ' competitions: ' + shownGroups.map((g) => countOf(g.id) + ' ' + g.en.toLowerCase()).join(', ') + '.'
+      : '共 ' + yearRows.length + ' 場：' + shownGroups.map((g) => g.zh + ' ' + countOf(g.id)).join('、') + '。';
     const i = isEn ? 1 : 0;
     const rows = yearRows
       .filter((r) => st === 'all' || r.g === st)
@@ -1339,6 +1398,80 @@ class Component extends DCLogic {
         dotStyle: 'width: 8px; height: 8px; border-radius: 50%; flex: none; background: ' + dotOf[r.g] + ';',
         noteStyle: r.hi ? 'font-weight: 700; color: ' + accent + ';' : 'color: #C9CEF0;'
       }));
+
+    // ---- 競賽區塊（新版）----
+    const AQUA = '#5FD4C8';
+    const tagCol = { live: AQUA, maybe: gold, wait: '#C9A8FF', done: '#8A90B8' };
+    const tagTxt = { live: L('進行中', 'Ongoing'), maybe: L('評估中', 'Considering'), wait: L('待公布', 'Awaiting results'), done: L('已結束', 'Ended') };
+    const tagSty = (c) => 'color: ' + c + '; border-color: ' + c + '66; background: ' + c + '14;';
+    // 今天（台北時間）的日期字串 YYYY-MM-DD
+    const todayTPE = (() => {
+      try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+      catch (e) { return new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); }
+    })();
+    const dayNo = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
+    const daysLeft = (s) => Math.round(dayNo(s) - dayNo(todayTPE));
+    const fmtD = (s) => s.replace(/-/g, '.');
+    const upEvents = [
+      { d: '2027-01-15', name: L('SITCON 2027 學生計算機年會', 'SITCON 2027'), what: L('演講投稿截止', 'Talk submission deadline'), tag: L('投稿中', 'Submitted') },
+      { d: '2027-01-20', name: L('JAXA 第七屆 Kibo-RPC', '7th JAXA Kibo-RPC'), what: L('程式提交截止', 'Code submission deadline'), tag: L('準備中', 'Preparing') },
+      { d: '2027-01-26', name: L('墾丁天文台 2027 寒假高中生研習營', 'Kenting Observatory 2027 Winter Astronomy Camp'), what: L('營隊開始（01.26–01.29）', 'Camp begins (26–29 Jan)'), tag: L('已報名', 'Registered') },
+      { d: '2027-01-30', name: L('JAXA 第七屆 Kibo-RPC', '7th JAXA Kibo-RPC'), what: L('台灣預賽', 'Taiwan preliminary round'), tag: L('準備中', 'Preparing') },
+      { d: '2027-02-13', name: L('墾丁天文台寒假研習營', 'Kenting Observatory winter camp'), what: L('成果發表', 'Final presentations'), tag: L('已報名', 'Registered') },
+      { d: '2027-03-13', name: L('SITCON 2027 學生計算機年會', 'SITCON 2027'), what: L('年會・中央研究院', 'Conference · Academia Sinica'), tag: L('投稿中', 'Submitted') }
+    ];
+    const cpUp = upEvents
+      .map((ev) => ({ ...ev, left: daysLeft(ev.d) }))
+      .filter((ev) => ev.left >= 0)
+      .sort((a, b) => a.left - b.left)
+      .slice(0, 3)
+      .map((ev) => ({
+        name: ev.name, what: ev.what, tag: ev.tag, tagStyle: tagSty(AQUA), date: fmtD(ev.d),
+        pre: ev.left === 0 ? '' : L('倒數', 'In'),
+        big: ev.left === 0 ? L('今天', 'Today') : String(ev.left),
+        unit: ev.left === 0 ? '' : L('天', ev.left === 1 ? 'day' : 'days'),
+        aria: ev.left === 0 ? L('就是今天', 'Today') : L('倒數 ' + ev.left + ' 天', ev.left + ' days to go')
+      }));
+    const DT = { 22: '2027-03-13', 30: '2027-01-26', 21: '2026-12-12', 13: '2027-01-30', 23: '2027', 18: '2028', 31: '2027-01-31', 32: '2026-12-30', 33: '2027-03-19', 1: '2026', 3: '2026-11-13', 8: '2026-11-20', 7: '2026', 10: '2026-11-07', 2: '2026', 6: '2026', 4: '2026', 5: '2026-09' };
+    const ICONS = [['天文', '🔭'], ['機器人', '🤖'], ['黑客松', '💻'], ['資訊', '💻'], ['文學', '✒️'], ['科學', '🔬'], ['創業', '💡'], ['語言', '🔤'], ['藝術', '🎨'], ['數位', '✨'], ['設計', '📐']];
+    const iconOf = (zhCat) => { const hit = ICONS.find((p) => zhCat.indexOf(p[0]) >= 0); return hit ? hit[1] : '✦'; };
+    const sortKey = (r) => DT[r.n] ? DT[r.n].padEnd(10, '9') : '9999';
+    const cpRow = (r) => {
+      const note = r.note[i];
+      const tag = tagTxt[r.g];
+      return {
+        date: DT[r.n] ? fmtD(DT[r.n]) : L('日期待定', 'TBA'),
+        icon: iconOf(r.cat[0]),
+        name: r.name[i],
+        note, hasNote: !!note && note !== tag && note !== tagTxt.maybe,
+        tag, tagStyle: tagSty(tagCol[r.g])
+      };
+    };
+    const g1 = allRows.g1 || [];
+    const order = { live: 0, maybe: 1, wait: 2 };
+    const cpRows = g1.filter((r) => r.g !== 'done')
+      .slice().sort((a, b) => (order[a.g] - order[b.g]) || (sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : 0))
+      .map(cpRow);
+    const doneKey = (r) => DT[r.n] ? DT[r.n].padEnd(10, '0') : '0000';
+    const doneList = g1.filter((r) => r.g === 'done').slice().sort((a, b) => (doneKey(a) < doneKey(b) ? 1 : doneKey(a) > doneKey(b) ? -1 : 0));
+    const doneOpen = !!this.state.doneOpen;
+    const honors = [
+      { year: '2026', href: 'Ling.dc.html', name: L('淨零綠生活 3D 列印街道家具設計競賽・全國優勝', 'Net-Zero Green Living 3D-Printed Street Furniture Design Competition · National Winner'), line: L('作品〈菱光倚影〉獲得全國優勝。', 'Our piece Caltrop Light & Shade won a national award.') },
+      { year: '2026', href: 'Flow.dc.html', name: L('超夢大賞 全國高中職數位創意構想競賽・佳作', 'Super Dream Award · Honourable Mention'), line: L('作品〈流〉從 500 多組參賽隊伍中獲得佳作。', 'Our piece Flow received an Honourable Mention among 500+ teams.') }
+    ];
+    const cp = {
+      upH: L('即將出發', 'Coming up'), upK: 'NEXT LAUNCH',
+      up: cpUp, hasUp: cpUp.length > 0, noUp: cpUp.length === 0,
+      upEmpty: L('下一段航程正在規劃中。', 'The next leg of the journey is being planned.'),
+      listH: L('參賽紀錄', 'Entries'), listK: 'LOGBOOK',
+      rows: cpRows,
+      doneRows: doneList.map(cpRow), doneOpen, doneExp: doneOpen ? 'true' : 'false',
+      doneBtn: doneOpen ? L('收合已結束 ↑', 'Hide ended ↑') : L('展開已結束（' + doneList.length + '）↓', 'Show ended (' + doneList.length + ') ↓'),
+      toggleDone: () => this.setState({ doneOpen: !doneOpen }),
+      honH: L('榮譽', 'Honours'), honK: 'HONOURS',
+      honors, hasHon: honors.length > 0, noHon: honors.length === 0,
+      honEmpty: L('榮譽牆建造中 ✦', 'Honours wall under construction ✦')
+    };
 
     const tlGold = '#FFD38A';
     const tlEv = (m, zh, en, c) => ({ m, t: L(zh, en), c: c || accent });
@@ -1359,8 +1492,11 @@ class Component extends DCLogic {
         tlEv('12.12', 'AERC 亞洲機器人運動競技大賽・C03 遙控障礙挑戰', 'AERC Asia Robot Sports Competition: C03 remote obstacle challenge')
       ] },
       { year: '2027', grade: '', now: false, events: [
-        tlEv('01.30', 'Kibo-RPC 全國初賽', 'Kibo-RPC national preliminary round', tlGold),
-        tlEv('03.13', 'SITCON 2027 Demo 展・中央研究院', 'SITCON 2027 demo exhibition, Academia Sinica', tlGold),
+        tlEv('01.20', 'Kibo-RPC 程式提交截止', 'Kibo-RPC code submission deadline', tlGold),
+        tlEv('01.26', '墾丁天文台寒假研習營（至 01.29）', 'Kenting Observatory winter astronomy camp (to 29 Jan)', tlGold),
+        tlEv('01.30', 'Kibo-RPC 台灣預賽', 'Kibo-RPC Taiwan preliminary round', tlGold),
+        tlEv('02.13', '天文研習營成果發表・國立自然科學博物館', 'Astronomy camp presentations, National Museum of Natural Science', tlGold),
+        tlEv('03.13', 'SITCON 2027 年會・中央研究院（演講投稿中）', 'SITCON 2027 conference, Academia Sinica (talk submitted)', tlGold),
         tlEv('2027', '旺宏科學獎：腦波研究', 'Macronix Science Award: brainwave research', tlGold)
       ], emptyK: L('下一章，待續', 'Next chapter — coming soon'), emptyV: L('新的比賽與作品會陸續加進來。', 'New competitions and work will appear here.') },
       { year: '2028', grade: '', now: false, events: [
@@ -1454,7 +1590,7 @@ class Component extends DCLogic {
       const compAlias = {
         22: ['sitcon', '學生計算機年會', '計算機年會', 'demo展', '中研院', '中央研究院'], 11: ['全球華文', '華文學生文學獎', '華文文學獎'],
         21: ['aerc', 'arec', '亞洲機器人', '運動競技', '崑山', '避障賽'], 13: ['kibo', 'tasa', '希望號', 'astrobee', '太空站'], 23: ['旺宏', 'macronix'],
-        18: ['國際科展', 'isef'], 14: ['mec', '創業競賽'], 12: ['楊牧'], 1: ['鳥取', '漫畫比賽', 'tottori', 'manga'], 16: ['荊山', 'jingshan', '新創獎'],
+        18: ['國際科展', 'isef'], 14: ['mec', '創業競賽'], 12: ['楊牧'], 1: ['鳥取', '漫畫比賽', 'tottori', 'manga'], 30: ['墾丁', '天文台', '研習營', 'kenting'], 31: ['遠哲'], 32: ['robofest'], 33: ['agentic'],
         17: ['ai專題', '全國ai'], 24: ['harvard', 'crimson', '哈佛', 'essay competition'], 25: ['conrad', '康萊德'], 26: ['再生元', 'regeneron'], 27: ['藍海'], 28: ['tisdc', '國際學生創意設計'], 29: ['托福', 'toefl'], 19: ['環境關懷', '友善設計'], 3: ['淨零', '綠生活', '街道家具'], 8: ['超夢', 'superdream', '數位創意構想', '南臺', '南科大'],
         7: ['玩具', '生活用品創意'], 10: ['tirt', 't1賽車'], 2: ['自殺防治', '新詩比賽'], 6: ['和泰', 'hotai', 'ai黑客松'], 4: ['icare', '輔具'], 5: ['開源空間', '國家韌性', '空間資訊']
       };
@@ -1494,7 +1630,7 @@ class Component extends DCLogic {
 
       // ---------- 2. 保密內容 ----------
       if (re(/題目|主題|研究內容|研究什麼|在研究什麼|研究方向|研究的是|做什麼研究|內容是什麼|研究計畫|title|topic/) && re(/科展|研究|腦波|天文物理|旺宏|國際科展|宇宙凝縮|鳥取|sitcon|demo|science fair|research|brainwave|astrophysics/)) {
-        return { text: L('這部分目前保密。腦波研究（2027 旺宏科學獎）、天文物理研究（2028 國際科展）、SITCON 2027 Demo 和〈宇宙凝縮〉的題目與內容，會在比賽結果公布後再公開。現在可以看到的是參加哪些比賽和目前的進度。', 'That’s confidential for now. The titles and details of the brainwave research (2027 Macronix Science Award), the astrophysics research (2028 International Science Fair), the SITCON 2027 demo and Cosmic Condensation will be shared after the results are announced. What you can see now is which competitions they’re for and how they’re going.'), links: byPage('Brain.dc.html').concat(byPage('Time.dc.html'), byPage('Sitcon.dc.html')) };
+        return { text: L('這部分目前保密。腦波研究（2027 旺宏科學獎）、天文物理研究（2028 國際科展）和〈宇宙凝縮〉的題目與內容，會在比賽結果公布後再公開。現在可以看到的是參加哪些比賽和目前的進度。', 'That’s confidential for now. The titles and details of the brainwave research (2027 Macronix Science Award), the astrophysics research (2028 International Science Fair) and Cosmic Condensation will be shared after the results are announced. What you can see now is which competitions they’re for and how they’re going.'), links: byPage('Brain.dc.html').concat(byPage('Time.dc.html')) };
       }
 
       // ---------- 2.5 「有哪些○○比賽」→ 列出該類比賽 ----------
@@ -1784,7 +1920,7 @@ class Component extends DCLogic {
       coverLabel: L('作品封面圖', 'Cover image'),
       years, yearAria: L('選擇年級', 'Choose grade'),
       statuses, statusAria: L('依狀態篩選', 'Filter by status'),
-      summary, rows,
+      summary, rows, cp,
       th: { name: L('比賽名稱', 'Competition'), cat: L('類型', 'Category'), team: L('參賽者', 'Entrant'), status: L('狀態', 'Status') },
       hasRows: yearRows.length > 0, noRows: yearRows.length === 0,
       emptyText: L('這一年的旅程還在航行中，敬請期待。', 'This year’s journey is still underway. Stay tuned.'),

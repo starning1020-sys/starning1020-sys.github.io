@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>STARNING：SITCON 2027 Demo 展</title>
+<title>STARNING：SITCON 2027 演講投稿</title>
 <script src="./react.js"></script>
 <script src="./react-dom.js"></script>
 <script src="./support.js"></script>
@@ -47,6 +47,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 </script>
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -182,8 +198,8 @@ class Component extends DCLogic {
       meta: [
         { k: L('日期', 'Date'), v: '2027.03.13' },
         { k: L('地點', 'Venue'), v: L('中央研究院', 'Academia Sinica') },
-        { k: L('形式', 'Format'), v: L('Demo 展', 'Demo exhibition') },
-        { k: L('參與者', 'Team'), v: 'STARNING' }
+        { k: L('形式', 'Format'), v: L('演講投稿（30 分鐘演講＋10 分鐘 Q&A）', 'Talk submission (30-min talk + 10-min Q&A)') },
+        { k: L('講者', 'Speakers'), v: 'Yuyun Tsao、Bingyang Chen' }
       ],
       whys: [
         { k: L('為什麼想知道？', 'Why do we want to know?'), c: '#5EC8FF' },
@@ -196,9 +212,9 @@ class Component extends DCLogic {
       ],
       t: {
         back: L('← 回到所有作品', '← All works'),
-        tag: L('資訊・Demo 展', 'Tech · Demo'),
-        status: L('準備中', 'Preparing'),
-        sub: L('學生計算機年會・Demo 展', 'Students’ Information Technology Conference · Demo'),
+        tag: L('資訊・演講投稿', 'Tech · Talk'),
+        status: L('投稿中', 'Submitted'),
+        sub: L('學生計算機年會・演講投稿', 'Students’ Information Technology Conference · Talk'),
         lead: L('今年的主題是「42」——《銀河便車指南》裡，超級電腦算了七百五十萬年得出的「生命、宇宙及萬事萬物的終極答案」。只是沒有人知道，問題是什麼。', 'This year’s theme is “42”: in The Hitchhiker’s Guide to the Galaxy, a supercomputer spends 7.5 million years computing the Answer to Life, the Universe and Everything. Nobody knows what the question was.'),
         k1: L('今年的主題', 'THE THEME'),
         h1: L('答案有了，問題呢？', 'We have the answer. What’s the question?'),
@@ -206,10 +222,10 @@ class Component extends DCLogic {
         p1b: L('而在答案越來越容易取得的今天，工具幾秒就能給出程式和文章，我們卻還沒想清楚，自己真正想問的是什麼。', 'And now that answers come easily, with code and essays in seconds, we still haven’t worked out what we really want to ask.'),
         quote: L('或許真正的關鍵，從來都不是找到答案，而是知道下一個問題是什麼。', 'Perhaps the key was never finding the answer, but knowing what the next question is.'),
         cite: L('SITCON 2027 主題說明', 'SITCON 2027 theme statement'),
-        k2: L('我們的 Demo', 'OUR DEMO'),
+        k2: L('我們的演講', 'OUR TALK'),
         h2: L('我們帶去的問題', 'The question we’re bringing'),
-        todoK: L('🔒 Demo 內容保密中', '🔒 Demo details are confidential'),
-        todo: L('Demo 內容目前保密，2027/03/13 在中央研究院展出後公開。', 'The demo is confidential for now; it will be shared after the exhibition on 13 March 2027 at Academia Sinica.'),
+        todoK: L('《沒有答案之後》', '“After There Are No Answers”'),
+        todo: L('從存在主義與量子力學出發，談 AI 時代為什麼提問比答案重要。目前為投稿中，錄取結果公布後再更新。', 'Starting from existentialism and quantum mechanics, a talk on why questions matter more than answers in the age of AI. The talk is submitted; we will update this page once results are announced.'),
         askingK: L('STARNING 正在問的其他問題', 'OTHER QUESTIONS STARNING IS ASKING'),
         nextK: L('下一件作品', 'Next work'),
         nextV: L('天文物理研究', 'Astrophysics research')
