@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -140,6 +156,7 @@ html.pg-leave::after{opacity:1;animation:none}
 </section>
 </sc-for>
 
+<sc-if value="{{hasEarly}}" hint-placeholder-val="{{ true }}">
 <section id="early" style="padding: 72px 0 88px; border-top: 1px solid #1A1F42; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: #A3A9CF">{{earlyNo}} · {{t.earlyK}}</span><h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{t.earlyH}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{t.earlyP}}</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start">
@@ -151,6 +168,7 @@ html.pg-leave::after{opacity:1;animation:none}
 </article></sc-for>
 </div>
 </section>
+</sc-if>
 </div>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
@@ -236,7 +254,11 @@ class Component extends DCLogic {
         { date: '2026', title: L('雙球曲面貼合擠牙膏器', 'Twin-ball Toothpaste Squeezer'), d: L('用兩顆球的曲面貼合，把牙膏擠得更乾淨。', 'Two curved balls hug the tube to squeeze it cleanly.'), link: true, href: 'Inv2.dc.html', lk: L('看作品 →', 'See the project →') }
       ] }
     ];
-    const others = isBy ? byOthers : yyOthers;
+    const isPh = (v) => typeof v === 'string' && v.trim().charAt(0) === '［';
+    const others = (isBy ? byOthers : yyOthers)
+      .map((o) => ({ ...o, items: o.items.filter((i) => !i.ph).map((i) => (isPh(i.d) ? { ...i, d: '' } : i)) }))
+      .filter((o) => o.items.length > 0)
+      .map((o, k) => ({ ...o, no: String(k + 2).padStart(2, '0') }));
     const E = (y, n, r) => ({ y, n, r });
     const yyEarly = [
       { k: L('繪畫與漫畫', 'Drawing & comics'), c: '#C9A8FF', sub: L('從國小低年級一路畫到國中。', 'Drawing from the first years of primary school through junior high.'), items: [
@@ -285,13 +307,13 @@ class Component extends DCLogic {
     const byEarly = [
       { k: L('高中以前的經歷', 'Before high school'), c: '#FFD38A', sub: L('得過的獎、參加過的活動（可以不放）。', 'Awards and activities (optional).'), items: [E(L('［年份］', '[Year]'), L('［比賽或活動名稱］', '[Competition or activity]'), L('［成績］', '[Result]'))] }
     ];
-    const early = isBy ? byEarly : yyEarly;
+    const early = (isBy ? byEarly : yyEarly).map((g) => ({ ...g, items: g.items.filter((e) => !isPh(e.y) && !isPh(e.n)) })).filter((g) => g.items.length > 0);
     const cats = [
       { id: 'comp', n: String(mine.length), k: L('競賽表現', 'Competitions'), c: '#FFD38A' },
       ...others.map((o) => ({ id: o.id, n: String(o.items.filter((i) => !i.ph).length), k: o.k, c: o.c }))
     ];
     return {
-      ...base, people, earlyNo: isBy ? '08' : '07', comps, others, cats, early,
+      ...base, people, earlyNo: String(others.length + 2).padStart(2, '0'), hasEarly: early.length > 0, comps, others, cats, early,
       meta: [
         { k: L('學生', 'Student'), v: NAME },
         { k: L('已完成競賽', 'Competitions done'), v: L(mine.length + ' 場', String(mine.length)) },

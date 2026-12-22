@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -190,8 +206,8 @@ class Component extends DCLogic {
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
     const TBD = L('［待補充］', '[To be added]');
     const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
-    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
-    const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
+    const RD = (st, k, v, state) => ({ st, k, v: v === TBD ? '' : v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const LG = (d, k, v) => ({ d, k, v: v === TBD ? '' : v, vc: VC(v) });
     const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
     return {
       accent,
@@ -209,7 +225,7 @@ class Component extends DCLogic {
         { c: '#C9A8FF', tag: 'ESSAY', k: 'Harvard Crimson Global Essay Competition', v: L('全英文的寫作比賽，需要能用英文清楚寫出自己的想法。', 'An English essay competition: I need to put my ideas into clear written English.') },
         { c: '#7EE6D6', tag: 'SCIENCE FAIR', k: L('2028 國際科展', '2028 International Science Fair'), v: L('國際科展要用英文寫報告、做簡報，還要用英文回答評審的問題。', 'An international fair means an English report, an English presentation, and answering the judges in English.') }
       ],
-      toefl: [
+      toefl: ([
         { k: L('考試', 'THE TEST'), v: L('托福 iBT（新制 1–6 分）。先當作衡量程度的尺，不急著考。', 'TOEFL iBT (new 1–6 scale). A ruler for my level first; no rush to sit it.'), vc: '#C9CEF0' },
         { k: L('考試日期', 'TEST DATE'), v: TBD, vc: '#6E76A8' },
         { k: L('目標分數', 'TARGET SCORE'), v: TBD, vc: '#6E76A8' },
@@ -217,19 +233,19 @@ class Component extends DCLogic {
         { k: L('每天安排', 'DAILY PLAN'), v: L('每天 30–45 分鐘；天文、C++ 改用英文資料來學。', '30–45 minutes a day; learning astronomy and C++ from English sources.'), vc: '#C9CEF0' },
         { k: L('模擬考成績', 'PRACTICE SCORES'), v: TBD, vc: '#6E76A8' },
         { k: L('一起準備', 'STUDY PARTNER'), v: L('和 Bingyang 一起準備，互相督促。', 'Preparing with Bingyang, keeping each other on track.'), vc: '#C9CEF0' }
-      ],
+      ]).filter((x) => x.v !== TBD),
       logs: [
         LG('2026.11.27', L('訂下目標', 'Setting the goal'), L('在第 3 週的研發日誌裡，把「每天練英文口說 30 分鐘」列進下週目標。', 'In my week-3 journal I added “practise English speaking for 30 minutes a day” to next week’s goals.')),
         LG('2026.11.30', L('開始每天練習', 'Daily practice begins'), TBD),
         LG('2026.12.01', L('規劃托福準備', 'Planning for the TOEFL'), L('規劃接下來半年的托福準備，也列出想挑戰的國際競賽。', 'Planned the next six months of TOEFL prep and listed the international competitions I want to enter.')),
         LG('2026.12.03', L('英文學習 Day 1', 'English Day 1'), L('做了程度測驗、寫了四篇短文並重寫，決定先從寫作補起。整理出 11 條文法規則和 14 個新說法。', 'Took a placement test, wrote four short pieces and rewrote them, and decided to start with writing. Collected 11 grammar rules and 14 new expressions.'))
       ],
-      cards: [
-        CD('#7EE6D6', 'SPEAKING', L('口說', 'Speaking'), L('每天 30 分鐘。練習方式：［待補充］', '30 minutes a day. How I practise: [to be added]')),
+      cards: ([
+        CD('#7EE6D6', 'SPEAKING', L('口說', 'Speaking'), L('每天 30 分鐘。', '30 minutes a day.')),
         CD('#9DB4FF', 'LISTENING', L('聽力', 'Listening'), TBD),
         CD('#C9A8FF', 'READING', L('閱讀', 'Reading'), L('最難的推論題答對、最簡單的細節題卻答錯：理解和推理不錯，但還沒有真正逐句讀懂。', 'I got the hardest inference question right and the easiest detail question wrong: good at reasoning, but not yet reading every sentence closely.')),
         CD('#FFD38A', 'WRITING', L('寫作', 'Writing'), L('現在的重點。用英文寫自己的研究內容，一次一段；可以查單字，不翻整句。', 'The focus now. Writing about my own research in English, one paragraph at a time; looking up words is fine, translating whole sentences isn’t.'))
-      ],
+      ]).filter((x) => x.v !== TBD),
       levels: ['A2', 'A2+', 'B1-', 'B1', 'B1+', 'B2'].map((k, i) => ({ k, c: i <= 1 ? '#7EE6D6' : '#5C648F', bg: i <= 1 ? '#7EE6D6' : i === 2 ? 'linear-gradient(90deg, rgba(126,230,214,.5), #1E2448)' : '#1E2448', here: i === 1 ? L('現在', 'now') : i === 2 ? L('下一站', 'next') : '' })),
       finds: [
         { c: '#7EE6D6', tag: L('進步', 'PROGRESS'), v: L('時態穩定；he / she 後面會加 s；第四篇第一次沒有多加 be；會用 When I…, I… 的句型；不再需要中文括號。', 'Tenses are steady; I add -s after he / she; the fourth piece was my first with no extra “be”; I can use “When I…, I…”; no more Chinese in brackets.') },

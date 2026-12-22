@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -303,12 +319,14 @@ html.pg-leave::after{opacity:1;animation:none}
 
 </div>
 
+<sc-if value="{{rf.show}}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="rf-h" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #FFD38A">REFLECTION</span><h2 id="rf-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{rf.title}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{rf.lead}}</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
 <sc-for list="{{rf.items}}" as="r" hint-placeholder-count="3"><article style="display: flex; flex-direction: column; gap: 12px; padding: 26px 26px 28px; border-radius: 16px; background: #0E1230; border: 1px solid #252B52; border-top: 3px solid {{r.c}}"><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="font-size: 20px">{{r.icon}}</span><span style="font-size: 19px; font-weight: 700">{{r.k}}</span></span><span style="font-size: 13.5px; line-height: 1.6; color: {{r.c}}">{{r.q}}</span><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0; white-space: pre-line">{{r.v}}</p></article></sc-for>
 </div>
 </section>
+</sc-if>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
 <a href="Glow.dc.html" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
@@ -340,7 +358,7 @@ class Component extends DCLogic {
       box: boxBase + (kind === 'done' ? 'background: #0E1A1A; border: 1.5px solid ' + green + ';' : (kind === 'next' ? 'background: #0E1230; border: 1.5px solid ' + accent + ';' : 'background: transparent; border: 1.5px dashed #2F366A;'))
     });
     return {
-      rf: {
+      rf: ((o) => { const items = o.items.filter((x) => x.v !== L('［待填寫］', '[To be written]')); return { ...o, items, show: items.length > 0 }; })({
         title: L('反思', 'Reflection'),
         lead: L('做完之後回頭看：學到了什麼、卡在哪裡、下一次想怎麼做得更好。', 'Looking back: what we learned, where we got stuck, and what we would do better next time.'),
         items: [
@@ -348,7 +366,7 @@ class Component extends DCLogic {
           { icon: '◐', c: '#F28B82', k: L('遇到的困難', 'Where I got stuck'), q: L('最卡的是哪一步？當時怎麼想、怎麼解決？', 'What was the hardest step? How did I think it through and get past it?'), v: L('［待填寫］', '[To be written]') },
           { icon: '→', c: '#9DB4FF', k: L('下次想改進', 'Next time'), q: L('如果重來一次，我會改變什麼？接下來想挑戰什麼？', 'If I did it again, what would I change? What do I want to try next?'), v: L('［待填寫］', '[To be written]') }
         ]
-      },
+      }),
       accent, green,
       toZh: () => this.setState({ lang: 'zh' }),
       toEn: () => this.setState({ lang: 'en' }),

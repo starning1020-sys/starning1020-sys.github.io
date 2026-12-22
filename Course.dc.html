@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -143,6 +159,7 @@ html.pg-leave::after{opacity:1;animation:none}
 <span style="margin-top: auto; padding-top: 12px; border-top: 1px dashed #2F366A; font-size: 13px; color: #7C84B3; display: flex; justify-content: space-between; gap: 8px"><span>{{t.fileK}}{{it.file}}</span><sc-if value="{{it.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.href}}" style="color: {{it.c}}; text-decoration: none; font-weight: 500">{{t.readK}}</a></sc-if></span>
 </article></sc-for>
 </div>
+<sc-if value="{{tm.noItems}}" hint-placeholder-val="{{ false }}"><div style="padding: 36px 24px; border: 1px dashed #2F366A; border-radius: 16px; text-align: center; font-size: 15px; color: #7C84B3">{{t.emptyTerm}}</div></sc-if>
 </section>
 </sc-for>
 </div>
@@ -191,7 +208,7 @@ class Component extends DCLogic {
       { c: '#FFD38A', k: L('怎麼做', 'How'), v: TBD },
       { c: '#7EE6D6', k: L('學到什麼', 'What I learned'), v: TBD }
     ];
-    const ITEM = (c) => ({ c, hasLink: false, href: '', subj: L('［科目］', '[Subject]'), type: L('［書面報告／實作作品］', '[Written report / Project]'), title: L('［成果名稱］', '[Title]'), sum: L('［一句話介紹這份成果］', '[One line about this piece]'), rows: ROWS(), file: L('［待上傳］', '[Not uploaded yet]') });
+    const ITEM = (c) => ({ ph: true, c, hasLink: false, href: '', subj: L('［科目］', '[Subject]'), type: L('［書面報告／實作作品］', '[Written report / Project]'), title: L('［成果名稱］', '[Title]'), sum: L('［一句話介紹這份成果］', '[One line about this piece]'), rows: ROWS(), file: L('［待上傳］', '[Not uploaded yet]') });
     const MAX = 6;
     const yyTerms = [
       { id: 't1', no: '01', name: L('高一上・2026', 'Grade 10, Term 1 · 2026'), items: [
@@ -222,7 +239,7 @@ class Component extends DCLogic {
       { id: 't2', no: '02', name: L('高一下・2027', 'Grade 10, Term 2 · 2027'), items: [ITEM('#C9A8FF')], done: 0 }
     ];
     const rawTerms = isBy ? byTerms : yyTerms;
-    const terms = rawTerms.map((t) => ({ ...t, no: String(Number(t.no) + 1).padStart(2, '0'), count: L('已完成 ' + t.done + ' / ' + MAX + ' 件', t.done + ' / ' + MAX + ' done'), pct: Math.round((t.done / MAX) * 100) + '%' }));
+    const terms = rawTerms.map((t0) => { const items = t0.items.filter((it) => !it.ph).map((it) => ({ ...it, rows: it.rows.filter((rw) => rw.v !== TBD) })); return { ...t0, items, hasItems: items.length > 0, noItems: items.length === 0 }; }).map((t) => ({ ...t, no: String(Number(t.no) + 1).padStart(2, '0'), count: L('已完成 ' + t.done + ' / ' + MAX + ' 件', t.done + ' / ' + MAX + ' done'), pct: Math.round((t.done / MAX) * 100) + '%' }));
     const totalDone = rawTerms.reduce((s, t) => s + t.done, 0);
     return {
       ...base, people, terms,
@@ -243,6 +260,7 @@ class Component extends DCLogic {
         whoK: L('切換成員', 'MEMBER'),
         status: L('每學期更新', 'Updated each term'),
         title: L('課程學習成果', 'Coursework'),
+        emptyTerm: L('這學期的成果整理中 ✦', 'This term’s pieces are on their way ✦'),
         lead: L('每學期挑出最能代表自己的課堂作品，記下做了什麼、怎麼做，以及學到什麼。', 'Each term I pick the class work that best shows who I am, and record what I did, how, and what I learned.'),
         panelK: L('本學年進度', 'THIS YEAR'),
         panelNote: L('每學期最多上傳 6 件，學年結束前再挑出最滿意的。', 'Up to 6 pieces per term; the best ones are chosen at the end of the year.'),

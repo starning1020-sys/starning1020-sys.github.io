@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -155,8 +171,8 @@ class Component extends DCLogic {
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
     const TBD = L('［待補充］', '[To be added]');
     const VC = (v) => (v === TBD ? '#6E76A8' : '#A3A9CF');
-    const RD = (st, k, v, state) => ({ st, k, v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
-    const LG = (d, k, v) => ({ d, k, v, vc: VC(v) });
+    const RD = (st, k, v, state) => ({ st, k, v: v === TBD ? '' : v, vc: VC(v), c: state === 'done' ? '#7EE6D6' : state === 'now' ? '#FFD38A' : '#5C648F', bg: state === 'now' ? 'rgba(255,211,138,.06)' : '#0B0F22', bd: state === 'now' ? 'rgba(255,211,138,.45)' : '#1E2448' });
+    const LG = (d, k, v) => ({ d, k, v: v === TBD ? '' : v, vc: VC(v) });
     const CD = (c, tag, k, v) => ({ c, tag, k, v, vc: VC(v) });
     return {
       accent,
@@ -175,12 +191,12 @@ class Component extends DCLogic {
         LG('2026.11.30', L('訂下目標', 'Setting the goal'), L('買一本英文書準備托福，每天都讀一點。', 'Buy an English book to prepare for the TOEFL and read a little every day.')),
         LG('2026.12', L('開始每天讀', 'Reading every day'), TBD)
       ],
-      cards: [
+      cards: ([
         CD('#FFD38A', 'VOCABULARY', L('單字', 'Vocabulary'), L('目前最大的挑戰：要背的單字太多。從每天閱讀裡遇到的字開始累積。', 'The biggest challenge right now: so many words. Building up from the ones I meet in my daily reading.')),
         CD('#7EE6D6', 'READING', L('閱讀', 'Reading'), L('用一本托福準備的英文書，每天讀一點。', 'A little every day from an English TOEFL prep book.')),
         CD('#9DB4FF', 'LISTENING · SPEAKING', L('聽力・口說', 'Listening · Speaking'), TBD),
         CD('#C9A8FF', 'WRITING', L('寫作', 'Writing'), TBD)
-      ],
+      ]).filter((x) => x.v !== TBD),
       road: [
         RD(L('完成', 'DONE'), L('找到問題', 'Problem found'), L('單字量不夠，是現在最需要補的。', 'Vocabulary is what needs the most work right now.'), 'done'),
         RD(L('進行中', 'NOW'), L('每天讀一點', 'A little every day'), L('用托福準備書養成每天閱讀的習慣。', 'Building a daily reading habit with a TOEFL prep book.'), 'now'),

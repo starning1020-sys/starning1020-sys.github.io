@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -167,12 +183,12 @@ class Component extends DCLogic {
         { k: L('完成日期', 'Date'), v: L('2026/9/17 早上', 'Morning of September 17, 2026') },
         { k: L('軟體', 'Software'), v: 'Shapr3D' }
       ],
-      sections: [
+      sections: ([
         { h: L('這是什麼', 'What it is'), p: L('我的第一個 3D 模型。9/17 早上第一次打開 Shapr3D，拿起桌上自己的水壺，一邊看一邊照著建模。', 'My very first 3D model. On the morning of 17 September I opened Shapr3D for the first time, picked up my own water bottle and modeled it while looking at it.') },
         { h: L('模型裡有什麼', 'What’s in the model'), p: visual },
         { h: L('最困難的地方', 'The hardest part'), p: L('［建模時卡住的地方，以及你怎麼解決。例：壺蓋的滑蓋、弧形把手。］', '[Where you got stuck while modeling, and how you solved it — e.g. the sliding lid, or the arched handle.]') },
         { h: L('學到什麼・下次想改進', 'What I learned · Next time'), p: L('［這次練習學到哪些建模技巧？下次想做什麼？］', '[Which modeling skills did you pick up? What would you model next?]') }
-      ]
+      ]).filter((x) => !(typeof x.p === 'string' && /^[［\[]/.test(x.p.trim())))
     };
   }
 }

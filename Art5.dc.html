@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -156,17 +172,17 @@ class Component extends DCLogic {
         nextK: L('下一件作品', 'Next work'),
         nextV: L('〈淺意識〉', 'The Subconscious')
       },
-      meta: [
+      meta: ([
         { k: L('作者', 'By'), v: L('Yuyun Tsao', 'Yuyun Tsao') },
         { k: L('年份', 'Year'), v: L('2026', '2026') },
         { k: L('媒材', 'Medium'), v: L('[媒材]', '[Medium]') }
-      ],
-      sections: [
+      ]).filter((x) => !((s) => (typeof s === 'string' && /^[［\[]/.test(s.trim())))(x.v)),
+      sections: ([
         { h: L('創作動機', 'Why I made it'), p: L('[是什麼讓你想畫這幅畫？]', '[What made you want to paint this?]') },
         { h: L('畫面元素', 'What’s in the picture'), p: visual },
         { h: L('最困難的地方', 'The hardest part'), p: L('[創作時遇到的困難，以及你怎麼解決。]', '[What was hard, and how you solved it.]') },
         { h: L('學到什麼・下次想改進', 'What I learned · Next time'), p: L('[這幅畫讓你學到什麼？下次想嘗試什麼？]', '[What did you learn, and what would you try next time?]') }
-      ]
+      ]).filter((x) => !((s) => (typeof s === 'string' && /^[［\[]/.test(s.trim())))(x.p))
     };
   }
 }

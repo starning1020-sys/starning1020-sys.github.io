@@ -182,10 +182,10 @@ class Component extends DCLogic {
         { k: L('曲目', 'Work'), v: L('練習曲 作品 10 第 5 號〈黑鍵〉', 'Étude Op. 10 No. 5') },
         { k: L('影片', 'Video'), v: 'YouTube Shorts' }
       ],
-      sections: [
+      sections: ([
         { h: L('這首曲子', 'About the piece'), p: L('〈黑鍵〉是蕭邦作品 10 的第 5 首練習曲，降 G 大調。右手的旋律幾乎全部彈在黑鍵上，因此得名；輕快跳躍的快速音群，考驗手指的靈活與音色的乾淨。', 'The “Black Key” is the fifth of Chopin’s Op. 10 études, in G-flat major. Its right-hand part is played almost entirely on the black keys, hence the name; the light, fast figuration tests both agility and clarity of tone.') },
         { h: L('演奏心得', 'Notes from playing it'), p: L('[練這首曲子花了多久？最難的段落在哪裡？]', '[How long did it take to learn? Which passage was hardest?]') }
-      ]
+      ]).filter((x) => !(typeof x.p === 'string' && /^[［\[]/.test(x.p.trim())))
     };
   }
 }

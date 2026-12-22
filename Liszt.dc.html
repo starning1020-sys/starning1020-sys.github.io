@@ -182,10 +182,10 @@ class Component extends DCLogic {
         { k: L('曲目', 'Work'), v: L('《帕格尼尼大練習曲》第 3 首〈鐘〉', 'Grandes études de Paganini, No. 3') },
         { k: L('影片', 'Video'), v: 'YouTube Shorts' }
       ],
-      sections: [
+      sections: ([
         { h: L('這首曲子', 'About the piece'), p: L('〈鐘〉La Campanella 是李斯特根據帕格尼尼小提琴協奏曲第二號的終樂章主題改寫的鋼琴練習曲。右手在高音區不斷大跳、快速反覆同一個音，像小鈴鐺一樣叮叮作響，是公認很考驗技巧的曲子。', 'La Campanella is Liszt’s piano étude on the bell theme from the finale of Paganini’s Second Violin Concerto. The right hand leaps across the high register and repeats notes rapidly, ringing like a small bell; it is known as a real test of technique.') },
         { h: L('演奏心得', 'Notes from playing it'), p: L('[練這首曲子花了多久？最難的段落在哪裡？]', '[How long did it take to learn? Which passage was hardest?]') }
-      ]
+      ]).filter((x) => !(typeof x.p === 'string' && /^[［\[]/.test(x.p.trim())))
     };
   }
 }
