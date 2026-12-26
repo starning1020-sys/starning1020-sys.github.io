@@ -125,9 +125,10 @@ html.pg-leave::after{opacity:1;animation:none}
 <button type="button" onClick="{{p.open}}" aria-label="{{p.openLabel}}" style="display: block; width: 100%; padding: 0; border: 1px solid #252B52; border-radius: 6px; overflow: hidden; background: #0E1230; cursor: zoom-in">
 <img src="{{p.src}}" alt="{{p.alt}}" style="display: block; width: 100%; height: auto">
 </button>
-<figcaption style="display: flex; align-items: baseline; gap: 10px">
+<figcaption style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
 <span style="font-size: 13px; color: {{accent}}; font-variant-numeric: tabular-nums">{{p.n}}</span>
 <span style="font-size: 16px; font-weight: 500">{{p.title}}</span>
+<sc-if value="{{p.hasCredit}}" hint-placeholder-val="{{ false }}"><span style="flex-basis: 100%; font-size: 13px; color: #A3A9CF">{{p.credit}}</span></sc-if>
 </figcaption>
 </figure>
 </sc-for>
@@ -182,13 +183,18 @@ class Component extends DCLogic {
       { title: ['光之羽翼', 'Wings of Light'], src: './549560fd955d7ad877f56813af4f1b9e.jpg', alt: ['從藍色欄杆望向校舍中庭，一棵小樹與走過樓梯的人', 'Looking past a blue railing into the school courtyard: a young tree and a person crossing the stairs'] },
       { title: ['望', 'Gaze'], src: './b322ffb140541958123e9f5901c7bbf4.jpg', alt: ['暗框中的明亮中庭，樹立在白色花台上', 'A bright courtyard framed in darkness, a tree standing on a white planter'] },
       { title: ['倒影', 'Reflection'], src: './3a9b4a7584f2f4f9b6302d293bd929e9.jpg', alt: ['藍天下的斜角建築與光影，深色木地板', 'Angled building edges and light against blue sky, dark wooden deck'] },
-      { title: ['落', 'Fall'], src: './832407f53b2b1e92f75fc8039d177c2c.jpg', alt: ['從走廊欄杆望向藍天白雲與遠方城市', 'Blue sky and clouds over a distant city, seen from a balcony railing'] }
+      { title: ['落', 'Fall'], src: './832407f53b2b1e92f75fc8039d177c2c.jpg', alt: ['從走廊欄杆望向藍天白雲與遠方城市', 'Blue sky and clouds over a distant city, seen from a balcony railing'] },
+      { title: ['雲層之下', 'Beneath the Clouds'], src: './4b95afa88d7cadc0cd168460cbec1b28.jpg', alt: ['夕陽前的鐵道電桿與鋼架，滿天碎雲被染成金與藍', 'Railway poles and steel frames before sunset, under a sky of broken clouds lit gold and blue'], credit: ['攝影 Bingyang Chen・調色 Yuyun Tsao', 'Photo: Bingyang Chen · Colour: Yuyun Tsao'] },
+      { title: ['晚霞', 'Afterglow'], src: './05173d0f74cae0ded4fc57b2d353801d.jpg', alt: ['傍晚的天空，雲層從藍色漸漸染成橘金，下方是城市建築', 'An evening sky, clouds shading from blue to orange-gold above city buildings'] },
+      { title: ['城市夜色', 'City at Night'], src: './18e4ca9979e6143574df217ed4442209.jpg', alt: ['深夜從高處俯瞰城市，燈火點點，雲縫裡透出一點月光', 'A city seen from above late at night, scattered lights, a little moonlight through the clouds'] },
+      { title: ['月暈', 'Moon Halo'], src: './b2b70b3618430f0185bb6834b49c43f2.jpg', alt: ['深藍夜空中被雲霧包圍的月亮，下方是樹影和一盞路燈', 'The moon wrapped in haze in a deep blue night sky, above tree silhouettes and a street lamp'] }
     ];
     const photos = raw.map((p, i) => ({
       src: p.src,
       alt: L(p.alt[0], p.alt[1]),
       n: String(i + 1).padStart(2, '0'),
       title: L(p.title[0], p.title[1]),
+      credit: p.credit ? L(p.credit[0], p.credit[1]) : '', hasCredit: !!p.credit,
       openLabel: L('放大檢視：', 'View larger: ') + L(p.alt[0], p.alt[1]),
       open: () => this.setState({ open: i })
     }));
@@ -220,7 +226,7 @@ class Component extends DCLogic {
         back: L('← 回到所有作品', '← All works'),
         tag: L('攝影', 'Photography'),
         title: L('攝影作品', 'Photography'),
-        lead: L('透過高飽和的色調與明暗對比，捕捉學校的美。', 'Capturing the beauty of my school through saturated colour and strong light and shadow.'),
+        lead: L('透過高飽和的色調與明暗對比，捕捉學校的美，也記錄天空、晚霞與夜色。', 'Capturing the beauty of my school through saturated colour and strong light and shadow, and recording the sky, sunsets and night.'),
         byK: L('攝影', 'Photographer'), byV: L('Yuyun Tsao', 'Yuyun Tsao'),
         countK: L('張數', 'Photos'), countV: L(count + ' 張', String(count)),
         yearK: L('年份', 'Year'), yearV: '2026',

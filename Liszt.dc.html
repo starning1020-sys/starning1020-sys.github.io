@@ -123,8 +123,9 @@ html.pg-leave::after{opacity:1;animation:none}
 <img src="{{img}}" alt="{{t.alt}}" style="display: block; width: 100%; height: auto">
 <span aria-hidden="true" style="position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: rgba(6, 8, 24, 0.62); border: 1.5px solid rgba(238, 240, 255, 0.85); box-shadow: 0 0 28px rgba(157, 180, 255, 0.55); display: flex; align-items: center; justify-content: center; font-size: 30px; color: #EEF0FF; padding-left: 6px; box-sizing: border-box">▶</span>
 </a>
-<div style="max-width: 760px; margin: 24px auto 0; display: flex; justify-content: center">
+<div style="max-width: 760px; margin: 24px auto 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
 <a href="{{video}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: {{accent}}; color: #060818; font-size: 16px; font-weight: 700; text-decoration: none">{{t.watch}}</a>
+<a href="{{video2}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 1.5px solid {{accent}}; color: {{accent}}; font-size: 16px; font-weight: 700; text-decoration: none">{{t.watch2}}</a>
 </div>
 </div>
 
@@ -160,7 +161,7 @@ class Component extends DCLogic {
     const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
     return {
-      accent, img: './ea3fe6f27a945bdd6103dd2744c16f32.jpg', video: 'https://youtube.com/shorts/POnSpbrTSms',
+      accent, img: './ea3fe6f27a945bdd6103dd2744c16f32.jpg', video: 'https://youtube.com/shorts/POnSpbrTSms', video2: 'https://youtu.be/8b2iWAz2pC8',
       nextHref: 'Chopin.dc.html',
       toZh: () => this.setState({ lang: 'zh' }),
       toEn: () => this.setState({ lang: 'en' }),
@@ -170,6 +171,7 @@ class Component extends DCLogic {
         back: L('← 回到所有作品', '← All works'),
         tag: L('鋼琴演奏', 'Piano performance'),
         watch: L('▶ 在 YouTube 觀看演奏', '▶ Watch on YouTube'),
+        watch2: L('▶ 第二版・12/26 練習成果', '▶ Version 2 · practice, 26 Dec'),
         title: L('李斯特〈鐘〉', 'Liszt: La Campanella'),
         lead: L('李斯特《帕格尼尼大練習曲》第 3 首〈鐘〉的鋼琴演奏。點下面的影片封面，就能在 YouTube 觀看。', 'A piano performance of La Campanella, No. 3 of Liszt’s Grandes études de Paganini. Tap the cover below to watch on YouTube.'),
         alt: L('影片封面：星空下的鋼琴琴鍵，標題寫著李斯特〈鐘〉La Campanella', 'Video cover: piano keys under a starry sky, titled Liszt, La Campanella'),
@@ -180,7 +182,7 @@ class Component extends DCLogic {
         { k: L('演奏', 'Performer'), v: 'Yuyun Tsao' },
         { k: L('作曲', 'Composer'), v: L('李斯特 Franz Liszt', 'Franz Liszt') },
         { k: L('曲目', 'Work'), v: L('《帕格尼尼大練習曲》第 3 首〈鐘〉', 'Grandes études de Paganini, No. 3') },
-        { k: L('影片', 'Video'), v: 'YouTube Shorts' }
+        { k: L('影片', 'Video'), v: L('YouTube（第一版 Shorts・第二版 12/26 練習）', 'YouTube (v1 Shorts · v2 practice, 26 Dec)') }
       ],
       sections: ([
         { h: L('這首曲子', 'About the piece'), p: L('〈鐘〉La Campanella 是李斯特根據帕格尼尼小提琴協奏曲第二號的終樂章主題改寫的鋼琴練習曲。右手在高音區不斷大跳、快速反覆同一個音，像小鈴鐺一樣叮叮作響，是公認很考驗技巧的曲子。', 'La Campanella is Liszt’s piano étude on the bell theme from the finale of Paganini’s Second Violin Concerto. The right hand leaps across the high register and repeats notes rapidly, ringing like a small bell; it is known as a real test of technique.') },

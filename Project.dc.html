@@ -113,7 +113,7 @@ html.pg-leave::after{opacity:1;animation:none}
 </header>
 
 <section style="position: relative; overflow: hidden; border-bottom: 1px solid #1A1F42">
-<img src="./2edebad853fc502b605cf8ca1f604afd.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.18; filter: blur(6px)">
+<img src="./9b944fd9f9d0930d32a732da82983eba.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.18; filter: blur(6px)">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 8, 24, 0.5), #060818)"></div>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -129,27 +129,16 @@ html.pg-leave::after{opacity:1;animation:none}
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 112px">
-<sc-if value="{{vOpen}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 24px; padding: clamp(28px, 5vw, 56px); border-radius: 20px; border: 1.5px solid rgba(255,211,138,.4); background: radial-gradient(ellipse at 100% 0%, rgba(255,211,138,.08), transparent 60%), #0A0D24">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #FFD38A">{{v.inK}}</span><span style="font-size: clamp(22px, 2.6vw, 28px); font-weight: 700">{{vData.title}}</span></span><button type="button" class="vx-ghost" onClick="{{vLock}}">{{v.lock}}</button></div>
-<sc-for list="{{vData.sections}}" as="sx" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #1E2448"><span style="font-size: 18px; font-weight: 700">{{sx.h}}</span><span style="font-size: 15.5px; line-height: 1.85; color: #C9CEF0; white-space: pre-line">{{sx.p}}</span></div></sc-for>
-<span style="font-size: 13px; color: #6E76A8">{{v.note}} {{vData.updated}}</span>
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<figure style="margin: 0 auto; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 12px">
+<a href="./21a520141db48ee5ffc615f108eaa96a.jpg" target="_blank" rel="noopener" style="display: block; border-radius: 12px; overflow: hidden; border: 1px solid #252B52; background: #fff"><img src="./21a520141db48ee5ffc615f108eaa96a.jpg" alt="{{t.alt}}" style="display: block; width: 100%; height: auto"></a>
+<figcaption style="font-size: 14px; color: #A3A9CF">{{t.cap}}</figcaption>
+</figure>
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.aboutH}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #C9CEF0">{{t.aboutP}}</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #C9CEF0">{{t.resultP}}</p>
 </div>
-</sc-if>
-<sc-if value="{{vShut}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: clamp(36px, 6vw, 72px) clamp(20px, 4vw, 48px); border-radius: 20px; border: 1.5px dashed #2F366A; background: #0A0D24; text-align: center">
-<svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#FFD38A" stroke-width="3" stroke-linecap="round"><rect x="14" y="28" width="36" height="26" rx="6"></rect><path d="M22 28v-8a10 10 0 0 1 20 0v8"></path><circle cx="32" cy="41" r="3.5" fill="#FFD38A"></circle></svg>
-<h2 style="margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 700">{{t.lockH}}</h2>
-<p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.lockP}}</p>
-<span style="padding: 8px 18px; border-radius: 999px; border: 1px solid #2A3166; font-size: 14px; color: #A3A9CF">{{t.openWhen}}</span>
-<div style="width: min(100%, 520px); margin-top: 12px; padding-top: 24px; border-top: 1px solid #1E2448; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #FFD38A">{{v.k}}</span>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%"><label for="vx-pw" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{v.label}}</label><input id="vx-pw" class="vx-in" type="password" autocomplete="off" enterkeyhint="go" placeholder="{{v.ph}}" onKeyDown="{{vKey}}" onKeyUp="{{vStop}}" onKeyPress="{{vStop}}"><button type="button" class="vx-btn" onClick="{{vGo}}" disabled="{{vBusy}}">{{vBtn}}</button></div>
-<span role="status" aria-live="polite" style="min-height: 20px; font-size: 14px; color: #FF9DA7">{{vErr}}</span>
-</div>
-</div>
-</sc-if>
 </section>
 
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
@@ -199,9 +188,11 @@ class Component extends DCLogic {
         tag: L('藝術創作・漫畫', 'Art · Manga'),
         status: L('已完賽・未入選', 'Completed · not selected'),
         title: L('〈宇宙凝縮〉', 'Cosmos Condensed'),
-        lockH: L('作品整理中', 'Artwork coming soon'),
-        lockP: L('這件作品參加了鳥取漫畫比賽，已經完賽（這次沒有入選）。作品圖與創作內容整理好之後會放上來。', 'This piece was entered in the Tottori Manga Competition. The competition is over (it was not selected this time). The artwork and notes will be added here soon.'),
-        openWhen: L('整理後公開', 'Coming soon'),
+        alt: L('〈宇宙凝縮〉黑白針筆畫：頭上環繞著行星環的人形，身體裡畫滿齒輪、城市、螺旋、眼睛和 0 與 1 的圖案，正跨步向前', 'Cosmos Condensed, a black ink drawing: a figure with a planetary ring around its head, its body filled with gears, a city, spirals, an eye and patterns of 0s and 1s, striding forward'),
+        cap: L('〈宇宙凝縮〉，黑白針筆。點圖可看大圖。', 'Cosmos Condensed, black ink. Tap to view full size.'),
+        aboutH: L('這件作品', 'About this piece'),
+        aboutP: L('一個頭上環繞著行星環的人形正跨步向前。身體被切成許多區塊，每一塊都填滿不同的圖案：齒輪、城市大樓、螺旋、放射的線條、一隻流下淚滴的眼睛，還有一整片 0 和 1。整張畫只用黑色線條和密度不同的筆觸完成。', 'A figure with a planetary ring around its head strides forward. Its body is divided into many sections, each filled with a different pattern: gears, city buildings, spirals, radiating lines, an eye shedding a tear, and a whole field of 0s and 1s. The entire drawing is made only with black lines and strokes of varying density.'),
+        resultP: L('這件作品參加了鳥取漫畫比賽，結果已經公布，這次沒有入選。', 'This piece was entered in the Tottori Manga Competition. The results have been announced, and it was not selected this time.'),
         nextK: L('下一件作品', 'Next work'),
         nextV: L('〈日落〉', 'Sunset')
       }
