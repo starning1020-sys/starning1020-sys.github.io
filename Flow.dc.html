@@ -405,6 +405,30 @@ html.pg-leave::after{opacity:1;animation:none}
 
 </div>
 
+<section aria-labelledby="ds-h" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #FFD38A">REFLECTION</span><h2 id="ds-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{ds.title}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{ds.lead}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px">
+<sc-for list="{{ds.comps}}" as="c" hint-placeholder-count="2"><div style="{{c.box}}"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 12px; letter-spacing: 0.12em; color: #A3A9CF">{{c.no}} · {{c.date}}</span><span style="font-size: 16px; font-weight: 700; line-height: 1.45">{{c.name}}</span><span style="font-size: 14px; color: #FFD38A">{{c.res}}</span></span><sc-if value="{{c.cur}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid {{accent}}; color: {{accent}}">{{ds.here}}</span></sc-if><sc-if value="{{c.other}}" hint-placeholder-val="{{ false }}"><a href="{{c.href}}" style="flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: {{accent}}; text-decoration: none">{{ds.see}} →</a></sc-if></div></sc-for>
+</div>
+<article style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-radius: 16px; background: #0E1230; border: 1px solid #252B52">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700">{{ds.h1}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{ds.p1}}</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-radius: 16px; background: #0E1230; border: 1px solid #252B52">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700">{{ds.h2}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{ds.p2a}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{ds.p2b}}<strong style="color: #EFFFFC">{{ds.p2bold}}</strong>{{ds.p2c}}</p>
+<ol style="list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px"><sc-for list="{{ds.four}}" as="q" hint-placeholder-count="4"><li style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: rgba(95, 212, 200, 0.07); border: 1px solid rgba(95, 212, 200, 0.3); font-size: 15px; line-height: 1.6; color: #DFF8F4"><span aria-hidden="true" style="flex: none; font-weight: 700; color: #5FD4C8">{{q.n}}</span><span>{{q.x}}</span></li></sc-for></ol>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{ds.p2d}}</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 30px 30px 32px; border-radius: 16px; background: linear-gradient(160deg, #142B4A, #0A1230); border: 1px solid #2A3A66">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">{{ds.h3}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{ds.p3a}}</p>
+<blockquote style="margin: 0; padding: 18px 20px; border-radius: 12px; border-left: 3px solid #FFD38A; background: rgba(255, 211, 138, 0.06); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.6; font-weight: 700; color: #FFF3DA">{{ds.quote}}</blockquote>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #EEF0FF">{{ds.p3b}}</p>
+</article>
+</section>
+
 <sc-if value="{{rf.show}}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="rf-h" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 28px; border-top: 1px solid #1A1F42">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #FFD38A">REFLECTION</span><h2 id="rf-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{rf.title}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{rf.lead}}</p></div>
@@ -596,6 +620,31 @@ class Component extends DCLogic {
       ]
     });
     return {
+      ds: (() => {
+        const cur = 'flow';
+        const box = (on) => 'display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 14px; background: #0E1230; border: 1px solid ' + (on ? accent : '#252B52') + ';';
+        const comps = [
+          { id: 'ling', no: '01', href: 'Ling.dc.html', date: '2026.11.13', name: L('「淨零綠生活」3D 列印街道家具設計競賽', '“Net-Zero Green Living” 3D-Printed Street Furniture Design Competition'), res: L('決賽・全國優勝', 'Finals · National Winner') },
+          { id: 'flow', no: '02', href: 'Flow.dc.html', date: '2026.11.20', name: L('超夢大賞 全國高中職數位創意構想競賽', 'Super Dream Award: National High School Digital Creativity Competition'), res: L('決賽・佳作', 'Finals · Honourable Mention') }
+        ].map((c) => ({ ...c, cur: c.id === cur, other: c.id !== cur, box: box(c.id === cur) }));
+        return {
+          title: L('兩次設計賽', 'Two design competitions'),
+          lead: L('兩次全國級設計賽的決賽，放在一起看。', 'Two national design-competition finals, looked at together.'),
+          here: L('這一場', 'This one'), see: L('看這場', 'See this one'),
+          comps,
+          h1: L('我們不是不會設計', 'It was never that we couldn’t design'),
+          p1: L('設計賽也是一樣的問題：我們其實不是不會設計。莫名其妙就進了決賽兩次，更何況我們都是玩玩的。能兩次進全國級比賽的決賽，代表作品本身站得住。問題不在設計能力，而在我們怎麼把設計說給評審聽。', 'Our design competitions had the same problem: it was never that we could not design. We somehow made the finals twice, even though we were mostly doing it for fun. Reaching the finals of a national competition twice means the work itself holds up. The problem was not our design ability but how we explained our designs to the judges.'),
+          h2: L('第一次：把演講誤當成表演', 'The first time: mistaking the pitch for a performance'),
+          p2a: L('第一次參賽，我們誤把設計賽演講變成表演——以為要演得好看、氣氛做足，評審就會被打動。但經過兩次全國級的大賽後，我才知道不是這樣。', 'The first time, we turned our design pitch into a performance, thinking that if we acted it out well and built the atmosphere, the judges would be won over. After two national competitions, I learned that is not how it works.'),
+          p2b: L('設計賽的演講，要的是', 'A design-competition pitch needs to '), p2bold: L('表達這些事', 'get these things across'), p2c: L('：', ':'),
+          four: [{ n: '01', x: L('為什麼這樣設計', 'Why we designed it this way') }, { n: '02', x: L('它解決什麼問題', 'What problem it solves') }, { n: '03', x: L('我們怎麼想到', 'How we came up with it') }, { n: '04', x: L('怎麼驗證它真的有用', 'How we proved it actually works') }],
+          p2d: L('表演能讓人記得你，但說不清楚，評審就沒辦法給分。', 'A performance makes people remember you, but if you cannot explain clearly, the judges have nothing to score.'),
+          h3: L('兩次決賽教我們的事', 'What two finals taught us'),
+          p3a: L('兩次進決賽，兩次學到同一件事：', 'Two finals, and the same lesson both times:'),
+          quote: L('作品好只是入場券，表達才是決賽的比賽。', 'Good work is only the ticket in. Explaining it is what the final is really about.'),
+          p3b: L('下一次，我們要先想清楚評審需要聽懂什麼，再決定怎麼講——把設計的理由、過程和證據，一件一件說清楚。不是演給評審看，而是讓評審真的理解我們做了什麼。', 'Next time, we will first work out what the judges need to understand, and only then decide how to present it, laying out our reasons, process and evidence one by one. Not a show for the judges, but making sure they truly understand what we made.')
+        };
+      })(),
       accent, zh: !isEn, en: isEn, t, finalPhotos, rf, meta, pillars, nodes, space, tech, materials, moments, philosophy, fields, budget,
       toZh: () => this.setState({ lang: 'zh' }),
       toEn: () => this.setState({ lang: 'en' }),

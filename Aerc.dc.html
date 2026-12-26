@@ -48,6 +48,22 @@ addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComp
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="./favicon-32.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
 </head>
 <body>
 <x-dc>
@@ -136,6 +152,29 @@ html.pg-leave::after{opacity:1;animation:none}
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border-radius: 14px; background: #0B0F22; border: 1px solid #262C55"><span class="mono" style="font-size: 12px; letter-spacing: 0.18em; color: #7EE6D6">{{t.lessK}}</span><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{lessons}}" as="ls" hint-placeholder-count="5"><li style="font-size: 15.5px; line-height: 1.75; color: #C9CEF0">{{ls.x}}</li></sc-for></ul></div>
 </section>
 
+<section aria-labelledby="rb-h" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #FFD38A">REFLECTION</span><h2 id="rb-h" style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{rb.title}}</h2><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #A3A9CF; max-width: 680px">{{rb.lead}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+<sc-for list="{{rb.parts}}" as="p" hint-placeholder-count="2"><article style="{{p.box}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px"><span style="font-size: 13px; letter-spacing: 0.12em; color: #A3A9CF">{{p.no}} · {{p.tag}}</span><sc-if value="{{p.cur}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid {{accent}}; color: {{accent}}">{{rb.here}}</span></sc-if><sc-if value="{{p.other}}" hint-placeholder-val="{{ false }}"><a href="{{p.href}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: {{accent}}; text-decoration: none">{{rb.see}} →</a></sc-if></div>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700">{{p.h}}</h3>
+<sc-for list="{{p.ps}}" as="x" hint-placeholder-count="2"><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{x.x}}</p></sc-for>
+<div style="margin-top: 4px; padding: 16px 18px; border-radius: 12px; background: rgba(255, 211, 138, 0.06); border-left: 3px solid #FFD38A; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFD38A">{{rb.rfK}}</span><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #EEF0FF">{{p.rf}}</p></div>
+</article></sc-for>
+</div>
+<figure style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; align-items: center; padding: 24px; border-radius: 16px; background: #0E1230; border: 1px solid #252B52">
+<img src="./9dd8779e925d420facf802546e5c6c43.jpg" alt="{{rb.noteAlt}}" loading="lazy" style="width: 100%; max-width: 380px; justify-self: center; aspect-ratio: 1163 / 1200; object-fit: cover; border-radius: 10px; transform: rotate(-1.5deg); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45)">
+<figcaption style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: #FFD38A">{{rb.noteK}}</span><h3 style="margin: 0; font-size: 22px; font-weight: 700">{{rb.noteH}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.9; color: #C9CEF0">{{rb.noteP}}</p></figcaption>
+</figure>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 30px 30px 32px; border-radius: 16px; background: linear-gradient(160deg, #142B4A, #0A1230); border: 1px solid #2A3A66">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">{{rb.togH}}</h3>
+<sc-for list="{{rb.togPs}}" as="x" hint-placeholder-count="2"><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{x.x}}</p></sc-for>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #C9CEF0">{{rb.learnPre}}<strong style="color: #EFFFFC">{{rb.learnBold}}</strong>{{rb.learnPost}}</p>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{rb.check}}" as="c" hint-placeholder-count="5"><li style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(95, 212, 200, 0.08); border: 1px solid rgba(95, 212, 200, 0.35); font-size: 14px; color: #DFF8F4"><span aria-hidden="true" style="color: #5FD4C8">☐</span>{{c.x}}</li></sc-for></ul>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #EEF0FF">{{rb.close}}</p>
+</article>
+</section>
+
 <section style="border-top: 1px solid #1A1F42; background: #03040D">
 <a href="{{nextHref}}" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
 <span style="display: flex; flex-direction: column; gap: 8px">
@@ -160,6 +199,45 @@ class Component extends DCLogic {
     const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
     const X = (arr) => arr.map((x) => ({ x }));
     return {
+      rb: (() => {
+        const cur = 'aerc';
+        const box = (on) => 'display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 30px; border-radius: 16px; background: #0E1230; border: 1px solid ' + (on ? accent : '#252B52') + ';';
+        const parts = [
+          { id: 'tirt', no: '01', href: 'Tirt.dc.html', tag: L('TIRT 機器人競賽・2026.11.07', 'TIRT Robotics Competition · 7 Nov 2026'),
+            h: L('第一次：自己從零做，輸在穩定度', 'Round one: built from scratch, lost on stability'),
+            ps: X([
+              L('第一次參加機器人比賽，一次就同時比循跡和迷宮。我們的機器人兩次都是自己做的，完全沒有用模板；其他組很多是靠模板組一組的，但我們沒有。', 'Our first robotics competition, and we entered both line-following and the maze at once. Both of our robots were built by us, with no kit template at all. Many other teams assembled theirs from templates; we did not.'),
+              L('也因為是從零做，問題都出在穩定度上：循跡不穩、遙控時重心有點不穩，電量也是問題，我們用的電池本來就比較困難。最後沒有進。', 'Because we built from zero, our problems were all about stability: line-following was unreliable, the centre of gravity wobbled under remote control, and power was an issue too, since the battery we used was harder to work with. In the end we did not advance.')
+            ]),
+            rf: L('從零做讓我們真的理解每一部分怎麼運作，但比賽比的不只是「做得出來」，還要「每次都穩定跑完」。穩定度、重心、電量管理，這些看起來不起眼的細節，才是第一次比賽教我們的事。', 'Building from scratch made us truly understand how every part works. But a competition is not only about whether you can build it; it is about finishing reliably every single time. Stability, centre of gravity, power management: these unglamorous details are what our first competition taught us.') },
+          { id: 'aerc', no: '02', href: 'Aerc.dc.html', tag: L('AERC 亞洲機器人運動競技大賽・2026.12.12', 'AERC Asia Robot Sports Competition · 12 Dec 2026'),
+            h: L('第二次：準備充足，卻輸給小意外', 'Round two: well prepared, undone by a small accident'),
+            ps: X([
+              L('第二次機器人比賽，我們已經準備非常充足。結果比賽中在越野時，線脫落了，直接被取消資格。', 'For our second robotics competition we were very well prepared. Then, during the off-road section, a wire came loose and we were disqualified on the spot.')
+            ]),
+            rf: L('這次不是不會做，也不是沒準備，而是比賽現場的一個小意外，就把所有準備歸零。線怎麼固定、接頭怎麼防脫落、賽前怎麼逐項檢查，這些「不會被看見的準備」，和機器人本身一樣重要。', 'This time it was not that we could not build it, or that we had not prepared. One small accident on the day wiped out all that preparation. How the wires are secured, how connectors are kept from slipping, how we check everything item by item before a run: this unseen preparation matters as much as the robot itself.') }
+        ].map((p) => ({ ...p, cur: p.id === cur, other: p.id !== cur, box: box(p.id === cur) }));
+        return {
+          title: L('兩次機器人比賽', 'Two robotics competitions'),
+          lead: L('TIRT 和 AERC，兩次都沒有進。把兩次放在一起看，才看清楚真正要學的是什麼。', 'TIRT and AERC: we did not advance either time. Looking at the two together showed us what we really needed to learn.'),
+          here: L('這一場', 'This one'), see: L('看這場', 'See this one'), rfK: L('反思', 'REFLECTION'),
+          parts,
+          togH: L('兩次放在一起', 'Putting the two together'),
+          togPs: X([
+            L('兩次都沒有進，被刷掉都是因為一些小意外。', 'We did not advance either time, and both times it came down to small accidents.'),
+            L('但兩次的機器人都是自己做的、沒有用模板。模板能讓人更快站上起跑線，自己做則讓人知道每一顆螺絲、每一條線、每一份電量為什麼重要。', 'But both robots were our own, built without templates. A template gets you to the starting line faster; building it yourself teaches you why every screw, every wire and every bit of battery matters.')
+          ]),
+          learnPre: L('我們學到的不是「下次要更努力」，而是：', 'What we learned is not “try harder next time”, but this: '),
+          learnBold: L('把小意外變成檢查清單', 'turn small accidents into a checklist'),
+          learnPost: L('。', '.'),
+          check: X([L('循跡穩定度', 'Line-following stability'), L('重心', 'Centre of gravity'), L('電量', 'Battery'), L('線材固定', 'Secured wiring'), L('賽前逐項確認', 'Item-by-item pre-run check')]),
+          close: L('下一次，我們要帶著這份清單回來。', 'Next time, we are coming back with this list.'),
+          noteK: L('賽後便利貼', 'POST-RACE NOTE'),
+          noteH: L('我怎麼想？', 'What did I think?'),
+          noteP: L('機器人比賽原本進行順利，線路正確、也操控得不錯。結果比賽開始時，第一遍全過，第二次在跑越野時線突然脫落，怎麼控制都無法移動，結果就直接被淘汰。我們都覺得很可惜，因為差一點就有名次了，但回憶很美好。下次要再小心一點。', 'The competition was going well: the wiring was right and our driving was good. On the first run we cleared everything, but on the second, during the off-road section, a wire suddenly came loose and the robot would not move no matter what we did, so we were eliminated on the spot. We all felt it was a real shame, because we were so close to placing. But the memories are good ones. Next time, we will be a little more careful.'),
+          noteAlt: L('賽後手寫便利貼：我怎麼想？', 'Handwritten post-race sticky note: What did I think?')
+        };
+      })(),
       accent, nextHref: 'Ling.dc.html',
       toZh: () => this.setState({ lang: 'zh' }),
       toEn: () => this.setState({ lang: 'en' }),
