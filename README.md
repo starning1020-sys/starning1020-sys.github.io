@@ -1,65 +1,68 @@
+<div align="center">
+
+<a href="https://starning1020-sys.github.io/">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=34&duration=3200&pause=900&color=5FD4C8&center=true&vCenter=true&width=820&height=70&lines=STARNING+%E6%98%9F%E5%87%9D;Where+Science+Meets+Art;Code+%C2%B7+Design+%C2%B7+Space" alt="STARNING 星凝" />
+</a>
+
 # STARNING 星凝
 
-> 兩個高中生的研究團隊作品集網站
-> A portfolio site for STARNING, a two-person high-school research team.
+**Yuyun Tsao ・ Bingyang Chen**
 
-🌐 **網站：** https://starning1020-sys.github.io
+High school team turning curiosity into things people can see, touch and play.<br>
+用程式、設計和藝術，探索科學與哲學的交叉點。
 
-## 關於我們
+[![Portfolio](https://img.shields.io/badge/Portfolio-starning1020--sys.github.io-142B4A?style=for-the-badge&labelColor=0A0D24)](https://starning1020-sys.github.io/)
+[![YouTube](https://img.shields.io/badge/YouTube-%E6%98%9F%E5%87%9D-142B4A?style=for-the-badge&logo=youtube&logoColor=FF5A5A&labelColor=0A0D24)](https://www.youtube.com/@%E6%98%9F%E5%87%9D-r1f)
+[![Instagram](https://img.shields.io/badge/Instagram-@starning.studio-142B4A?style=for-the-badge&logo=instagram&logoColor=5FD4C8&labelColor=0A0D24)](https://www.instagram.com/starning.studio/)
 
-STARNING 是由 **Yuyun Tsao** 和 **Bingyang Chen** 組成的團隊。我們做科學研究、發明、程式與機器人，也參加國內外競賽。這個網站記錄我們做過的作品、參加過的比賽，以及每週的研發日誌。
-
-## 網站內容
-
-| 區塊 | 內容 |
-| --- | --- |
-| 作品 | 發明、設計、程式、文學與藝術作品，每件都有自己的專案頁 |
-| 競賽紀錄 | 參加過、準備中與評估中的比賽 |
-| 研發日誌 | 兩位成員各自的每週紀錄：本週進展、重要成果、遇到的問題、檢討與反思 |
-| 自主研究 | 天文、高階物理與數學、英文（托福）、C++ |
-| 成長星圖 | 用星座的方式呈現作品之間的關係 |
-| 星空領航員 | 網站內建的問答導覽，只根據網站內容回答 |
-
-網站支援中文與英文切換。
-
-## 檔案結構
-
-```
-index.html          首頁
-*.dc.html           各個專案頁、日誌頁與自主研究頁
-<hash>.jpg / .svg   網站用到的圖片（檔名是自動產生的編號）
-favicon-32.png      網站圖示
-apple-touch-icon-180.png
-```
-
-| 檔案 | 頁面 |
-| --- | --- |
-| `Weekly.dc.html` / `WeeklyB.dc.html` | Yuyun / Bingyang 的每週研發日誌 |
-| `Astro.dc.html` | 天文自主學習 |
-| `Math.dc.html` | 高階物理與數學研究筆記 |
-| `Eng.dc.html` / `EngB.dc.html` | Yuyun / Bingyang 的英文自主學習 |
-| `Cpp.dc.html` | C++ 自主學習 |
-| `Course.dc.html` | 課程學習成果 |
-| `Multi.dc.html` | 多元學習表現與證照 |
-
-## 更新方式
-
-1. 網站內容先在設計稿中修改。
-2. 匯出更新過的頁面與新圖片。
-3. 上傳到這個 repository，覆蓋同名的舊檔案，GitHub Pages 會自動更新。
-
-新增圖片時，記得和引用它的頁面一起上傳，否則圖片會顯示不出來。
-
-## 隱私
-
-- 網站上的成員一律使用英文名字，不公開學校名稱。
-- 照片中其他人的臉都已模糊處理。
-- 尚未公布結果的研究，內容只放在加密區，需要密碼才能查看。
-
-## 聯絡
-
-有任何問題，歡迎透過網站上的聯絡方式找我們。
+</div>
 
 ---
 
-© 2026 STARNING. All rights reserved.
+## 🔭 Current Focus
+
+- 🛰️ **JAXA 第七屆 Kibo-RPC**：為國際太空站上的 Astrobee 機器人寫程式，備賽中
+- 🎮 **《星辰凝結》**：第一款 Roblox 遊戲，開著太空艙找外星人、養出自己的星球，再跳進黑洞走過一輩子
+- 🎤 **SITCON 2027**：投稿 40 分鐘議程《沒有答案之後》
+- 🕹️ **網頁遊戲**：3D 空戰《戰鬥機模擬器》、2D 回合制戰略《潮境爭燈》
+
+---
+
+## 🏆 Honours
+
+| Year | Competition | Result |
+| :--: | :-- | :-- |
+| 2026 | 淨零綠生活 3D 列印街道家具設計競賽〈菱光倚影〉 | 🥇 全國優勝 |
+| 2026 | 超夢大賞 全國高中職數位創意構想競賽〈流〉 | 🏅 佳作（500+ 隊） |
+
+---
+
+## ✦ Featured Work
+
+| | |
+| :-- | :-- |
+| **〈菱光倚影〉** | 3D 列印街道家具，讓光與影成為城市裡的休息角落 |
+| **〈流〉** | 數位創意構想，從 500 多組隊伍中獲得佳作 |
+| **行程配網師** | 和泰 AI 黑客松：用旅遊人格加行程資料，推薦最適合的 eSIM |
+| **〈繪光燦影〉** | 讓光穿過透明圖卡投在紙上，孩子沿著光影描繪的無螢幕玩具 |
+| **《星辰凝結》** | Roblox 太空探險遊戲，用遊戲和藝術闡述科學與哲學 |
+
+👉 完整作品集：**[starning1020-sys.github.io](https://starning1020-sys.github.io/)**
+
+---
+
+## 🛠️ Tools
+
+![C++](https://img.shields.io/badge/C++-142B4A?style=flat-square&logo=cplusplus&logoColor=5FD4C8)
+![Java](https://img.shields.io/badge/Java-142B4A?style=flat-square&logo=openjdk&logoColor=5FD4C8)
+![JavaScript](https://img.shields.io/badge/JavaScript-142B4A?style=flat-square&logo=javascript&logoColor=5FD4C8)
+![Roblox Studio](https://img.shields.io/badge/Roblox_Studio-142B4A?style=flat-square&logo=roblox&logoColor=5FD4C8)
+![Canva](https://img.shields.io/badge/Canva-142B4A?style=flat-square&logo=canva&logoColor=5FD4C8)
+
+---
+
+<div align="center">
+
+*每一顆星星，都是凝結的光。*
+
+</div>
