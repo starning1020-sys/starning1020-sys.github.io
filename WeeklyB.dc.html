@@ -223,6 +223,19 @@ class Component extends DCLogic {
     // 每週一筆：最新的放最上面。新增一週就在 raw 最前面加一筆。
     const raw = [
       {
+        n: 6, range: '2026.12.21 – 12.27', c: '#9DB4FF',
+        title: L('終於說得出自己想要什麼，做出四個遊戲', 'Finally able to say what I want, and four games made'),
+        tags: X([L('遊戲製作', 'Game making'), L('AI 寫程式', 'Coding with AI'), L('人臉辨識', 'Face recognition'), L('時間管理', 'Time management')]),
+        learn: X([
+          L('學到怎麼下指令讓 AI 寫程式。國中的時候用 Canva 寫過一個遊戲，那時候喜歡玩坦克之類的，但寫出來的都不是我想像的樣子；那時候表達能力很差，所以做不出來。現在比以前好很多了，大概都知道怎麼把自己的想法講清楚', 'Learned how to give AI instructions to write code. In junior high I made a game in Canva because I liked tank games, but it never came out the way I imagined; I was bad at explaining what I wanted back then, so I couldn’t make it. I’m much better now and mostly know how to put my ideas into words'),
+          L('先用 Muse 做了一個戰機遊戲，改了好幾次，改到自己覺得還可以；同學說還能用 Claude，就把檔案匯過去，畫質變得很好，bug 也少了一些', 'First made a fighter-jet game in Muse and revised it several times until I was happy with it; a classmate said I could also use Claude, so I moved the file over, and the graphics got much better with fewer bugs')
+        ]),
+        high: L('先做好一個戰機遊戲，從 Muse 搬到 Claude 之後畫質變得很好，bug 也變少了，雖然還是有。\n目前已經做了四個遊戲！', 'Finished a fighter-jet game first; after moving it from Muse to Claude, the graphics got much better and there were fewer bugs, though some are still there.\nI have made four games so far!'),
+        hard: L('禮拜三下午在資訊教室聽一位科大教授講 AI 人臉辨識系統，接著用教授給的東西實作，但我完全聽不懂、也完全沒有經驗，後來就開始做自己的事了。', 'On Wednesday afternoon a university professor taught us about AI face-recognition systems in the computer lab, and we then worked with the materials he gave us, but I understood none of it and had no experience, so I ended up doing my own thing.'),
+        ref: L('這個禮拜基本上沒有讀到數學，都在看單字，所以要把數學看一下，不然一直沒讀會越來越爛。還有時間沒有控制好。', 'I barely studied maths this week and spent the time on vocabulary instead, so I need to look at maths, or it will keep getting worse. I also didn’t manage my time well.'),
+        next: L('1. 把時間利用得更好：常常因為一些事情，導致很多事情沒辦法處理\n2. 把這週沒讀的數學補回來\n3. 目標雖然不大，但一步一步慢慢做', '1. Use my time better: things often come up and leave a lot of other things undone\n2. Catch up on the maths I skipped this week\n3. The goals aren’t big, but take them one step at a time')
+      },
+      {
         n: 5, range: '2026.12.14 – 12.20', c: '#7FD1C7',
         title: L('串聯並聯，像變魔術一樣', 'Series and parallel, like a magic trick'),
         tags: X([L('基本電學', 'Basic electricity'), L('電子學', 'Electronics'), L('公式', 'Formulas'), L('休息', 'Rest')]),

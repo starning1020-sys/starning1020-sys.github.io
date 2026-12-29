@@ -231,7 +231,12 @@ class Component extends DCLogic {
           { c: '#9DB4FF', k: L('做了什麼', 'What I did'), v: L('美術課的超現實風格繪畫，2026.12.11 完成。', 'A surreal drawing for art class, finished on 11 Dec 2026.') },
           { c: '#FFD38A', k: L('怎麼畫', 'How'), v: L('主體用鉛筆一層層排出明暗，樹枝加上紫、藍、黃的色鉛筆，邊緣用橘黃色打底。', 'Built up in layers of graphite, with purple, blue and yellow coloured pencil in the branches and an orange wash at the edges.') },
           { c: '#7EE6D6', k: L('學到什麼', 'What I learned'), v: TBD }
-        ], file: L('已上傳到作品集', 'On the portfolio') }], done: 4 },
+        ], file: L('已上傳到作品集', 'On the portfolio') },
+        { c: '#7EE6D6', hasLink: true, href: 'Door.dc.html', subj: L('資訊', 'Computing'), type: L('實作作品・C++ 程式設計', 'Project · C++ programming'), title: L('〈門後〉', 'Behind the Door'), sum: L('用 C++ 寫的恐怖校園密室逃脫文字遊戲，11 個場景、2 種結局。', 'A horror school escape-room text game in C++, with 11 scenes and 2 endings.'), rows: [
+          { c: '#9DB4FF', k: L('做了什麼', 'What I did'), v: L('資訊課的程式作業：寫一個文字密室逃脫遊戲。玩家從三道門選一扇，在夜晚的學校裡找鑰匙逃出去；另外做了一頁海報和完整流程圖。', 'A programming assignment for computing class: a text escape-room game. The player picks one of three doors and hunts for the key to escape the school at night. I also made a one-page poster and a full flowchart.') },
+          { c: '#FFD38A', k: L('怎麼做', 'How'), v: L('先畫流程圖，再用 scene 變數幫每個房間編號，放進 while 迴圈，用 choice 決定下一個 scene；打體育老師那關用「輸入的數字＋步數」的奇偶決定勝負。', 'I drew a flowchart first, then numbered each room with a scene variable inside a while loop, with choice setting the next scene; the fight with the PE teacher is decided by whether “your number + the step count” is even or odd.') },
+          { c: '#7EE6D6', k: L('學到什麼', 'What I learned'), v: L('原本每個房間都用 if／else 分開寫，遇到房間裡還有選擇、還能回頭，程式就亂掉；改成用 scene 搭配 choice 之後，整個結構清楚很多。也發現先把流程圖畫好，寫程式時比較不會腦袋打結。', 'I first wrote each room as separate if/else blocks, which fell apart once rooms had choices and ways back; switching to scene plus choice made the whole structure much clearer. I also found that drawing the flowchart first kept my head from getting tangled while coding.') }
+        ], file: L('已上傳到作品集', 'On the portfolio') }], done: 5 },
       { id: 't2', no: '02', name: L('高一下・2027', 'Grade 10, Term 2 · 2027'), items: [ITEM('#FFD38A')], done: 0 }
     ];
     const byTerms = [

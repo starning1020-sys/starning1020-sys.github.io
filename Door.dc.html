@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>STARNING：課堂作品〈門後〉C++ 文字密室逃脫</title>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script src="./support.js"></script>
+<script>
+(function(){var d=document.documentElement;
+addEventListener('pageshow',function(){d.classList.remove('pg-leave')});
+document.addEventListener('click',function(e){
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+var u;try{u=new URL(a.href,location.href)}catch(_){return}
+if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
+if(u.pathname===location.pathname&&u.search===location.search)return;
+try{sessionStorage.setItem('sy:'+location.pathname,String(scrollY));sessionStorage.setItem('ret:'+location.pathname,'1')}catch(_){}
+var rf=null;try{rf=document.referrer?new URL(document.referrer):null}catch(_){}
+var nm=function(p){return p.replace(/\/(index\.html|Main\.dc\.html)$/,'/')};
+if(rf&&rf.origin===location.origin&&nm(rf.pathname)===nm(u.pathname)&&!u.hash&&history.length>1){e.preventDefault();history.back();return}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();d.classList.add('pg-leave');setTimeout(function(){location.href=a.href},300);
+});})();
+</script>
+<script>
+(function(){try{
+var path=location.pathname,key='sy:'+path,done=false,t0=Date.now();
+function stop(){done=true}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true})});
+addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(scrollY))}catch(_){}});
+var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+var id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';
+var saved=null;try{saved=+sessionStorage.getItem(key)}catch(_){}
+var ret=false;try{ret=sessionStorage.getItem('ret:'+path)==='1';sessionStorage.removeItem('ret:'+path)}catch(_){}
+if(!id&&!((nav==='reload'||nav==='back_forward'||same||ret)&&saved>0))return;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){
+ if(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().height>0){el.scrollIntoView({block:'start'});return true}}
+ else if(document.documentElement.scrollHeight>=saved+innerHeight*0.5){scrollTo(0,saved);return true}
+ return false}
+(function tick(){if(done)return;if(go()){setTimeout(function(){if(!done)go()},450);setTimeout(function(){if(!done)go()},1200);return}
+ if(Date.now()-t0<5000)requestAnimationFrame(tick)})();
+addEventListener('hashchange',function(){id=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):''});
+}catch(_){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070B1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STARNING">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('SW register failed',e)})})}</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060818}
+a{color:#EEF0FF}a:hover{color:#C9CEF0}
+
+/* STARNING brand light */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 42vw at 88% -8%,rgba(157,180,255,.13),transparent 62%),radial-gradient(52vw 40vw at -8% 108%,rgba(201,168,255,.10),transparent 60%)}
+
+html,body{overflow-anchor:none}
+
+/* STARNING soft page transition */
+body{animation:pgIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.pg-leave body{animation:pgOut .3s ease forwards}
+@keyframes pgOut{to{opacity:0;transform:translateY(-6px)}}
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:radial-gradient(46vmax 36vmax at 50% 45%,rgba(157,180,255,.20),rgba(201,168,255,.07) 45%,transparent 72%);opacity:0;transition:opacity .3s ease;animation:pgGlow 1s ease both}
+html.pg-leave::after{opacity:1;animation:none}
+@keyframes pgGlow{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){body{animation:none}html.pg-leave body{animation:none}html::after{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif; color: #EEF0FF; background: #060818; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #1A1F42">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="./969d314864f4f81c57b195951742050c.svg" alt="" aria-hidden="true" width="30" height="31" style="display: block; width: 30px; height: auto; filter: drop-shadow(0 0 6px rgba(157, 180, 255, 0.75))">
+<img src="./7d360e0a6d18bf591d8c97441450e22f.svg" alt="STARNING" width="126" height="34" style="display: block; height: 34px; width: auto; filter: drop-shadow(0 2px 0 rgba(74, 64, 170, 0.8)) drop-shadow(0 0 6px rgba(157, 180, 255, 0.45))"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" style="font-size: 15px; text-decoration: none; padding: 10px 0">{{t.back}}</a>
+<div role="group" aria-label="語言 Language" style="display: flex; gap: 4px; padding: 3px; border: 1px solid #2A3166; border-radius: 999px; background: #0B0F28">
+<button type="button" onClick="{{toZh}}" aria-pressed="{{zhPressed}}" style="{{zhBtn}}">中文</button>
+<button type="button" onClick="{{toEn}}" aria-pressed="{{enPressed}}" style="{{enBtn}}">EN</button>
+</div>
+</div>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #2A3166; background: #0B0F28; border-radius: 999px; font-size: 14px; color: {{accent}}">{{t.tag}}</span>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700">{{t.title}}</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.7; color: #A3A9CF; max-width: 760px">{{t.lead}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 28px; border-top: 1px solid #1F2550; max-width: 760px">
+<sc-for list="{{meta}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #A3A9CF">{{m.k}}</span><span style="font-size: 16px; font-weight: 500">{{m.v}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<figure style="margin: 0 auto; max-width: 960px; background: #0E1230; border: 1px solid #252B52; border-radius: 6px; overflow: hidden">
+<img src="{{img}}" alt="{{t.alt}}" style="display: block; width: 100%; height: auto">
+</figure>
+<figcaption style="margin: 12px auto 0; max-width: 960px; font-size: 14px; color: #A3A9CF">{{t.cap}}</figcaption>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 64px">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 64px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{s.h}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; grid-column: span 2; min-width: 0; color: #C9CEF0">{{s.p}}</p>
+</div>
+</sc-for>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.playH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.playP}}</p>
+<div style="max-width: 860px; width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid #3A1E2E; background: #07060C; box-shadow: 0 0 40px rgba(180, 30, 50, 0.12)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #120B14; border-bottom: 1px solid #2A1622">
+<span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span></span>
+<span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #8A7A90">door.cpp ・ {{g.stepK}} {{g.step}}</span>
+<button type="button" onClick="{{g.restart}}" style="font: inherit; font-size: 13px; padding: 6px 12px; min-height: 36px; border-radius: 999px; border: 1px solid #4A2A3A; background: transparent; color: #E8C8D0; cursor: pointer">{{t.restart}}</button>
+</div>
+<div id="door-log" role="log" aria-live="polite" style="height: 420px; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; font-family: ui-monospace, Menlo, Consolas, 'Noto Sans TC', monospace; font-size: 15px; line-height: 1.75">
+<sc-for list="{{g.log}}" as="ln" hint-placeholder-count="4"><p style="{{ln.st}}">{{ln.x}}</p></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border-top: 1px solid #2A1622; background: #0C0810">
+<sc-for list="{{g.opts}}" as="op" hint-placeholder-count="3"><button type="button" onClick="{{op.go}}" style="{{op.st}}">{{op.label}}</button></sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #7C84B3">{{t.playNote}}</p>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.varH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.varP}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px"><sc-for list="{{vars}}" as="v" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 14px; background: linear-gradient(160deg, #142B4A, #0A1230); border: 1px solid #253A66"><code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; font-weight: 700; color: {{accent}}">{{v.k}}</code><span style="font-size: 16px; line-height: 1.75; color: #C9CEF0">{{v.v}}</span></div></sc-for></div>
+<pre style="margin: 0; padding: 20px 22px; border-radius: 14px; background: #07091A; border: 1px solid #252B52; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.7; color: #C9CEF0">{{code}}</pre>
+<p style="margin: 0; font-size: 14px; color: #7C84B3">{{t.codeNote}}</p>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.flowH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.flowP}}</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="{{flowImg}}" target="_blank" rel="noopener" style="display: block"><img src="{{flowImg}}" alt="{{t.flowAlt}}" loading="lazy" style="display: block; width: 100%; max-width: 960px; height: auto; border-radius: 12px; border: 1px solid #252B52; background: #FFFFFF"></a><figcaption style="font-size: 14px; color: #A3A9CF">{{t.flowCap}}</figcaption></figure>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.fixH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9CEF0">{{t.fixP}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{fixes}}" as="q" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 24px; padding: 18px 20px; border-radius: 14px; background: #0E1230; border: 1px solid #252B52"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 13px; color: #F28B82">{{t.probK}}</b><span style="font-size: 16px; line-height: 1.75; color: #C9CEF0">{{q.a}}</span></span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 13px; color: #7EE6D6">{{t.fixK}}</b><span style="font-size: 16px; line-height: 1.75; color: #C9CEF0">{{q.b}}</span></span></div></sc-for></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.refH}}</h2>
+<blockquote style="margin: 0; padding: 4px 0 4px 24px; border-left: 2px solid #C9A8FF"><p style="margin: 0; font-size: 18px; line-height: 2; color: #EEF0FF; white-space: pre-line; max-width: 820px">{{t.refP}}</p></blockquote>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">{{t.posterH}}</h2>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="{{posterImg}}" alt="{{t.posterAlt}}" loading="lazy" style="display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; border: 1px solid #252B52"><figcaption style="font-size: 14px; color: #A3A9CF">{{t.posterCap}}</figcaption></figure>
+</section>
+
+<section style="border-top: 1px solid #1A1F42; background: #03040D">
+<a href="{{nextHref}}" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: #EEF0FF">
+<span style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; color: #A3A9CF">{{t.nextK}}</span>
+<span style="font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em">{{t.nextV}}</span>
+</span>
+<span style="font-size: 32px; color: {{accent}}" aria-hidden="true">→</span>
+</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9DB4FF","options":["#9DB4FF","#C9A8FF","#FFD38A","#7EE6D6"]},"startLang":{"editor":"enum","default":"zh","options":["zh","en"]},"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  state = { lang: null, scene: 1, step: 1, wantNum: false, done: false, log: null };
+
+  componentDidUpdate() {
+    try { const el = document.getElementById('door-log'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {}
+  }
+
+  // 依照原本 C++ 程式的劇情與分支，一字一句搬到網頁上
+  scenes() {
+    return {
+      1: { text: ['那天晚上，我睜開迷濛雙眼，一醒來，便見眼前模糊空氣瀰漫，一股不好的預感爬上心頭....', '「叩...叩...叩....」三道門浮現於眼前。'], q: '要走哪扇？',
+        opts: [['第一扇：通往體育辦公室的門，裡面傳來巨大的咬牙聲', [], 2], ['第二扇：發著光芒，一股臭味纏繞臥室', [], 3], ['第三扇：傳出細小的嗚咽聲', [], 7]] },
+      2: { text: ['你往前走，一個面露生煞的體育老師在你面前舉起槍枝。'], q: '現在，你該怎麼做？',
+        opts: [['跟他拼了（有勝算）', ['你舉起拳頭往他臉上揍！'], 'NUM'], ['舉手投降', [], 99]] },
+      3: { text: ['你往前走，前面出現了兩扇門，其中一扇門在發光。'], q: '要怎麼做？',
+        opts: [['開沒發光的那扇', [], 4], ['開發光的那扇', [], 6]] },
+      4: { text: ['你打開看，發現一位化學老師在你面前。'], q: '要打招呼嗎？',
+        opts: [['要', ['老師開始發出奇怪的聲音，露出凶神惡煞的臉。'], 99], ['不要', ['你默默走向前。'], 5]] },
+      5: { text: [], q: '你要做什麼？',
+        opts: [['對他微笑', ['老師開始發出奇怪的聲音，露出凶神惡煞的臉。'], 99], ['繞過他', ['安全度過！'], 100], ['什麼都不做', [], 99]] },
+      6: { text: ['前面是發光但侵蝕性超強的化學藥劑，不斷往你這裡襲來！'], q: '要關門嗎（可以躲避）？',
+        opts: [['關', ['你關上門，回到前面的門。'], 3], ['不關', [], 99]] },
+      7: { text: ['有一位戴著眼罩、抱著兔娃娃的小女孩，頭髮很亂，看不清臉，', '她穿著破舊的制服，看起來是這裡的學生。'], q: '你要做什麼？',
+        opts: [['關門走人', ['你回到選擇門的地方。'], 1], ['給她吃的', [], 8]] },
+      8: { text: [], q: '要給什麼？',
+        opts: [['棒棒糖', ['小女孩開始變異！'], 9], ['漢堡', ['她笑出來了，摘下眼罩，然後叫你一聲爸爸，但你不是她爸...'], 10]] },
+      9: { text: ['你覺得很可怕，發現旁邊有一扇聯通門。'], q: '要打開嗎？',
+        opts: [['要', ['你去到了隔壁化學教室。'], 6], ['不要', ['你被她吃掉了。'], 99]] },
+      10: { text: ['這時她問你要不要帶她回家。'], q: '要怎麼辦？',
+        opts: [['不帶回家', ['她堵住路口，不讓你走。'], 11], ['答應她，把她帶回家養', ['她笑著跟在你身後。'], 100]] },
+      11: { text: [], q: '怎麼辦？',
+        opts: [['快速跑到她身後', [], 100], ['放棄遊戲', [], 99]] }
+    };
+  }
+
+  // 進入一個場景：跟 while 迴圈一樣，每走一圈 step + 1
+  enter(scene, step, log) {
+    const S = this.scenes();
+    if (scene === 99) return { scene: 0, step, wantNum: false, done: true, log: [...log, { k: 'lose', x: '遊戲結束，你輸了，將永遠地被囚禁在夜晚的學校裡。' }] };
+    if (scene === 100) return { scene: 0, step, wantNum: false, done: true, log: [...log, { k: 'win', x: '你拿到鑰匙，成功逃出學校！' }] };
+    const sc = S[scene];
+    const add = [{ k: 'gap', x: '' }, ...sc.text.map((x) => ({ k: 'say', x })), { k: 'ask', x: sc.q }];
+    return { scene, step, wantNum: false, done: false, log: [...log, ...add] };
+  }
+
+  start() {
+    return this.enter(1, 1, [{ k: 'title', x: '門後...歡迎來到文字密室逃脫-校園篇' }]);
+  }
+
+  pick(i) {
+    const st = this.state.log ? this.state : { ...this.state, ...this.start() };
+    const sc = this.scenes()[st.scene];
+    const [label, lines, next] = sc.opts[i];
+    const log = [...st.log, { k: 'me', x: '> ' + (i + 1) + '. ' + label }, ...lines.map((x) => ({ k: 'say', x }))];
+    if (next === 'NUM') { this.setState({ ...st, log: [...log, { k: 'ask', x: '快！！輸入一個數字決定你的命運吧。' }], wantNum: true }); return; }
+    this.setState(this.enter(next, st.step + 1, log));
+  }
+
+  num(n) {
+    const st = this.state;
+    const log = [...st.log, { k: 'me', x: '> ' + n }];
+    if ((n + st.step) % 2 === 0) this.setState(this.enter(100, st.step + 1, [...log, { k: 'say', x: '帥啦！他死了' }]));
+    else this.setState(this.enter(99, st.step + 1, [...log, { k: 'say', x: '他沒死，舉起槍朝你的胸口，你露出驚恐的面色...' }]));
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#9DB4FF';
+    const isEn = (this.state.lang || this.props.startLang || 'zh') === 'en';
+    const L = (zh, en) => (isEn ? en : zh);
+    const tbase = 'font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; min-height: 44px; min-width: 52px; border-radius: 999px; border: none; cursor: pointer;';
+    const onStyle = tbase + ' background: ' + accent + '; color: #060818;';
+    const offStyle = tbase + ' background: transparent; color: #EEF0FF;';
+
+    const game = this.state.log ? this.state : { ...this.state, ...this.start() };
+    const lineStyle = {
+      title: 'margin: 0; color: #FF8A8A; font-weight: 700;',
+      gap: 'margin: 0; height: 4px;',
+      say: 'margin: 0; color: #E6E0EA;',
+      ask: 'margin: 0; color: #FFD38A;',
+      me: 'margin: 0; color: #7EE6D6;',
+      win: 'margin: 8px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(126, 230, 214, 0.12); color: #7EE6D6; font-weight: 700;',
+      lose: 'margin: 8px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(242, 80, 90, 0.14); color: #FF8A8A; font-weight: 700;'
+    };
+    const btn = 'font: inherit; font-size: 15px; text-align: left; padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #4A2A3A; background: #1A0E16; color: #F2E6EA; cursor: pointer;';
+    let opts;
+    if (game.done) opts = [{ label: L('↻ 再玩一次', '↻ Play again'), st: btn + ' border-color: #7EE6D6; color: #7EE6D6;', go: () => this.setState(this.start()) }];
+    else if (game.wantNum) opts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ label: String(n), st: btn + ' min-width: 48px; text-align: center; font-family: ui-monospace, Menlo, monospace;', go: () => this.num(n) }));
+    else opts = this.scenes()[game.scene].opts.map((o, i) => ({ label: (i + 1) + '. ' + o[0], st: btn, go: () => this.pick(i) }));
+
+    return {
+      accent, img: './94f68035bc7b1a052a7ec56bc56fa82a.jpg',
+      flowImg: './f3ead0103357082332c0ae7d34427f73.jpg',
+      posterImg: './d83a7ab42bee6f0ddfcc1bb10d44f261.jpg',
+      nextHref: 'Cpp.dc.html',
+      toZh: () => this.setState({ lang: 'zh' }),
+      toEn: () => this.setState({ lang: 'en' }),
+      zhPressed: isEn ? 'false' : 'true', enPressed: isEn ? 'true' : 'false',
+      zhBtn: isEn ? offStyle : onStyle, enBtn: isEn ? onStyle : offStyle,
+      g: {
+        log: game.log.map((ln) => ({ x: ln.x, st: lineStyle[ln.k] })),
+        opts,
+        step: String(game.step),
+        stepK: 'step =',
+        restart: () => this.setState(this.start())
+      },
+      t: {
+        back: L('← 回到所有作品', '← All works'),
+        tag: L('課堂學習成果・資訊課・C++', 'Coursework · Computing · C++'),
+        title: L('〈門後〉', 'Behind the Door'),
+        lead: L('一個用 C++ 寫的恐怖校園密室逃脫文字遊戲。半夜醒來，眼前出現三道門，你要在夜晚的學校裡找到鑰匙逃出去。', 'A horror escape-room text game set in a school, written in C++. You wake at night to find three doors in front of you, and must find the key and escape the school before morning.'),
+        alt: L('海報插畫：昏暗的走廊裡站著化學老師、抱著兔娃娃的小女孩和舉槍的體育老師，後面是一扇紅色的門', 'Poster art: a chemistry teacher, a girl hugging a toy rabbit and a PE teacher holding a gun stand in a dark corridor before a red door'),
+        cap: L('作品海報的插畫：三扇門後面，分別藏著三個角色。', 'Art from the project poster: behind each of the three doors waits a different character.'),
+        playH: L('線上試玩', 'Play it here'),
+        playP: L('把原本在終端機裡跑的 C++ 程式，照同樣的劇情和分支搬到網頁上。按下選項，就跟在程式裡輸入數字一樣。', 'The original C++ program runs in a terminal; here it is rebuilt on the web with the same story and branches. Clicking an option works just like typing its number into the program.'),
+        playNote: L('遊戲內容是中文。打體育老師那一關，會跟原本的程式一樣，用「你輸入的數字 ＋ 目前步數」的奇偶決定勝負。', 'The game text is in Chinese. In the fight with the PE teacher, just like the original program, the result depends on whether “your number + the current step count” is even or odd.'),
+        restart: L('重新開始', 'Restart'),
+        varH: L('變數與程式結構', 'Variables and structure'),
+        varP: L('整個遊戲只用四個整數變數，加上一個 while 迴圈：每走一圈就是玩家做一次選擇，scene 決定現在在哪個房間。', 'The whole game runs on four integer variables and one while loop: each pass is one choice by the player, and scene decides which room they are in.'),
+        codeNote: L('節錄自原始程式碼：每個房間是一個 scene 編號，玩家的 choice 決定下一個 scene 是多少。', 'An excerpt from the source: each room is a scene number, and the player’s choice sets the next scene.'),
+        flowH: L('流程圖', 'Flowchart'),
+        flowP: L('寫程式之前先畫流程圖，結果一畫就入迷，畫成一張密密麻麻的大圖：三道門、十一個場景，還有走回頭路的箭頭。', 'I drew a flowchart before writing any code and got so absorbed that it became one huge, dense map: three doors, eleven scenes, and arrows for every way back.'),
+        flowAlt: L('〈門後〉的完整流程圖：從三道門分成三條路線，最後走向「拿到鑰匙」或「被囚禁在夜晚的學校」', 'The full flowchart: three doors split into three routes, ending at “got the key” or “trapped in the school at night”'),
+        flowCap: L('完整流程圖（點圖片可以放大看）。', 'The full flowchart (click to open it full size).'),
+        fixH: L('除錯紀錄', 'Debugging notes'),
+        fixP: L('一開始寫的時候很不熟練，語法、岔路，都是新的關卡。', 'At first I was clumsy: the syntax and the branching were both new challenges.'),
+        probK: L('問題', 'Problem'), fixK: L('我怎麼改', 'What I changed'),
+        refH: L('反思', 'Reflection'),
+        refP: L('這次一畫流程圖就畫入迷了，結果不小心畫太多，密密麻麻的。主軸原本是想做密室逃脫，後來變成恐怖校園密室逃脫遊戲，雖然在 C++ 裡跑根本恐怖不起來，但也因為這次設計了很多很多細節，所以寫程式的時候，我用 scene 來編號每一個判斷，再帶進迴圈裡。\n寫的時候常常腦袋打結，因為情境真的很複雜，但也覺得很有趣，所以很用心地做完這次作業！', 'I got so absorbed in the flowchart that I drew far too much, until it was packed solid. The idea started as a plain escape room and turned into a horror escape room set in a school. It can’t really be scary running in C++, but because I designed so many details, I numbered every decision with scene and fed them into a loop.\nMy brain often got tangled because the situations were so complicated, but it was fun, so I put a lot of care into finishing this assignment!'),
+        posterH: L('作品海報', 'Project poster'),
+        posterAlt: L('〈門後〉作品海報：標題、故事簡介、變數表、簡化流程圖、除錯紀錄與反思', 'The project poster: title, story, variable table, simplified flowchart, debugging notes and reflection'),
+        posterCap: L('交作業時做的一頁海報。', 'The one-page poster made for the assignment.'),
+        nextK: L('下一件作品', 'Next work'),
+        nextV: L('C++ 自主學習', 'Learning C++')
+      },
+      meta: [
+        { k: L('課程', 'Course'), v: L('資訊課・程式設計作業', 'Computing class · programming assignment') },
+        { k: L('類型', 'Genre'), v: L('恐怖密室逃脫・文字冒險遊戲', 'Horror escape room · text adventure') },
+        { k: L('語言', 'Language'), v: 'C++' },
+        { k: L('規模', 'Scope'), v: L('11 個場景、2 種結局', '11 scenes, 2 endings') },
+        { k: L('用到的觀念', 'Concepts'), v: L('變數、while 迴圈、if／else 判斷、cin 輸入', 'Variables, while loops, if/else, cin input') },
+        { k: L('年級', 'Year'), v: L('高一上・2026', 'Grade 10, Term 1 · 2026') }
+      ],
+      sections: [
+        { h: L('故事', 'The story'), p: L('那天晚上，我睜開迷濛雙眼，眼前模糊，空氣瀰漫，一股不好的預感爬上心頭……「叩……叩……叩……」三道門浮現在眼前：一扇通往體育辦公室，裡面傳來巨大的咬牙聲；一扇傳出細小的嗚咽聲；一扇發著光芒，一股臭味纏繞整個房間。你要如何找到鑰匙、逃出校園？如果找不到的話……你將被永遠囚禁在這裡。', 'That night I opened my bleary eyes. Everything was blurred, the air was thick, and a bad feeling crept over me… Knock… knock… knock… Three doors appeared: one led to the PE office, with a loud grinding of teeth behind it; one let out faint sobbing; one glowed, with a foul smell curling through the room. How will you find the key and escape the school? If you can’t… you will be trapped here forever.') },
+        { h: L('三條路線', 'Three routes'), p: L('體育辦公室要跟舉槍的體育老師拚運氣；化學實驗室裡有化學老師和會襲來的化學藥劑；第三扇門後是抱著兔娃娃的小女孩，給她不同的東西，結局完全不一樣。有些選擇可以關門、回頭重選。', 'The PE office means gambling against a PE teacher with a gun; the chemistry lab holds a chemistry teacher and a wave of corrosive chemicals; behind the third door is a girl hugging a toy rabbit, and what you give her changes everything. Some choices let you close the door and go back.') }
+      ],
+      vars: [
+        { k: 'scene', v: L('記錄玩家在哪個場景，是整個遊戲的核心。0 是遊戲結束，1～11 是劇情，99 是輸，100 是拿到鑰匙。', 'Which scene the player is in, the heart of the game. 0 ends the game, 1–11 are the story, 99 is a loss and 100 is getting the key.') },
+        { k: 'choice', v: L('存玩家輸入的選項，每個場景重複使用。', 'Stores the option the player types, reused in every scene.') },
+        { k: 'step', v: L('計算走過的步數，用來影響打架的勝負。', 'Counts the steps taken, which affects who wins the fight.') },
+        { k: 'num', v: L('打體育老師時，玩家輸入的運氣數字。', 'The lucky number the player types when fighting the PE teacher.') }
+      ],
+      code: 'while (scene != 0 && cin) {\n    step = step + 1;\n    if (scene == 1) {\n        cout << "要走哪扇？ 1.第一扇 2.第二扇 3.第三扇";\n        cin >> choice;\n        if (choice == 1)      scene = 2;   // 體育辦公室\n        else if (choice == 2) scene = 3;   // 化學實驗室\n        else if (choice == 3) scene = 7;   // 第三扇門\n    }\n    else if (scene == 2) {\n        cin >> choice;\n        if (choice == 1) {                 // 跟他拼了\n            cin >> num;\n            if ((num + step) % 2 == 0) scene = 100;   // 贏了\n            else                       scene = 99;    // 輸了\n        }\n    }\n    // …… scene 3 ～ 11\n    else if (scene == 99)  { cout << "遊戲結束，你輸了……"; scene = 0; }\n    else if (scene == 100) { cout << "你拿到鑰匙，成功逃出學校！"; scene = 0; }\n}',
+      fixes: [
+        { a: L('原本把每一個關卡用 if／else 區分成一個個房間，但房間裡還有選擇，甚至有可以反悔、回頭的情境，程式就亂掉了。', 'I first split every level into rooms with if/else, but rooms had choices inside them, and some let you change your mind and go back, so the program fell apart.'), b: L('學了之後，改用 scene 變數幫每個房間編號，放進 while 迴圈，再用 choice 決定下一個 scene。要回頭，只要把 scene 改回原本的號碼。', 'After learning more, I gave every room a scene number inside a while loop, with choice setting the next scene. Going back just means setting scene to the earlier number.') },
+        { a: L('情境太複雜，寫到一半常常腦袋打結，不知道自己寫到哪一條路線。', 'The situations were so complicated that I often lost track of which route I was writing.'), b: L('先把整個劇情畫成流程圖，再照著流程圖一個 scene 一個 scene 寫。', 'I drew the whole story as a flowchart first, then wrote it one scene at a time by following it.') }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
